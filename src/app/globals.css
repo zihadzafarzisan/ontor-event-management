@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #10243a;
+  --color-navy-light: #1a3552;
+  --color-gold: #d4b475;
+  --color-gold-dark: #b47c21;
+  --color-teal: #176b68;
+  --color-teal-dark: #115350;
+  --color-ivory: #f7f5f0;
+  --color-notice-bg: #fff4d9;
+  --color-notice-text: #563b0e;
+  --color-card-border: #e0ded8;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f7f5f0;
+  color: #10243a;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.section-container {
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-container {
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+  }
+}
+
+.heading-xl {
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+}
+
+.heading-lg {
+  font-size: clamp(1.65rem, 3vw, 2.5rem);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #d4b475;
+  color: #10243a;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 0.7rem 1.35rem;
+  transition: background-color 150ms ease, transform 150ms ease;
+  cursor: pointer;
+}
+
+.btn-gold:hover {
+  background-color: #c8a45f;
+}
+
+.btn-gold:focus-visible {
+  outline: 2px solid #b47c21;
+  outline-offset: 2px;
+}
+
+.btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 0.7rem 1.35rem;
+  transition: background-color 150ms ease, border-color 150ms ease;
+  cursor: pointer;
+}
+
+.btn-outline-light:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: #ffffff;
+}
+
+.btn-outline-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid #10243a;
+  color: #10243a;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 0.65rem 1.25rem;
+  transition: background-color 150ms ease, color 150ms ease;
+  cursor: pointer;
+}
+
+.btn-outline-navy:hover {
+  background-color: #10243a;
+  color: #ffffff;
+}
