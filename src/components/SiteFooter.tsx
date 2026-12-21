@@ -2,7 +2,18 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Clock, Mail, MapPin, MessageCircle, Phone, Sparkles } from "lucide-react";
+import {
+  AlertCircle,
+  CheckCircle2,
+  Clock,
+  Loader2,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import { OCCASIONS, SERVICES, SITE_BRAND, UI_COPY } from "@/data/site";
 import { useLocale } from "@/components/LocaleContext";
 import { useEnquiry } from "@/components/EnquiryContext";
@@ -11,13 +22,55 @@ export function SiteFooter() {
   const { locale } = useLocale();
   const { openEnquiry } = useEnquiry();
   const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [subscribedMessage, setSubscribedMessage] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail("");
+    const trimmed = email.trim();
+    if (!trimmed) return;
+
+    setSubmitting(true);
+    setErrorMessage(null);
+    setSubscribedMessage(null);
+
+    try {
+      const res = await fetch("/api/v1/newsletter/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: trimmed, locale }),
+      });
+
+      const payload = await res.json().catch(() => null);
+
+      if (!res.ok) {
+        const detailMsg = payload?.error?.details?.[0]?.message;
+        const msg =
+          detailMsg ||
+          payload?.error?.message ||
+          (locale === "en"
+            ? "Could not complete subscription. Please check your email and try again."
+            : "সাবস্ক্রিপশন সম্পন্ন করা যায়নি। সঠিক ইমেইল দিয়ে আবার চেষ্টা করুন।");
+        setErrorMessage(msg);
+        return;
+      }
+
+      setSubscribedMessage(
+        locale === "en"
+          ? "You're subscribed! Seasonal event ideas and Dhaka venue highlights are on the way."
+          : "সাবস্ক্রিপশন সফল হয়েছে! মৌসুমি ইভেন্ট আইডিয়া ও ভেন্যু আপডেট ইমেইলে পাঠানো হবে।"
+      );
+      setEmail("");
+    } catch {
+      setErrorMessage(
+        locale === "en"
+          ? "Network error while subscribing. Please try again in a moment."
+          : "নেটওয়ার্ক ত্রুটি হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।"
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -87,7 +140,10 @@ export function SiteFooter() {
             <ul className="space-y-2 text-sm text-white/75">
               {SERVICES.map((service) => (
                 <li key={service.slug}>
-                  <Link href={`/services/${service.slug}`} className="hover:text-white transition-colors">
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="hover:text-white transition-colors"
+                  >
                     {service.shortTitle[locale]}
                   </Link>
                 </li>
@@ -99,7 +155,7 @@ export function SiteFooter() {
           <div className="space-y-5">
             <div>
               <h3 className="text-sm font-semibold uppercase tracking-wider text-gold mb-4">
-                {locale === "en" ? "Plan With Us" : "যোগাযোগ"}
+                {locale === "en" ? "Plan With Us" : "যোগাযোগ ও পোর্টাল"}
               </h3>
               <ul className="space-y-2 text-sm text-white/75">
                 <li>
@@ -132,6 +188,20 @@ export function SiteFooter() {
                     {UI_COPY.nav.myEvents[locale]}
                   </Link>
                 </li>
+                <li>
+                  <Link href="/vendors/apply" className="hover:text-gold transition-colors">
+                    {locale === "en" ? "Become a Vendor" : "ভেন্ডর হন"}
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/admin"
+                    className="inline-flex items-center gap-1.5 text-white/65 hover:text-gold transition-colors"
+                  >
+                    <ShieldCheck className="h-3.5 w-3.5" />
+                    {locale === "en" ? "Staff Console" : "স্টাফ কনসোল"}
+                  </Link>
+                </li>
               </ul>
             </div>
 
@@ -139,24 +209,47 @@ export function SiteFooter() {
               <p className="text-xs font-semibold uppercase tracking-wider text-white/90 mb-2">
                 {locale === "en" ? "Event ideas by email" : "ইমেইলে ইভেন্ট আইডিয়া"}
               </p>
-              {subscribed ? (
-                <p className="rounded-lg bg-teal/30 border border-teal px-3 py-2 text-xs text-white">
-                  {locale === "en"
-                    ? "Thanks! Double opt-in confirmation will be enabled once mail is connected."
-                    : "ধন্যবাদ! ইমেইল সেবা যুক্ত হলে নিশ্চিতকরণ পাঠানো হবে।"}
-                </p>
+              {subscribedMessage ? (
+                <div className="rounded-lg bg-teal/30 border border-teal px-3 py-2.5 text-xs text-white flex items-start gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-gold shrink-0 mt-0.5" />
+                  <span>{subscribedMessage}</span>
+                </div>
               ) : (
                 <form onSubmit={handleSubscribe} className="space-y-2">
                   <input
                     type="email"
                     required
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (errorMessage) setErrorMessage(null);
+                    }}
                     placeholder="you@example.com"
-                    className="w-full rounded-md bg-white/10 border border-white/20 px-3 py-2 text-sm text-white placeholder:text-white/50 focus:border-gold focus:outline-none"
+                    aria-label={locale === "en" ? "Email address" : "ইমেইল ঠিকানা"}
+                    disabled={submitting}
+                    className="w-full rounded-md bg-white/10 border border-white/20 px-3 py-2 text-sm text-white placeholder:text-white/50 focus:border-gold focus:outline-none disabled:opacity-60"
                   />
-                  <button type="submit" className="btn-gold w-full py-2 text-xs">
-                    {locale === "en" ? "Subscribe" : "সাবস্ক্রাইব করুন"}
+                  {errorMessage && (
+                    <p className="flex items-start gap-1.5 text-[11px] text-amber-200">
+                      <AlertCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+                      <span>{errorMessage}</span>
+                    </p>
+                  )}
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="btn-gold w-full py-2 text-xs disabled:opacity-60"
+                  >
+                    {submitting ? (
+                      <>
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        {locale === "en" ? "Subscribing..." : "সাবস্ক্রাইব হচ্ছে..."}
+                      </>
+                    ) : locale === "en" ? (
+                      "Subscribe"
+                    ) : (
+                      "সাবস্ক্রাইব করুন"
+                    )}
                   </button>
                 </form>
               )}
@@ -164,17 +257,31 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-white/15 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
-          <p>
+        {/* Legal & Compliance Links Strip */}
+        <div className="mt-10 border-t border-white/15 pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-white/70">
+          <nav aria-label="Legal navigation" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link href="/privacy-policy" className="hover:text-gold transition-colors">
+              {locale === "en" ? "Privacy Policy" : "গোপনীয়তা নীতি"}
+            </Link>
+            <Link href="/terms" className="hover:text-gold transition-colors">
+              {locale === "en" ? "Terms & Conditions" : "শর্তাবলি"}
+            </Link>
+            <Link href="/cookie-policy" className="hover:text-gold transition-colors">
+              {locale === "en" ? "Cookie Policy" : "কুকি নীতি"}
+            </Link>
+            <Link href="/cancellation-policy" className="hover:text-gold transition-colors">
+              {locale === "en" ? "Cancellation & Refund Policy" : "বাতিল ও রিফান্ড নীতি"}
+            </Link>
+          </nav>
+          <p className="text-white/55">
             © {new Date().getFullYear()} {SITE_BRAND.name}.{" "}
-            {locale === "en"
-              ? "All rights reserved."
-              : "সর্বস্বত্ব সংরক্ষিত।"}
-          </p>
-          <p className="text-center sm:text-right">
-            {UI_COPY.noticeBanner[locale]}
+            {locale === "en" ? "All rights reserved." : "সর্বস্বত্ব সংরক্ষিত।"}
           </p>
         </div>
+
+        <p className="mt-3 text-[11px] text-white/55">
+          {UI_COPY.noticeBanner[locale]}
+        </p>
       </div>
     </footer>
   );

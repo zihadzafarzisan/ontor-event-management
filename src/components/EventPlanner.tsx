@@ -1,33 +1,55 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Building2, Check, ChevronDown, ExternalLink, MapPin, Search, Sparkles, Users } from "lucide-react";
-import { AREAS, OCCASIONS, VENUES } from "@/data/site";
+import {
+  Building2,
+  Check,
+  ChevronDown,
+  ExternalLink,
+  Loader2,
+  MapPin,
+  Search,
+  Sparkles,
+  Users,
+} from "lucide-react";
+import { AREAS, OCCASIONS, VENUES, type VenueItem } from "@/data/site";
 import { useLocale } from "@/components/LocaleContext";
-import { useEnquiry } from "@/components/EnquiryContext";
+import { useEnquiry, type VenueMode } from "@/components/EnquiryContext";
 
 export function EventPlanner() {
   const { locale } = useLocale();
   const { openEnquiry } = useEnquiry();
 
-  const [eventType, setEventType] = useState<string>(OCCASIONS[0].title.en);
+  const [occasionSlug, setOccasionSlug] = useState<string>(OCCASIONS[0].id);
   const [guests, setGuests] = useState<number>(300);
   const [venueAccordionOpen, setVenueAccordionOpen] = useState<boolean>(false);
   const [selectedArea, setSelectedArea] = useState<string>("All areas");
   const [venueQuery, setVenueQuery] = useState<string>("");
-  const [selectedVenue, setSelectedVenue] = useState<string>("Please recommend a venue");
+
+  const [venueMode, setVenueMode] = useState<VenueMode>("RECOMMEND");
+  const [selectedVenueId, setSelectedVenueId] = useState<string | undefined>(undefined);
+  const [selectedVenueLabel, setSelectedVenueLabel] = useState<string>(
+    "Please recommend a venue"
+  );
+
+  const [liveVenues, setLiveVenues] = useState<VenueItem[]>(VENUES);
+  const [loadingVenues, setLoadingVenues] = useState<boolean>(false);
+
   const [transport, setTransport] = useState<boolean>(false);
   const [accommodation, setAccommodation] = useState<boolean>(false);
   const [hasSubmittedOnce, setHasSubmittedOnce] = useState<boolean>(false);
 
-  const filteredVenues = useMemo(() => {
+  const selectedOccasion = useMemo(
+    () => OCCASIONS.find((o) => o.id === occasionSlug) ?? OCCASIONS[0],
+    [occasionSlug]
+  );
+
+  const localFallbackVenues = useMemo(() => {
+    if (selectedArea === "My area is not listed") return [];
+    const q = venueQuery.trim().toLowerCase();
     return VENUES.filter((v) => {
-      const matchesArea =
-        selectedArea === "All areas" ||
-        selectedArea === "My area is not listed" ||
-        v.area === selectedArea;
-      const q = venueQuery.trim().toLowerCase();
+      const matchesArea = selectedArea === "All areas" || v.area === selectedArea;
       const matchesQuery =
         !q ||
         v.name.toLowerCase().includes(q) ||
@@ -37,20 +59,98 @@ export function EventPlanner() {
     });
   }, [selectedArea, venueQuery]);
 
+  useEffect(() => {
+    if (selectedArea === "My area is not listed") {
+      setLiveVenues([]);
+      setLoadingVenues(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      setLoadingVenues(true);
+      try {
+        const params = new URLSearchParams();
+        if (selectedArea !== "All areas") params.set("area", selectedArea);
+        if (venueQuery.trim()) params.set("q", venueQuery.trim());
+
+        const qs = params.toString();
+        const res = await fetch(`/api/v1/venues${qs ? `?${qs}` : ""}`, {
+          signal: controller.signal,
+        });
+        if (!res.ok) throw new Error("Failed to fetch venues");
+        const payload = await res.json();
+        if (Array.isArray(payload?.data)) {
+          setLiveVenues(payload.data);
+        } else {
+          setLiveVenues(localFallbackVenues);
+        }
+      } catch (err) {
+        if ((err as Error).name !== "AbortError") {
+          setLiveVenues(localFallbackVenues);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoadingVenues(false);
+        }
+      }
+    }, 150);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [selectedArea, venueQuery, localFallbackVenues]);
+
+  const handleAreaChange = (area: string) => {
+    setSelectedArea(area);
+    if (area === "My area is not listed") {
+      setVenueMode("UNLISTED");
+      setSelectedVenueId(undefined);
+      setSelectedVenueLabel("My area is not listed");
+    } else if (venueMode === "UNLISTED") {
+      setVenueMode("RECOMMEND");
+      setSelectedVenueLabel("Please recommend a venue");
+    }
+  };
+
+  const displayVenueSummary = () => {
+    if (venueMode === "RECOMMEND") {
+      return locale === "en" ? "Please recommend a venue" : "ভেন্যু সুপারিশ করুন";
+    }
+    if (venueMode === "OWN_VENUE") {
+      return locale === "en" ? "I have my own venue" : "আমার নিজস্ব ভেন্যু আছে";
+    }
+    if (venueMode === "UNLISTED") {
+      return locale === "en" ? "My area is not listed" : "আমার এলাকা তালিকায় নেই";
+    }
+    return selectedVenueLabel;
+  };
+
   const handlePlanSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const extras: string[] = [];
     if (transport) extras.push("Transportation");
     if (accommodation) extras.push("Accommodation");
 
-    const messageParts = [`Venue preference: ${selectedVenue}`];
+    const messageParts = [`Venue preference: ${selectedVenueLabel}`];
     if (selectedArea !== "All areas") messageParts.push(`Preferred area: ${selectedArea}`);
     if (extras.length > 0) messageParts.push(`Add-ons: ${extras.join(", ")}`);
 
     setHasSubmittedOnce(true);
     openEnquiry({
-      eventType,
+      eventType: selectedOccasion.title.en,
+      occasionSlug: selectedOccasion.id,
       guests,
+      venueMode,
+      preferredArea:
+        selectedArea !== "All areas" && selectedArea !== "My area is not listed"
+          ? selectedArea
+          : undefined,
+      preferredVenueId: venueMode === "CURATED" ? selectedVenueId : undefined,
+      preferredVenueName: venueMode === "CURATED" ? selectedVenueLabel : undefined,
+      needsTransport: transport,
+      needsAccommodation: accommodation,
       message: messageParts.join(" | "),
     });
   };
@@ -87,10 +187,13 @@ export function EventPlanner() {
             </h3>
             <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
               {locale === "en"
-                ? "Explore curated 5-star hotels, convention halls, private clubs, Cox's Bazar beach resorts, and Sundarbans river vessels—or tell us if you already have your own space."
-                : "৫-তারকা হোটেল, কনভেনশন হল, প্রাইভেট ক্লাব, কক্সবাজার রিসোর্ট বা সুন্দরবন ক্রুজ বেছে নিন—অথবা আপনার নিজস্ব ভেন্যুর কথা জানান।"}
+                ? `Explore ${VENUES.length} curated 5-star hotels, convention halls, private clubs, Cox's Bazar beach resorts, and Sundarbans river vessels—or tell us if you already have your own space.`
+                : `৫-তারকা হোটেল, কনভেনশন হল, প্রাইভেট ক্লাব, কক্সবাজার রিসোর্ট ও সুন্দরবন ক্রুজসহ ${VENUES.length}টি কিউরেটেড ভেন্যু খুঁজুন—অথবা আপনার নিজস্ব ভেন্যুর কথা জানান।`}
             </p>
             <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-medium text-gold">
+              <span className="rounded-full bg-white/10 px-3 py-1">
+                {VENUES.length} {locale === "en" ? "Curated Venues" : "কিউরেটেড ভেন্যু"}
+              </span>
               <span className="rounded-full bg-white/10 px-3 py-1">Dhaka · 22+ Areas</span>
               <span className="rounded-full bg-white/10 px-3 py-1">Cox&apos;s Bazar</span>
               <span className="rounded-full bg-white/10 px-3 py-1">Sundarbans</span>
@@ -124,12 +227,12 @@ export function EventPlanner() {
                   {locale === "en" ? "Event type" : "ইভেন্টের ধরন"}
                 </label>
                 <select
-                  value={eventType}
-                  onChange={(e) => setEventType(e.target.value)}
+                  value={occasionSlug}
+                  onChange={(e) => setOccasionSlug(e.target.value)}
                   className="w-full rounded-lg border border-card-border bg-white px-3.5 py-2.5 text-sm text-navy focus:border-teal focus:outline-none"
                 >
                   {OCCASIONS.map((item) => (
-                    <option key={item.id} value={item.title.en}>
+                    <option key={item.id} value={item.id}>
                       {item.title[locale]}
                     </option>
                   ))}
@@ -147,26 +250,29 @@ export function EventPlanner() {
                     min={1}
                     max={100000}
                     value={guests}
-                    onChange={(e) => setGuests(Number(e.target.value) || 1)}
+                    onChange={(e) => setGuests(Math.max(1, Number(e.target.value) || 1))}
                     className="w-full rounded-lg border border-card-border bg-white pl-9 pr-3.5 py-2.5 text-sm text-navy focus:border-teal focus:outline-none"
                   />
                 </div>
               </div>
             </div>
 
-            {/* Expandable Venue Finder */}
+            {/* Expandable Live Venue Finder */}
             <div className="rounded-xl border border-card-border bg-ivory/60 overflow-hidden">
               <button
                 type="button"
                 onClick={() => setVenueAccordionOpen((prev) => !prev)}
                 className="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-ivory transition-colors cursor-pointer"
+                aria-expanded={venueAccordionOpen}
               >
                 <div>
                   <div className="text-[11px] font-semibold uppercase tracking-wider text-teal">
-                    {locale === "en" ? "Preferred venue" : "পছন্দের ভেন্যু"}
+                    {locale === "en"
+                      ? `Preferred venue (${VENUES.length} curated venues)`
+                      : `পছন্দের ভেন্যু (${VENUES.length}টি কিউরেটেড ভেন্যু)`}
                   </div>
                   <div className="text-sm font-semibold text-navy">
-                    {selectedVenue}
+                    {displayVenueSummary()}
                   </div>
                 </div>
                 <ChevronDown
@@ -185,7 +291,7 @@ export function EventPlanner() {
                       </label>
                       <select
                         value={selectedArea}
-                        onChange={(e) => setSelectedArea(e.target.value)}
+                        onChange={(e) => handleAreaChange(e.target.value)}
                         className="w-full rounded-lg border border-card-border bg-white px-3 py-2 text-xs text-navy focus:border-teal focus:outline-none"
                       >
                         <option value="All areas">
@@ -209,7 +315,11 @@ export function EventPlanner() {
                           type="text"
                           value={venueQuery}
                           onChange={(e) => setVenueQuery(e.target.value)}
-                          placeholder={locale === "en" ? "e.g. Sheraton, ICCB, Resort" : "যেমন: শেরাটন, আইসিসিবি"}
+                          placeholder={
+                            locale === "en"
+                              ? "e.g. Sheraton, ICCB, Resort"
+                              : "যেমন: শেরাটন, আইসিসিবি"
+                          }
                           className="w-full rounded-lg border border-card-border pl-8 pr-3 py-2 text-xs text-navy focus:border-teal focus:outline-none"
                         />
                       </div>
@@ -221,11 +331,13 @@ export function EventPlanner() {
                     <button
                       type="button"
                       onClick={() => {
-                        setSelectedVenue("Please recommend a venue");
+                        setVenueMode("RECOMMEND");
+                        setSelectedVenueId(undefined);
+                        setSelectedVenueLabel("Please recommend a venue");
                         setVenueAccordionOpen(false);
                       }}
                       className={`rounded-full px-3 py-1 text-xs font-medium border cursor-pointer transition-colors ${
-                        selectedVenue === "Please recommend a venue"
+                        venueMode === "RECOMMEND"
                           ? "bg-navy text-white border-navy"
                           : "bg-ivory text-navy border-card-border hover:border-teal"
                       }`}
@@ -235,11 +347,13 @@ export function EventPlanner() {
                     <button
                       type="button"
                       onClick={() => {
-                        setSelectedVenue("I have my own venue");
+                        setVenueMode("OWN_VENUE");
+                        setSelectedVenueId(undefined);
+                        setSelectedVenueLabel("I have my own venue");
                         setVenueAccordionOpen(false);
                       }}
                       className={`rounded-full px-3 py-1 text-xs font-medium border cursor-pointer transition-colors ${
-                        selectedVenue === "I have my own venue"
+                        venueMode === "OWN_VENUE"
                           ? "bg-navy text-white border-navy"
                           : "bg-ivory text-navy border-card-border hover:border-teal"
                       }`}
@@ -248,22 +362,36 @@ export function EventPlanner() {
                     </button>
                   </div>
 
-                  <div className="text-[11px] font-medium text-navy/60">
-                    {locale === "en"
-                      ? `Matching venues: ${filteredVenues.length}`
-                      : `পাওয়া ভেন্যু: ${filteredVenues.length}`}
+                  <div className="flex items-center justify-between text-[11px] font-medium text-navy/65">
+                    <span>
+                      {locale === "en"
+                        ? `Matching venues: ${liveVenues.length} of ${VENUES.length} curated venues`
+                        : `পাওয়া ভেন্যু: ${liveVenues.length}টি (মোট ${VENUES.length}টি কিউরেটেড ভেন্যু)`}
+                    </span>
+                    {loadingVenues && (
+                      <span className="inline-flex items-center gap-1 text-teal">
+                        <Loader2 className="h-3 w-3 animate-spin" />
+                        {locale === "en" ? "Updating..." : "হালনাগাদ হচ্ছে..."}
+                      </span>
+                    )}
                   </div>
 
                   <div className="max-h-56 overflow-y-auto divide-y divide-card-border rounded-lg border border-card-border">
-                    {filteredVenues.length === 0 ? (
+                    {liveVenues.length === 0 ? (
                       <div className="p-4 text-xs text-navy/65 text-center">
-                        {locale === "en"
-                          ? "No venues match that filter. Select \"I have my own venue\" or describe it in the quote note."
+                        {selectedArea === "My area is not listed"
+                          ? locale === "en"
+                            ? "No problem — describe your neighborhood or venue in the next step and we will scout options for you."
+                            : "কোনো সমস্যা নেই — পরবর্তী ধাপে আপনার এলাকার নাম লিখুন, আমরা ভেন্যু খুঁজে দেব।"
+                          : locale === "en"
+                          ? 'No venues match that filter. Select "I have my own venue" or "Please recommend a venue" above.'
                           : "এই ফিল্টারে কোনো ভেন্যু পাওয়া যায়নি।"}
                       </div>
                     ) : (
-                      filteredVenues.map((venue) => {
-                        const active = selectedVenue === venue.name;
+                      liveVenues.map((venue) => {
+                        const active =
+                          venueMode === "CURATED" &&
+                          (selectedVenueId === venue.id || selectedVenueLabel === venue.name);
                         return (
                           <div
                             key={venue.id}
@@ -297,7 +425,12 @@ export function EventPlanner() {
                               <button
                                 type="button"
                                 onClick={() => {
-                                  setSelectedVenue(venue.name);
+                                  setVenueMode("CURATED");
+                                  setSelectedVenueId(venue.id);
+                                  setSelectedVenueLabel(venue.name);
+                                  if (selectedArea === "All areas") {
+                                    setSelectedArea(venue.area);
+                                  }
                                   setVenueAccordionOpen(false);
                                 }}
                                 className="inline-flex items-center gap-1 rounded bg-navy px-2.5 py-1 text-[11px] font-medium text-white hover:bg-teal cursor-pointer"

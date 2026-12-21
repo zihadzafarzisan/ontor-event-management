@@ -1,0 +1,525 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// =============================================================================
+// Enums
+// =============================================================================
+
+enum Role {
+  CLIENT
+  COORDINATOR
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum OccasionCategory {
+  SOCIAL
+  CORPORATE
+  CULTURAL
+  SPECIAL
+}
+
+enum VenueMode {
+  RECOMMEND
+  CURATED
+  OWN_VENUE
+  UNLISTED
+}
+
+enum EnquiryStatus {
+  NEW
+  UNDER_REVIEW
+  QUOTED
+  CONVERTED
+  CLOSED_LOST
+  SPAM
+}
+
+enum QuotationStatus {
+  DRAFT
+  SENT
+  REVISION_REQUESTED
+  APPROVED
+  REJECTED
+  EXPIRED
+}
+
+enum PricingUnit {
+  FIXED
+  PER_GUEST
+  PER_DAY
+}
+
+enum BookingStatus {
+  PENDING_ADVANCE
+  CONFIRMED
+  IN_PREPARATION
+  COMPLETED
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentType {
+  ADVANCE
+  INSTALLMENT
+  FINAL_BALANCE
+  REFUND
+}
+
+enum PaymentMethod {
+  BANK_TRANSFER
+  OFFICE_CASH
+  SSLCOMMERZ
+  BKASH
+  NAGAD
+}
+
+enum PaymentStatus {
+  PENDING_VERIFICATION
+  VERIFIED_OFFLINE
+  INITIATED
+  CAPTURED
+  FAILED
+  REJECTED
+  REFUNDED
+}
+
+enum RsvpStatus {
+  INVITED
+  PENDING
+  ATTENDING
+  DECLINED
+  MAYBE
+}
+
+enum VendorApplicationStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+}
+
+enum NewsletterStatus {
+  PENDING_CONFIRM
+  SUBSCRIBED
+  UNSUBSCRIBED
+}
+
+// =============================================================================
+// 1. Identity & Auth.js v5 Tables
+// =============================================================================
+
+model User {
+  id              String    @id @default(cuid())
+  email           String    @unique
+  phone           String?
+  fullName        String
+  passwordHash    String?
+  role            Role      @default(CLIENT)
+  preferredLocale String    @default("en")
+  isActive        Boolean   @default(true)
+  emailVerifiedAt DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  // Auth.js relations
+  accounts Account[]
+  sessions Session[]
+
+  // Domain relations
+  submittedEnquiries  Enquiry[]           @relation("ClientEnquiries")
+  assignedEnquiries   Enquiry[]           @relation("CoordinatorEnquiries")
+  createdQuotations   Quotation[]         @relation("StaffQuotations")
+  bookings            Booking[]           @relation("ClientBookings")
+  submittedPayments   Payment[]           @relation("SubmittedPayments")
+  verifiedPayments    Payment[]           @relation("VerifiedPayments")
+  reviewedVendors     VendorApplication[] @relation("ReviewedVendors")
+  auditLogs           AuditLog[]          @relation("AuditActor")
+
+  @@index([role, isActive])
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+// =============================================================================
+// 2. Bilingual Catalog & CMS
+// =============================================================================
+
+model Service {
+  id               String    @id @default(cuid())
+  slug             String    @unique
+  titleEn          String
+  titleBn          String
+  shortTitleEn     String
+  shortTitleBn     String
+  taglineEn        String?
+  taglineBn        String?
+  hookEn           String?
+  hookBn           String?
+  descriptionEn    String?   @db.Text
+  descriptionBn    String?   @db.Text
+  gradient         String?
+  deliverablesJson Json
+  faqsJson         Json
+  sortOrder        Int       @default(0)
+  isActive         Boolean   @default(true)
+  deletedAt        DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  occasions Occasion[]
+
+  @@index([isActive, sortOrder])
+  @@map("services")
+}
+
+model Occasion {
+  id        String           @id @default(cuid())
+  slug      String           @unique
+  category  OccasionCategory
+  titleEn   String
+  titleBn   String
+  hookEn    String
+  hookBn    String
+  gradient  String?
+  serviceId String?
+  sortOrder Int              @default(0)
+  isActive  Boolean          @default(true)
+  deletedAt DateTime?
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  service   Service?  @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  enquiries Enquiry[]
+
+  @@index([category, isActive, sortOrder])
+  @@map("occasions")
+}
+
+model Venue {
+  id            String    @id @default(cuid())
+  slug          String    @unique
+  name          String
+  area          String
+  venueType     String
+  capacityMin   Int       @default(50)
+  capacityMax   Int       @default(500)
+  capacityLabel String
+  mapUrl        String
+  isPartner     Boolean   @default(false)
+  isActive      Boolean   @default(true)
+  deletedAt     DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  enquiries Enquiry[]
+  bookings  Booking[]
+
+  @@index([area, isActive])
+  @@index([name])
+  @@map("venues")
+}
+
+model GalleryItem {
+  id         String    @id @default(cuid())
+  slug       String    @unique
+  titleEn    String
+  titleBn    String
+  subtitleEn String
+  subtitleBn String
+  category   String
+  imageUrl   String?
+  gradient   String?
+  sortOrder  Int       @default(0)
+  isFeatured Boolean   @default(true)
+  isActive   Boolean   @default(true)
+  deletedAt  DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([category, isFeatured, sortOrder])
+  @@map("gallery_items")
+}
+
+// =============================================================================
+// 3. Lead-to-Booking Commerce Core
+// =============================================================================
+
+model Enquiry {
+  id                 String        @id @default(cuid())
+  referenceCode      String        @unique
+  userId             String?
+  assignedToId       String?
+  occasionId         String?
+  preferredVenueId   String?
+  occasionSlug       String?
+  eventType          String?
+  contactName        String
+  contactPhone       String
+  contactEmail       String?
+  eventDate          DateTime?
+  expectedGuests     Int           @default(100)
+  budgetBdt          Int?
+  venueMode          VenueMode     @default(RECOMMEND)
+  preferredArea      String?
+  preferredVenueName String?
+  customVenueNote    String?       @db.Text
+  needsTransport     Boolean       @default(false)
+  needsAccommodation Boolean       @default(false)
+  message            String?       @db.Text
+  internalNotes      String?       @db.Text
+  locale             String        @default("en")
+  status             EnquiryStatus @default(NEW)
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  user           User?       @relation("ClientEnquiries", fields: [userId], references: [id], onDelete: SetNull)
+  assignedTo     User?       @relation("CoordinatorEnquiries", fields: [assignedToId], references: [id], onDelete: SetNull)
+  occasion       Occasion?   @relation(fields: [occasionId], references: [id], onDelete: SetNull)
+  preferredVenue Venue?      @relation(fields: [preferredVenueId], references: [id], onDelete: SetNull)
+  quotations     Quotation[]
+
+  @@index([status, createdAt(sort: Desc)])
+  @@index([assignedToId, status])
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("enquiries")
+}
+
+model Quotation {
+  id                 String          @id @default(cuid())
+  quoteNumber        String          @unique
+  version            Int             @default(1)
+  enquiryId          String
+  createdById        String?
+  guestCount         Int
+  subtotalBdt        Int
+  discountBdt        Int             @default(0)
+  serviceChargeBdt   Int             @default(0)
+  vatBdt             Int             @default(0)
+  grandTotalBdt      Int
+  advanceRequiredBdt Int
+  status             QuotationStatus @default(SENT)
+  validUntil         DateTime
+  termsNotes         String?         @db.Text
+  pdfStorageKey      String?
+  approvedAt         DateTime?
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+
+  enquiry   Enquiry         @relation(fields: [enquiryId], references: [id], onDelete: Restrict)
+  createdBy User?           @relation("StaffQuotations", fields: [createdById], references: [id], onDelete: SetNull)
+  items     QuotationItem[]
+  booking   Booking?
+
+  @@unique([quoteNumber, version])
+  @@index([enquiryId, status])
+  @@index([validUntil, status])
+  @@map("quotations")
+}
+
+model QuotationItem {
+  id           String      @id @default(cuid())
+  quotationId  String
+  category     String
+  titleEn      String
+  titleBn      String?
+  pricingUnit  PricingUnit @default(FIXED)
+  quantity     Int         @default(1)
+  unitPriceBdt Int
+  lineTotalBdt Int
+  isOptional   Boolean     @default(false)
+  sortOrder    Int         @default(0)
+
+  quotation Quotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
+
+  @@index([quotationId, sortOrder])
+  @@map("quotation_items")
+}
+
+model Booking {
+  id                 String        @id @default(cuid())
+  bookingCode        String        @unique
+  quotationId        String?       @unique
+  userId             String
+  venueId            String?
+  venueName          String?
+  eventTitle         String
+  eventDate          DateTime?
+  eventTimeSlot      String?
+  confirmedGuests    Int
+  totalAmountBdt     Int
+  advanceRequiredBdt Int
+  totalPaidBdt       Int           @default(0)
+  status             BookingStatus @default(PENDING_ADVANCE)
+  confirmedAt        DateTime?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  quotation Quotation? @relation(fields: [quotationId], references: [id], onDelete: Restrict)
+  user      User       @relation("ClientBookings", fields: [userId], references: [id], onDelete: Restrict)
+  venue     Venue?     @relation(fields: [venueId], references: [id], onDelete: SetNull)
+  payments  Payment[]
+  guests    Guest[]
+
+  @@index([eventDate, status])
+  @@index([userId, status])
+  @@map("bookings")
+}
+
+model Payment {
+  id              String        @id @default(cuid())
+  bookingId       String
+  submittedById   String?
+  verifiedById    String?
+  amountBdt       Int
+  paymentType     PaymentType   @default(ADVANCE)
+  method          PaymentMethod @default(BANK_TRANSFER)
+  status          PaymentStatus @default(PENDING_VERIFICATION)
+  referenceNo     String
+  gatewayTxnId    String?       @unique
+  proofStorageKey String?
+  adminNote       String?       @db.Text
+  verifiedAt      DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  booking     Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+  submittedBy User?   @relation("SubmittedPayments", fields: [submittedById], references: [id], onDelete: SetNull)
+  verifiedBy  User?   @relation("VerifiedPayments", fields: [verifiedById], references: [id], onDelete: SetNull)
+
+  @@index([bookingId, status])
+  @@map("payments")
+}
+
+// =============================================================================
+// 4. Event Operations & Ecosystem
+// =============================================================================
+
+model Guest {
+  id             String     @id @default(cuid())
+  bookingId      String
+  fullName       String
+  phone          String?
+  email          String?
+  whatsappNumber String?
+  rsvpStatus     RsvpStatus @default(INVITED)
+  plusOnes       Int        @default(0)
+  tableNumber    String?
+  dietaryNotes   String?
+  rsvpToken      String     @unique @default(cuid())
+  checkedInAt    DateTime?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId, rsvpStatus])
+  @@index([bookingId, tableNumber])
+  @@map("guests")
+}
+
+model VendorApplication {
+  id                 String                  @id @default(cuid())
+  businessName       String
+  contactPerson      String
+  phone              String
+  email              String
+  serviceCategory    String
+  coverageAreas      String[]
+  portfolioUrl       String?
+  notes              String?                 @db.Text
+  documentStorageKey String?
+  status             VendorApplicationStatus @default(SUBMITTED)
+  reviewedById       String?
+  createdAt          DateTime                @default(now())
+  updatedAt          DateTime                @updatedAt
+
+  reviewedBy User? @relation("ReviewedVendors", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt(sort: Desc)])
+  @@map("vendor_applications")
+}
+
+model NewsletterSubscriber {
+  id             String           @id @default(cuid())
+  email          String           @unique
+  locale         String           @default("en")
+  status         NewsletterStatus @default(PENDING_CONFIRM)
+  verifyToken    String           @unique @default(cuid())
+  confirmedAt    DateTime?
+  unsubscribedAt DateTime?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  @@index([status])
+  @@map("newsletter_subscribers")
+}
+
+// =============================================================================
+// 5. Governance & Compliance
+// =============================================================================
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String
+  entityType String
+  entityId   String
+  beforeJson Json?
+  afterJson  Json?
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  actor User? @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId, createdAt(sort: Desc)])
+  @@index([actorId, createdAt(sort: Desc)])
+  @@map("audit_logs")
+}

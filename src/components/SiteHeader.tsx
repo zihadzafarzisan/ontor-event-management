@@ -2,7 +2,18 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Globe, Mail, MapPin, Menu, Phone, Sparkles, User, X } from "lucide-react";
+import {
+  Briefcase,
+  ChevronDown,
+  Globe,
+  Mail,
+  MapPin,
+  Menu,
+  Phone,
+  Sparkles,
+  User,
+  X,
+} from "lucide-react";
 import { OCCASIONS, SERVICES, SITE_BRAND, UI_COPY } from "@/data/site";
 import { useLocale } from "@/components/LocaleContext";
 import { useEnquiry } from "@/components/EnquiryContext";
@@ -11,6 +22,8 @@ export function SiteHeader() {
   const { locale, toggleLocale } = useLocale();
   const { openEnquiry } = useEnquiry();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const vendorLabel = locale === "en" ? "Become a Vendor" : "ভেন্ডর হন";
 
   return (
     <header className="sticky top-0 z-40 shadow-sm">
@@ -21,19 +34,35 @@ export function SiteHeader() {
             {SITE_BRAND.legalName}
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <a href={SITE_BRAND.phoneHref} className="inline-flex items-center gap-1 hover:text-gold transition-colors">
+            <a
+              href={SITE_BRAND.phoneHref}
+              className="inline-flex items-center gap-1 hover:text-gold transition-colors"
+            >
               <Phone className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">{SITE_BRAND.phone}</span>
             </a>
-            <a href={`mailto:${SITE_BRAND.email}`} className="hidden md:inline-flex items-center gap-1 hover:text-gold transition-colors">
+            <a
+              href={`mailto:${SITE_BRAND.email}`}
+              className="hidden md:inline-flex items-center gap-1 hover:text-gold transition-colors"
+            >
               <Mail className="h-3.5 w-3.5" />
               {SITE_BRAND.email}
             </a>
-            <Link href="/my" className="inline-flex items-center gap-1 hover:text-gold transition-colors">
+            <Link
+              href="/vendors/apply"
+              className="hidden sm:inline-flex items-center gap-1 hover:text-gold transition-colors"
+            >
+              <Briefcase className="h-3.5 w-3.5" />
+              {vendorLabel}
+            </Link>
+            <Link
+              href="/my"
+              className="inline-flex items-center gap-1 hover:text-gold transition-colors"
+            >
               <User className="h-3.5 w-3.5" />
               {UI_COPY.nav.myEvents[locale]}
             </Link>
-            <span className="hidden lg:inline-flex items-center gap-1 text-white/70">
+            <span className="hidden xl:inline-flex items-center gap-1 text-white/70">
               <MapPin className="h-3.5 w-3.5" />
               Dhaka, Bangladesh
             </span>
@@ -68,7 +97,10 @@ export function SiteHeader() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-navy">
+          <nav
+            aria-label="Primary navigation"
+            className="hidden lg:flex items-center gap-5 text-sm font-medium text-navy"
+          >
             <Link href="/" className="hover:text-teal transition-colors">
               {UI_COPY.nav.home[locale]}
             </Link>
@@ -130,6 +162,15 @@ export function SiteHeader() {
                     {service.shortTitle[locale]}
                   </Link>
                 ))}
+                <div className="mt-1 border-t border-card-border pt-1">
+                  <Link
+                    href="/vendors/apply"
+                    className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-gold-dark hover:bg-ivory hover:text-navy transition-colors"
+                  >
+                    <Briefcase className="h-3.5 w-3.5" />
+                    {vendorLabel}
+                  </Link>
+                </div>
               </div>
             </div>
 
@@ -138,6 +179,9 @@ export function SiteHeader() {
             </a>
             <Link href="/faq" className="hover:text-teal transition-colors">
               {UI_COPY.nav.faq[locale]}
+            </Link>
+            <Link href="/vendors/apply" className="hover:text-teal transition-colors">
+              {vendorLabel}
             </Link>
             <a href="/#contact" className="hover:text-teal transition-colors">
               {UI_COPY.nav.contact[locale]}
@@ -158,6 +202,7 @@ export function SiteHeader() {
               onClick={() => setMobileOpen((prev) => !prev)}
               className="lg:hidden inline-flex items-center justify-center rounded-md border border-card-border p-2 text-navy hover:bg-ivory cursor-pointer"
               aria-label="Toggle menu"
+              aria-expanded={mobileOpen}
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -168,25 +213,60 @@ export function SiteHeader() {
         {mobileOpen && (
           <div className="lg:hidden border-t border-card-border bg-white">
             <div className="section-container flex flex-col gap-1 py-4 text-sm font-medium text-navy">
-              <Link href="/" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 hover:bg-ivory">
+              <Link
+                href="/"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-lg px-3 py-2 hover:bg-ivory"
+              >
                 {UI_COPY.nav.home[locale]}
               </Link>
-              <a href="/#events" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 hover:bg-ivory">
+              <a
+                href="/#events"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-lg px-3 py-2 hover:bg-ivory"
+              >
                 {UI_COPY.nav.events[locale]}
               </a>
-              <a href="/#planner" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 hover:bg-ivory">
+              <a
+                href="/#planner"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-lg px-3 py-2 hover:bg-ivory"
+              >
                 {UI_COPY.nav.planner[locale]}
               </a>
-              <Link href="/services" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 hover:bg-ivory">
+              <Link
+                href="/services"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-lg px-3 py-2 hover:bg-ivory"
+              >
                 {UI_COPY.nav.services[locale]}
               </Link>
-              <a href="/#gallery" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 hover:bg-ivory">
+              <a
+                href="/#gallery"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-lg px-3 py-2 hover:bg-ivory"
+              >
                 {UI_COPY.nav.gallery[locale]}
               </a>
-              <Link href="/faq" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 hover:bg-ivory">
+              <Link
+                href="/faq"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-lg px-3 py-2 hover:bg-ivory"
+              >
                 {UI_COPY.nav.faq[locale]}
               </Link>
-              <Link href="/my" onClick={() => setMobileOpen(false)} className="rounded-lg px-3 py-2 hover:bg-ivory">
+              <Link
+                href="/vendors/apply"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-lg px-3 py-2 hover:bg-ivory text-teal font-semibold"
+              >
+                {vendorLabel}
+              </Link>
+              <Link
+                href="/my"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-lg px-3 py-2 hover:bg-ivory"
+              >
                 {UI_COPY.nav.myEvents[locale]}
               </Link>
               <button

@@ -2,9 +2,18 @@
 
 import React, { createContext, useContext, useState } from "react";
 
+export type VenueMode = "RECOMMEND" | "CURATED" | "OWN_VENUE" | "UNLISTED";
+
 export interface EnquiryPrefill {
   eventType?: string;
+  occasionSlug?: string;
   guests?: number;
+  venueMode?: VenueMode;
+  preferredArea?: string;
+  preferredVenueId?: string;
+  preferredVenueName?: string;
+  needsTransport?: boolean;
+  needsAccommodation?: boolean;
   message?: string;
 }
 
