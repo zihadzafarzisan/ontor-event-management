@@ -28,7 +28,7 @@ Every production release must include:
 
 ## 2. Release History
 
-### `[v0.1.0]` — 2026-12-22 — Foundation Scaffold, Reverse Engineering & Documentation Suite
+### `[v0.1.0]` (2026-12-22): Foundation Scaffold, Reverse Engineering & Documentation Suite
 
 **Release Type:** Initial Foundation / Pre-MVP Prototype (`package.json` version `0.1.0`)  
 **Environment:** Local Development & Documentation Baseline  
@@ -51,11 +51,11 @@ Every production release must include:
 
 ---
 
-## 3. Production Launch Release Template (`[v1.0.0]` — Upcoming MVP Go-Live)
+## 3. Production Launch Release Template (`[v1.0.0]`, Upcoming MVP Go-Live)
 
 > **Instructions for Release Manager:** Fill in the exact commit SHA, launch timestamp (BST), and verified counts during the `v1.0.0` Go-Live cutover.
 
-### `[v1.0.0]` — `YYYY-MM-DD` — Production MVP Launch (`www.ontorevents.com`)
+### `[v1.0.0]` (`YYYY-MM-DD`): Production MVP Launch (`www.ontorevents.com`)
 
 **Release Type:** Major Production Launch (Phase 1 MVP)  
 **Git Tag / Commit:** `v1.0.0` (`<commit-sha>`)  
@@ -70,7 +70,7 @@ Every production release must include:
 * **SEO & Observability:** Schema.org JSON-LD (`LocalBusiness`, `WebSite`, `Service`, `FAQPage`), `hreflang` alternates, dynamic `sitemap.xml`, `llms.txt`, Sentry monitoring, and consent-aware analytics.
 
 #### Database Migrations Included
-* `2026XXXX_init_core_schema` — Creates `User`, `Session`, `Occasion`, `Service`, `Venue`, `Enquiry`, `Quotation`, `QuotationItem`, `Booking`, `Payment`, `Guest`, `VendorApplication`, `GalleryItem`, `NewsletterSubscriber`, and `AuditLog` tables.
+* `2026XXXX_init_core_schema`: Creates `User`, `Session`, `Occasion`, `Service`, `Venue`, `Enquiry`, `Quotation`, `QuotationItem`, `Booking`, `Payment`, `Guest`, `VendorApplication`, `GalleryItem`, `NewsletterSubscriber`, and `AuditLog` tables.
 
 #### Security & Compliance
 * Enforced TLS 1.3, HSTS, strict CSP headers, Auth.js HTTP-only cookies, Upstash Redis sliding-window rate limiting, and non-reservation advance-payment notice banner.

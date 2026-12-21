@@ -1,9 +1,9 @@
-# Booking & Payment Policy — Ontor Event Management
+# Booking & Payment Policy: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-LEG-058` |
-| **Phase** | Phase 8 — Legal & Compliance |
+| **Phase** | Phase 8: Legal & Compliance |
 | **Version** | 1.0.0 (Draft for Legal & Finance Review) |
 | **Status** | Phase 1 Active (Offline Payments); Phase 2 Online Gateways Specified |
 | **Last Updated** | 2026-12-22 |
@@ -17,7 +17,7 @@
 
 ## 1. End-to-End Booking Lifecycle
 
-Ontor Event Management operates on a **custom itemised quotation** model — we do not auto-book dates or charge instant shopping-cart checkouts without team verification.
+Ontor Event Management operates on a **custom itemised quotation** model. We do not auto-book dates or charge instant shopping-cart checkouts without team verification.
 
 ```mermaid
 flowchart LR
@@ -68,20 +68,20 @@ Payment schedules vary by event scale and third-party vendor commitments. Your e
 
 ## 3. Accepted Payment Methods (Phase 1 vs Phase 2)
 
-### 3.1 Phase 1 — Verified Offline Payments (Current Launch Model)
+### 3.1 Phase 1: Verified Offline Payments (Current Launch Model)
 > **No online card or wallet payments are processed directly on the website in Phase 1.** This ensures every booking is human-reviewed for venue availability before money changes hands.
 
 Accepted Phase 1 channels:
-1. **Bank Transfer (BEFTN / NPSB / RTGS):** Direct transfer to Ontor Event Management Bangladesh's official corporate bank account (exact account details appear solely on your official BDT quotation/invoice — never transfer to personal accounts).
+1. **Bank Transfer (BEFTN / NPSB / RTGS):** Direct transfer to Ontor Event Management Bangladesh's official corporate bank account (exact account details appear solely on your official BDT quotation/invoice; never transfer to personal accounts).
 2. **Account Payee Cheque / Pay Order:** Payable to **Ontor Event Management Bangladesh** (booking confirmation occurs upon cheque clearance).
 3. **In-Person Payment at Banani Office:** Cash (within Bangladesh regulatory cash limits) or bank deposit slip verification at our Banani, Dhaka 1213 office during business hours (Saturday–Thursday, 9:00 AM–6:00 PM BST), with an immediate numbered printed/digital receipt.
 
 *Verification Workflow:* After paying via bank transfer, clients upload the transfer slip/reference in `/my` or share via official email/WhatsApp. Finance verifies bank credit within **1 business day** and updates the booking status to **`CONFIRMED`**.
 
-### 3.2 Phase 2 — Online Payment Gateways (Planned Roadmap)
+### 3.2 Phase 2: Online Payment Gateways (Planned Roadmap)
 When Phase 2 launches, authenticated clients in `/my` will additionally be able to settle approved quotation milestones online via Bangladesh-regulated gateways:
 * **SSLCommerz** (Visa, Mastercard, American Express, local bank internet banking).
-* **bKash** (Merchant Checkout API — tokenized/official merchant flow).
+* **bKash** (Merchant Checkout API, tokenized/official merchant flow).
 * **Nagad** (Merchant Gateway API).
 
 **Phase 2 Safeguards:**

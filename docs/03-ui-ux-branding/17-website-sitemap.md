@@ -1,9 +1,9 @@
-# Website Sitemap — Ontor Event Management
+# Website Sitemap: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-DOC-17` |
-| **Phase** | Phase 3 — UI/UX & Branding |
+| **Phase** | Phase 3: UI/UX & Branding |
 | **Version** | `1.0.0` |
 | **Status** | Approved for Production |
 | **Owner** | Lead Information Architect |
@@ -120,7 +120,7 @@ flowchart TD
 | `/admin/quotes` | Quotation list (Draft, Sent, Expiring Soon, Approved, Expired) | `SUPER_ADMIN`, `COORDINATOR`, `FINANCE` |
 | `/admin/quotes/new` & `[id]` | Interactive BDT line-item quotation composer + PDF preview + Send | `SUPER_ADMIN`, `COORDINATOR` |
 | `/admin/bookings` | Confirmed bookings schedule, payment verification, run-of-show status | `SUPER_ADMIN`, `COORDINATOR`, `FINANCE` |
-| `/admin/venues` | Curated Venue Directory CMS (add/edit 48+ Dhaka/Cox's Bazar/Sundarbans venues) | `SUPER_ADMIN`, `CONTENT_EDITOR` |
+| `/admin/venues` | Venue Directory CMS (add/edit 48+ Dhaka/Cox's Bazar/Sundarbans venues) | `SUPER_ADMIN`, `CONTENT_EDITOR` |
 | `/admin/gallery` | Portfolio image upload, category assignment, bilingual title/subtitle | `SUPER_ADMIN`, `CONTENT_EDITOR` |
 | `/admin/vendors` | Vendor application review queue, approval/rejection, contact directory | `SUPER_ADMIN`, `COORDINATOR` |
 | `/admin/settings` | Brand contact info, seasonal notices, office hours, staff role management | `SUPER_ADMIN` |
@@ -145,9 +145,9 @@ Certain high-value surfaces exist across routes rather than occupying standalone
 1. **Global Enquiry Modal (`EnquiryModal` via `EnquiryContext`):** Mounted in `Providers.tsx` and invocable from Header `Start Planning`, Planner `Send My Plan & Get a Free Quote`, Service Detail `Get a Free Quote`, Footer `Send an enquiry`, FAQ CTA, and Left-edge Sticky Tab.
 2. **Homepage Section Anchors:** `/#events`, `/#planner`, `/#why`, `/#services`, `/#gallery`, `/#contact`.
 3. **Persistent Floating Layer (`FloatingUI`):**
-   * Left-edge vertical tab (`Plan your event`) — desktop/tablet (`md+`), hidden on `/admin` and `/my/*`.
-   * Bottom-right WhatsApp FAB (`#25D366`) — public routes only, hidden on `/admin`.
-   * Bottom-center Cookie Consent Toast — dismissed upon localStorage selection (`ontor-cookie-choice`).
+   * Left-edge vertical tab (`Plan your event`): desktop/tablet (`md+`), hidden on `/admin` and `/my/*`.
+   * Bottom-right WhatsApp FAB (`#25D366`): public routes only, hidden on `/admin`.
+   * Bottom-center Cookie Consent Toast: dismissed upon localStorage selection (`ontor-cookie-choice`).
 
 ---
 

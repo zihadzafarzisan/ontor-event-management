@@ -1,9 +1,9 @@
-# Terms and Conditions — Ontor Event Management
+# Terms and Conditions: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-LEG-056` |
-| **Phase** | Phase 8 — Legal & Compliance |
+| **Phase** | Phase 8: Legal & Compliance |
 | **Version** | 1.0.0 (Draft for Legal Review) |
 | **Status** | Pending Bangladesh Legal Counsel Sign-Off |
 | **Effective Date** | Upon Production Launch (v1.0.0) |

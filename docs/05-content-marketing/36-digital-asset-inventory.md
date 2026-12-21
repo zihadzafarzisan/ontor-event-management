@@ -1,9 +1,9 @@
-# Digital Asset Inventory — Ontor Event Management
+# Digital Asset Inventory: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-DOC-36` |
-| **Phase** | Phase 5 — Content & Marketing |
+| **Phase** | Phase 5: Content & Marketing |
 | **Version** | `1.0.0` |
 | **Status** | Production Readiness Specification |
 | **Owner** | Creative Producer & Frontend Lead |
@@ -37,7 +37,7 @@ public/
 │       └── og-svc-<slug>.jpg     (8 service social cards, 1200x630)
 ```
 
-**Naming Rule:** `<prefix>-<canonical-slug>[-<variant>].<ext>` — strictly lowercase ASCII (`a-z`, `0-9`, `-`), no spaces, no Bengali characters in filenames, and descriptive slugs for Google Image SEO.
+**Naming Rule:** `<prefix>-<canonical-slug>[-<variant>].<ext>`: strictly lowercase ASCII (`a-z`, `0-9`, `-`), no spaces, no Bengali characters in filenames, and descriptive slugs for Google Image SEO.
 
 ---
 
@@ -78,7 +78,7 @@ Target render geometry: `h-24` to `h-32` card header (`aspect-[16/10]` source at
 | 15 | `sports` | `occ-sports.webp` | Tournament start/finish branding gate & trophy dais | Sports tournament branding arch and prize distribution podium |
 | 16 | `festivals` | `occ-festivals.webp` | Pahela Baishakh marigold & terracotta artisan stall decor | Vibrant Bangladeshi Pahela Baishakh festival decor with marigold garlands |
 | 17 | `destination` | `occ-destination.webp` | Golden-hour Cox's Bazar beachfront ceremony canopy | Sunset beachfront wedding canopy setup in Cox's Bazar |
-| 18 | `custom` | `occ-custom.webp` | Bespoke outdoor chandelier lounge & custom table styling | Bespoke custom event lounge with chandeliers and floral installations |
+| 18 | `custom` | `occ-custom.webp` | Custom outdoor chandelier lounge & tailored table styling | Custom event lounge with chandeliers and floral installations |
 
 ### 2.3 8 Core Service Cover Images & OG Cards (`SERVICES`)
 
@@ -95,7 +95,7 @@ Target dimensions: Card & Hero cover `1600×900` (`<=140 KB` WebP) + matching `1
 | 7 | `catering` | `svc-catering.webp` | `og-svc-catering.jpg` | Traditional copper handi kacchi buffet & live fuchka/dessert counter |
 | 8 | `destination-events` | `svc-destination-events.webp` | `og-svc-destination-events.jpg` | Cox's Bazar twilight beach dinner & Sundarbans river cruise deck |
 
-### 2.4 Filterable Gallery Photography (`GALLERY_ITEMS` — 8 Launch Minimum, 24+ Target)
+### 2.4 Filterable Gallery Photography (`GALLERY_ITEMS`: 8 Launch Minimum, 24+ Target)
 
 Target dimensions: `aspect-[4/3]`, `1200×900` master (`<=120 KB` WebP via `next/image` responsive `srcset`). Current 8 seed items (`g1`–`g8`) transition from CSS gradient concept tiles to verified Ontor photography:
 
@@ -116,7 +116,7 @@ Target dimensions: `aspect-[4/3]`, `1200×900` master (`<=120 KB` WebP via `next
 
 ## 3. UI Icon Inventory (`lucide-react`)
 
-All UI iconography is tree-shaken inline SVG from `lucide-react` (`^0.475.0`, MIT License) — zero custom sprite sheets or icon font downloads:
+All UI iconography is tree-shaken inline SVG from `lucide-react` (`^0.475.0`, MIT License), with zero custom sprite sheets or icon font downloads:
 * **Navigation & Chrome:** `Sparkles`, `Phone`, `Mail`, `User`, `MapPin`, `Globe`, `ChevronDown`, `Menu`, `X`, `Clock`, `MessageCircle`, `ArrowLeft`, `ArrowRight`.
 * **Planner & Conversion:** `Building2`, `Users`, `Search`, `ExternalLink`, `Check`, `CheckCircle2`, `CalendarHeart`, `Lock`.
 * **Portal & Admin Extensions (Phase 2):** `FileText`, `Download`, `Upload`, `Calendar`, `CreditCard`, `Send`, `Plus`, `Filter`, `AlertCircle`, `Trash2`, `Edit3`.

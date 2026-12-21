@@ -138,7 +138,7 @@ export default function CancellationPolicyPage() {
           </h2>
           <p className="text-sm text-navy/80 leading-relaxed">
             {isEn
-              ? "In qualifying Force Majeure events—such as BMD Cyclone Danger Signals affecting Cox's Bazar or the Sundarbans, severe flooding, government lockdowns, or official venue closures—we prioritize penalty-free postponement within 6–9 months applying 100% of Ontor service payments as credit. If postponement is impossible, all unspent Ontor service fees (less documented out-of-pocket costs) are refunded."
+              ? "In qualifying Force Majeure events (such as BMD Cyclone Danger Signals affecting Cox's Bazar or the Sundarbans, severe flooding, government lockdowns, or official venue closures), we prioritize penalty-free postponement within 6–9 months applying 100% of Ontor service payments as credit. If postponement is impossible, all unspent Ontor service fees (less documented out-of-pocket costs) are refunded."
               : "ঘূর্ণিঝড়ের বিপদ সংকেত, ভয়াবহ বন্যা, সরকারি লকডাউন বা কর্তৃপক্ষের ভেন্যু বন্ধ ঘোষণার মতো অপ্রত্যাশিত পরিস্থিতিতে কোনো জরিমানা ছাড়াই ৬–৯ মাসের মধ্যে তারিখ পরিবর্তনের অগ্রাধিকার দেওয়া হয়। তারিখ পরিবর্তন অসম্ভব হলে অব্যবহৃত সার্ভিস ফি ফেরত দেওয়া হয়।"}
           </p>
           <p className="text-sm text-navy/80 leading-relaxed">

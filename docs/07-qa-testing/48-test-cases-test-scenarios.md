@@ -1,9 +1,9 @@
-# Test Cases & Test Scenarios — Ontor Event Management
+# Test Cases & Test Scenarios: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-QA-048` |
-| **Phase** | Phase 7 — Quality Assurance & Testing |
+| **Phase** | Phase 7: Quality Assurance & Testing |
 | **Version** | 1.0.0 |
 | **Status** | Active Test Suite (`TC-01` – `TC-35`) |
 | **Last Updated** | 2026-12-22 |
@@ -80,7 +80,7 @@
 | **TC-25** | Unauthenticated access redirect on protected `/my/*` routes | P0 | E2E / API | Logged-out browser | 1. Request `/my/quotes`, `/my/guests`, and `GET /api/portal/enquiries`. | Page routes redirect to `/my` sign-in screen with `callbackUrl`; API endpoints return `401 Unauthorized` with no leaked record data. |
 | **TC-26** | Client sign-up, email verification & sign-in flow | P0 | E2E | Staging Auth.js + Mailpit/Resend | 1. Register new client account with strong password.<br>2. Verify email token.<br>3. Sign in with valid credentials.<br>4. Retry with wrong password 5 times. | Account created with hashed password (Argon2id/bcrypt); valid login sets `HttpOnly`, `Secure`, `SameSite=Lax` session cookie and opens `/my` dashboard; invalid attempts return generic error (no user enumeration) and trigger rate limit. |
 | **TC-27** | View itemised BDT quotation & approve before expiry | P0 | E2E / API | Signed in as `client.test@ontorevents.com` with active quote | 1. Open quotation detail in `/my/quotes`.<br>2. Verify line items sum to total BDT, advance amount, and `validUntil` date.<br>3. Click `"Approve Quotation"`. | Status transitions `SENT → APPROVED`, approval timestamp and user ID recorded in audit log, and offline advance payment instructions appear. |
-| **TC-28** | Expired quotation blocks self-service approval | P0 | API / E2E | Quote with `validUntil < now()` | 1. Attempt to approve expired quote via UI and direct `POST /api/portal/quotes/:id/approve`. | UI disables Approve button with `"Quotation Expired — Request Updated Quote"` notice; direct API call returns `409 Conflict` / `422 Unprocessable Entity`. |
+| **TC-28** | Expired quotation blocks self-service approval | P0 | API / E2E | Quote with `validUntil < now()` | 1. Attempt to approve expired quote via UI and direct `POST /api/portal/quotes/:id/approve`. | UI disables Approve button with `"Quotation Expired: Request Updated Quote"` notice; direct API call returns `409 Conflict` / `422 Unprocessable Entity`. |
 | **TC-29** | Guest list & RSVP CRUD + CSV export in `/my/guests` | P1 | E2E | Signed in as `client.test@ontorevents.com` with confirmed booking | 1. Add guest (Name, Phone/WhatsApp, Email, Dietary note, Table `#4`, RSVP `CONFIRMED`).<br>2. Edit RSVP to `DECLINED`.<br>3. Delete test guest. | CRUD operations persist to PostgreSQL, summary counts (`Confirmed`, `Pending`, `Declined`) update accurately, and CSV export strips CSV formula-injection prefixes (`=`, `+`, `-`, `@`). |
 | **TC-30** | Cross-tenant IDOR protection on `/my` resources | P0 | API | Signed in as `client.other@ontorevents.com` | 1. Call `GET /api/portal/enquiries/{client_test_id}`, `GET /api/portal/quotes/{client_test_quote_id}`, and `PATCH /api/portal/guests/{client_test_guest_id}`. | Every request returns `403 Forbidden` or `404 Not Found`; zero fields from `client.test`'s records appear in response body or error stack. |
 

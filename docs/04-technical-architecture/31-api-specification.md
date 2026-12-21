@@ -1,9 +1,9 @@
-# API Specification — Ontor Event Management (`/api/v1`)
+# API Specification: Ontor Event Management (`/api/v1`)
 
 | Metadata Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-API-031` |
-| **Phase** | Phase 4 — Technical Architecture |
+| **Phase** | Phase 4: Technical Architecture |
 | **Version** | `1.0.0` |
 | **Status** | Approved for Implementation |
 | **Owner** | Technical Architecture & Development Lead |

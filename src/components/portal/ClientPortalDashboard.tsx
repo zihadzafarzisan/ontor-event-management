@@ -533,8 +533,8 @@ export function ClientPortalDashboard() {
       showToast(
         "success",
         isEn
-          ? `Quotation approved! Booking ${bookingCode ?? ""} created — upload your offline advance receipt below to confirm.`
-          : `কোটেশন অনুমোদিত হয়েছে! বুকিং ${bookingCode ?? ""} তৈরি হয়েছে — নিশ্চিত করতে নিচে অগ্রিম পেমেন্টের প্রমাণ জমা দিন।`
+          ? `Quotation approved. Booking ${bookingCode ?? ""} created. Upload your offline advance receipt below to confirm.`
+          : `কোটেশন অনুমোদিত হয়েছে। বুকিং ${bookingCode ?? ""} তৈরি হয়েছে। নিশ্চিত করতে নিচে অগ্রিম পেমেন্টের প্রমাণ জমা দিন।`
       );
       await fetchPortalData();
       setActiveTab("bookings");
@@ -1917,7 +1917,7 @@ export function ClientPortalDashboard() {
                   >
                     {bookings.map((b) => (
                       <option key={b.id} value={b.id}>
-                        {b.bookingCode} — {b.eventTitle || b.occasionLabel || "Event"} (
+                        {b.bookingCode} · {b.eventTitle || b.occasionLabel || "Event"} (
                         {b.confirmedGuests} guests)
                       </option>
                     ))}
@@ -2127,7 +2127,7 @@ export function ClientPortalDashboard() {
                                 {g.fullName}
                               </td>
                               <td className="px-5 py-3 text-navy/75">
-                                <div>{g.phone || "—"}</div>
+                                <div>{g.phone || "-"}</div>
                                 {g.email && (
                                   <div className="text-[11px] text-navy/55">
                                     {g.email}
@@ -2135,10 +2135,10 @@ export function ClientPortalDashboard() {
                                 )}
                               </td>
                               <td className="px-5 py-3 font-mono text-navy">
-                                {g.tableNo || g.tableNumber || "—"}
+                                {g.tableNo || g.tableNumber || "-"}
                               </td>
                               <td className="px-5 py-3 text-navy/75">
-                                {g.dietaryNotes || "—"}
+                                {g.dietaryNotes || "-"}
                               </td>
                               <td className="px-5 py-3">
                                 <span

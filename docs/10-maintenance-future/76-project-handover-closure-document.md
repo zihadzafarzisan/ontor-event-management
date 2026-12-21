@@ -36,7 +36,7 @@ This document formalizes the complete transfer of source code, cloud infrastruct
 
 ## 3. Credential, Account & Access Transfer Matrix
 
-> **Security Mandate:** All root/billing ownership of third-party accounts **must** belong to **Ontor Event Management Bangladesh** corporate email addresses (e.g., `admin@ontorevents.com` / `tech-ops@ontorevents.com`) with MFA enforced. Never transfer passwords over plain email or WhatsApp — transfer exclusively via the organization's shared encrypted password vault (e.g., 1Password / Bitwarden) and verify MFA takeover during handover.
+> **Security Mandate:** All root/billing ownership of third-party accounts **must** belong to **Ontor Event Management Bangladesh** corporate email addresses (e.g., `admin@ontorevents.com` / `tech-ops@ontorevents.com`) with MFA enforced. Never transfer passwords over plain email or WhatsApp. Transfer them exclusively via the organization's shared encrypted password vault (e.g., 1Password / Bitwarden) and verify MFA takeover during handover.
 
 | Platform / Service | Account Purpose | Primary Owner (Client) | Backup Owner | Transfer Actions Required | Verified |
 | --- | --- | --- | --- | --- | :---: |
@@ -47,7 +47,7 @@ This document formalizes the complete transfer of source code, cloud infrastruct
 | **Managed PostgreSQL (Neon / Supabase)** | Prod & Staging databases, PITR backups | Tech Ops Lead | Managing Director | Transfer Org Owner & billing; rotate `DATABASE_URL`/`DIRECT_URL` credentials | [ ] |
 | **Resend** | Transactional email (`ontorevents.com`) | Tech Ops Lead | Banani Ops Manager | Transfer account ownership; rotate `RESEND_API_KEY` | [ ] |
 | **Cloudinary** *(if used)* | Image CDN & transformations | Tech Ops Lead | Creative Lead | Transfer admin ownership & API secret | [ ] |
-| **Upstash Redis** | API & Auth rate limiting | Tech Ops Lead | — | Transfer org ownership & rotate REST token | [ ] |
+| **Upstash Redis** | API & Auth rate limiting | Tech Ops Lead | - | Transfer org ownership & rotate REST token | [ ] |
 | **Sentry & Better Stack/Checkly** | Error tracking & uptime alerting | Tech Ops Lead | Banani Ops Manager | Confirm alert routing to client on-call phones & `#ontor-incidents` | [ ] |
 | **Google Search Console & Analytics** | SEO indexing & conversion tracking | Marketing / Ops Lead | Managing Director | Grant `Owner` role; verify `sitemap.xml` & `GA4`/Plausible access | [ ] |
 | **Application `SUPER_ADMIN` (`/admin`)** | Back-office RBAC & staff management | Managing Director | Banani Ops Manager | Create 2 named client `SUPER_ADMIN` accounts; deactivate setup/test accounts | [ ] |

@@ -1,14 +1,14 @@
-# User Acceptance Testing (UAT) Plan & Sign-Off — Ontor Event Management
+# User Acceptance Testing (UAT) Plan & Sign-Off: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-QA-054` |
-| **Phase** | Phase 7 — Quality Assurance & Testing |
+| **Phase** | Phase 7: Quality Assurance & Testing |
 | **Version** | 1.0.0 |
 | **Status** | Ready for Staging UAT Cycle |
 | **Last Updated** | 2026-12-22 |
 | **Owner** | Product / Operations Lead & QA Lead, Ontor Event Management Bangladesh |
-| **Environment** | Staging (`https://staging.ontorevents.com`) — Dhaka Business Review |
+| **Environment** | Staging (`https://staging.ontorevents.com`), Dhaka Business Review |
 
 ---
 
@@ -72,9 +72,9 @@ Launch of **Ontor Event Management v1.0.0** requires formal sign-off from all re
 
 | Stakeholder Role | Name / Designee | Scope Approved | Decision (`Approved` / `Conditional` / `Rejected`) | Date | Signature / Record |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Founder / Managing Director** | Ontor Event Management Leadership | Overall business readiness & brand standards | Pending UAT Execution | — | — |
-| **Operations & Events Lead (Dhaka)** | Senior Operations Manager | Planner flows, venue catalog, Bengali copy, `/admin` ops | Pending UAT Execution | — | — |
-| **Finance & Accounts Lead** | Accounts Manager | Itemised BDT quotations, offline advance ledger, refund rules | Pending UAT Execution | — | — |
-| **QA Lead** | Quality Assurance Lead | Exit criteria (`47`), `TC-01`–`TC-35`, a11y, perf & security gates | Pending UAT Execution | — | — |
-| **Engineering / Tech Lead** | Lead Full-Stack Engineer | Production stability, migrations, rollback readiness | Pending UAT Execution | — | — |
-| **Legal Counsel (Advisory)** | Bangladesh Legal Advisor | Phase 8 legal policies (`55`–`60`) reviewed prior to public launch | Pending Legal Review | — | — |
+| **Founder / Managing Director** | Ontor Event Management Leadership | Overall business readiness & brand standards | Pending UAT Execution | - | - |
+| **Operations & Events Lead (Dhaka)** | Senior Operations Manager | Planner flows, venue catalog, Bengali copy, `/admin` ops | Pending UAT Execution | - | - |
+| **Finance & Accounts Lead** | Accounts Manager | Itemised BDT quotations, offline advance ledger, refund rules | Pending UAT Execution | - | - |
+| **QA Lead** | Quality Assurance Lead | Exit criteria (`47`), `TC-01`–`TC-35`, a11y, perf & security gates | Pending UAT Execution | - | - |
+| **Engineering / Tech Lead** | Lead Full-Stack Engineer | Production stability, migrations, rollback readiness | Pending UAT Execution | - | - |
+| **Legal Counsel (Advisory)** | Bangladesh Legal Advisor | Phase 8 legal policies (`55`–`60`) reviewed prior to public launch | Pending Legal Review | - | - |

@@ -1,9 +1,9 @@
-# Content Strategy Document — Ontor Event Management
+# Content Strategy Document: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-DOC-34` |
-| **Phase** | Phase 5 — Content & Marketing |
+| **Phase** | Phase 5: Content & Marketing |
 | **Version** | `1.0.0` |
 | **Status** | Approved for Production |
 | **Owner** | Head of Content & Growth Marketing |
@@ -14,9 +14,9 @@
 
 ## 1. Strategic Content Mission
 
-Event planning in Bangladesh is a high-emotion, high-spend decision frequently plagued by opaque pricing, fragmented vendors, and last-minute stress. Ontor Event Management's content strategy converts anxiety into confidence by positioning the brand as **Dhaka's transparent, design-first event partner**:
+Event planning in Bangladesh involves high budgets and high stakes, yet families and corporate teams routinely deal with hidden fees, scattered vendors, and late surprises. Ontor Event Management's content positions the company as **Dhaka's transparent, design-first event partner**:
 
-> **Core Editorial Thesis:** *"Show real Bangladeshi events, explain every step honestly (including how BDT quotes and venue reservations actually work), and invite visitors to configure their vision online in 60 seconds."*
+> **Core Editorial Thesis:** *"Show real Bangladeshi events, explain every step plainly (including how BDT quotes and venue reservations work), and let visitors configure their event plan online in 60 seconds."*
 
 ---
 
@@ -54,7 +54,7 @@ Event demand in Dhaka and across Bangladesh follows strong climatic, fiscal, and
 | :--- | :--- | :--- | :--- |
 | **Peak Winter Wedding & Destination Season** (`Nov – Feb`) | 60%+ of annual Dhaka weddings (Holud/Walima), Cox's Bazar beach weddings, Sundarbans corporate ships, alumni reunions, winter pitha fests, ICCB trade expos | Hero spotlight on Royal Ivory Wedding Stage & Destination Events; *"Book Nov–Mar Winter Dates"* newsletter; Sundarbans & Cox's Bazar resort guides | Start campaigns in **August–September** (2–4 months lead time) |
 | **Spring & Bengali New Year** (`Mar – Apr`) | Pohela Falgun, Pahela Baishakh cultural melas, university convocations, Q1 corporate dealer meets, Pre-Ramadan weddings | Cultural Programmes & Bangladeshi Festivals gallery filter; Campus & Convocation spotlight | Launch in **January–February** |
-| **Ramadan & Eid Season** (`Lunar — shifts ~11 days/yr`) | Corporate & family Iftar mahfils, Eid reunions, Post-Eid wedding surge (Shawwal bookings) | Religious & Family Gatherings + Catering spotlight (*Hygienic Corporate Iftar Buffets*); *"Post-Eid Wedding Slots Open"* planner push | Launch **3 weeks pre-Ramadan**; pivot to Post-Eid weddings in final week of Ramadan |
+| **Ramadan & Eid Season** (`Lunar, shifts ~11 days/yr`) | Corporate & family Iftar mahfils, Eid reunions, Post-Eid wedding surge (Shawwal bookings) | Religious & Family Gatherings + Catering spotlight (*Hygienic Corporate Iftar Buffets*); *"Post-Eid Wedding Slots Open"* planner push | Launch **3 weeks pre-Ramadan**; pivot to Post-Eid weddings in final week of Ramadan |
 | **Monsoon & Corporate Fiscal Close** (`May – Jul`) | Bangladesh FY close (June 30) AGMs, town halls, product launches, indoor 5-star hotel conferences, monsoon-proof indoor birthdays | Corporate Events & Conferences/Exhibitions spotlight; *"Indoor 5-Star & Convention Hall Venues in Dhaka"* guide | Launch in **April–May** |
 | **Autumn & Early-Bird Winter Planning** (`Aug – Oct`) | Durga Puja cultural events, corporate award nights, early-bird wedding venue lock-ins for Nov–Feb | *"Lock Your Winter 2026/27 Venue Early"* planner campaign; Stage Design mockup showcase; Venue Finder directory push | Launch **mid-August** |
 

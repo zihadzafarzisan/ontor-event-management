@@ -1,4 +1,4 @@
-# Project Management Plan (PMP) — Ontor Event Management
+# Project Management Plan (PMP): Ontor Event Management
 
 | Metadata | Value |
 | --- | --- |
@@ -7,7 +7,7 @@
 | **Status** | `Approved` |
 | **Owner** | Technical Project Manager, Ontor Event Management |
 | **Last Updated** | `2026-12-22` |
-| **Phase** | Phase 1 — Business Planning & Discovery |
+| **Phase** | Phase 1: Business Planning & Discovery |
 
 ---
 

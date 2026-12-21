@@ -1,4 +1,4 @@
-# Feature Prioritization Document (MoSCoW) — Ontor Event Management
+# Feature Prioritization Document (MoSCoW): Ontor Event Management
 
 | Metadata | Value |
 | --- | --- |
@@ -7,7 +7,7 @@
 | **Status** | `Approved` |
 | **Owner** | Product Owner & Project Manager, Ontor Event Management |
 | **Last Updated** | `2026-12-22` |
-| **Phase** | Phase 2 — Requirements Engineering |
+| **Phase** | Phase 2: Requirements Engineering |
 
 ---
 
@@ -15,9 +15,9 @@
 
 Features for the Ontor Event Management platform are prioritized using the **MoSCoW framework** combined with **Value vs. Effort scoring** across three release horizons:
 
-* **Phase 1 — MVP Launch (Weeks 1–12):** Core bilingual lead-generation engine (`#planner`), curated venue directory, free itemised BDT quoting, offline advance payment verification, `/my` Client Portal, and `/admin` Operations Dashboard.
-* **Phase 2 — Growth & Fintech Automation (Months 4–6):** Local online payment gateways (**SSLCommerz, bKash, Nagad**), WhatsApp Cloud API automated alerts, client testimonials/social proof widgets, and analytics funnel optimization.
-* **Phase 3 — Scale & Ecosystem Intelligence (Months 7–12):** AI Event Budget Estimator, interactive 3D/AR Stage Previews, Vendor Application & Partner Marketplace, and installable Mobile PWA with QR check-in.
+* **Phase 1 - MVP Launch (Weeks 1–12):** Core bilingual lead-generation engine (`#planner`), curated venue directory, free itemised BDT quoting, offline advance payment verification, `/my` Client Portal, and `/admin` Operations Dashboard.
+* **Phase 2 - Growth & Fintech Automation (Months 4–6):** Local online payment gateways (**SSLCommerz, bKash, Nagad**), WhatsApp Cloud API automated alerts, client testimonials/social proof widgets, and analytics funnel optimization.
+* **Phase 3 - Scale & Ecosystem Intelligence (Months 7–12):** AI Event Budget Estimator, interactive 3D/AR Stage Previews, Vendor Application & Partner Marketplace, and installable Mobile PWA with QR check-in.
 
 ### MoSCoW Definitions
 * **M (Must Have):** Non-negotiable for launch; platform cannot deliver core business value or meet compliance without it.
@@ -27,7 +27,7 @@ Features for the Ontor Event Management platform are prioritized using the **MoS
 
 ---
 
-## 2. Phase 1 — MVP Launch Prioritization (Weeks 1–12)
+## 2. Phase 1: MVP Launch Prioritization (Weeks 1–12)
 
 | Feature ID | Feature Name | MoSCoW | Business Value | Engineering Effort | Linked Req | Release Target |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -52,7 +52,7 @@ Features for the Ontor Event Management platform are prioritized using the **MoS
 
 ---
 
-## 3. Phase 2 — Growth & Local Payment Automation (Months 4–6)
+## 3. Phase 2: Growth & Local Payment Automation (Months 4–6)
 
 | Feature ID | Feature Name | MoSCoW (Phase 1) | Priority (Phase 2) | Strategic Rationale |
 | :---: | :--- | :---: | :---: | :--- |
@@ -65,14 +65,14 @@ Features for the Ontor Event Management platform are prioritized using the **MoS
 
 ---
 
-## 4. Phase 3 — Scale & Ecosystem Intelligence (Months 7–12)
+## 4. Phase 3: Scale & Ecosystem Intelligence (Months 7–12)
 
 | Feature ID | Feature Name | MoSCoW (Phase 1) | Priority (Phase 3) | Strategic Rationale |
 | :---: | :--- | :---: | :---: | :--- |
 | **FEAT-25** | **AI Event Budget Estimator (Instant Ballpark BDT Range in `#planner`)** | **W** | **M** (P3) | Gives visitors an instant non-binding BDT estimate based on occasion, guest count, and venue tier before submitting, boosting lead quality. |
 | **FEAT-26** | **Vendor Application & Partner Portal (`/vendors`)** | **W** | **S** (P3) | Allows photographers, caterers, florists, and AV crews to apply, manage availability, and receive event call-sheets digitally. |
 | **FEAT-27** | **Interactive 3D / Visual Stage Preview & Moodboard Builder** | **W** | **C** (P3) | Differentiates luxury wedding and corporate gala pitches with customizable stage lighting/floral palette previews. |
-| **FEAT-28** | **Mobile PWA with On-Site QR Guest Check-In** | **W** | **S** (P3) | Empowers Ontor floor managers and corporate hosts to scan guest QR invitations at ICCB/hotel entry desks synced live to `/my` RSVP tables. |
+| **FEAT-28** | **Mobile PWA with On-Site QR Guest Check-In** | **W** | **S** (P3) | Lets Ontor floor managers and corporate hosts scan guest QR invitations at ICCB/hotel entry desks, synced live to `/my` RSVP tables. |
 
 ---
 

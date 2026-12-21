@@ -1,9 +1,9 @@
-# Performance Testing Report — Ontor Event Management
+# Performance Testing Report: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-QA-050` |
-| **Phase** | Phase 7 — Quality Assurance & Testing |
+| **Phase** | Phase 7: Quality Assurance & Testing |
 | **Version** | 1.0.0 |
 | **Status** | Performance Budgets & k6 Plan Approved; v0.1.0 Baseline Captured |
 | **Last Updated** | 2026-12-22 |
@@ -18,7 +18,7 @@ Performance directly governs enquiry conversion in Bangladesh, where wedding and
 
 Performance engineering goals:
 1. Maintain **Good** Core Web Vitals on both mobile 4G and desktop broadband.
-2. Keep initial JavaScript payloads lean by leveraging **Next.js 15 Server Components** and avoiding heavy client-side libraries.
+2. Keep initial JavaScript payloads lean by using **Next.js 15 Server Components** and avoiding heavy client-side libraries.
 3. Guarantee API stability under seasonal marketing bursts (e.g., Facebook/Instagram wedding campaign traffic spikes).
 
 ---
@@ -123,7 +123,7 @@ An architectural and bundle review of the v0.1.0 codebase (`Next.js 15.2.4`, `Re
 
 | Area | Current State (v0.1.0) | Assessment | Production Optimization Action |
 | :--- | :--- | :---: | :--- |
-| **Font Loading** | System UI font stack (`system-ui, sans-serif`) — zero external font network requests | **Optimal** | Keep system stack or, if adding `Noto Sans Bengali` / brand display serif, load via `next/font/google` with `display: "swap"` and Bengali subsetting only. |
+| **Font Loading** | System UI font stack (`system-ui, sans-serif`), zero external font network requests | **Optimal** | Keep system stack or, if adding `Noto Sans Bengali` / brand display serif, load via `next/font/google` with `display: "swap"` and Bengali subsetting only. |
 | **Icon Bundle** | `lucide-react` named ES imports (`Building2`, `MapPin`, `Search`, etc.) | **Good** | Tree-shaken cleanly by Next.js; monitor bundle with `@next/bundle-analyzer`. |
 | **Client Hydration Scope** | `HomeClient.tsx`, `EventPlanner.tsx`, `EnquiryModal.tsx`, `FloatingUI.tsx`, `LocaleContext.tsx` run as Client Components | **Watch** | Keep static sections (steps, benefits, service descriptions) rendered via Server Components or split `EnquiryModal` with `next/dynamic` (`ssr: false`) when closed to cut initial JS. |
 | **Gallery & Hero Media** | CSS gradient placeholders in v0.1.0; production will load event photography | **High Risk** | Enforce `next/image` with WebP/AVIF, explicit `width`/`height` (zero CLS), `priority` on hero LCP image only, and lazy loading on `#gallery` and `#events` cards. |
@@ -136,6 +136,6 @@ An architectural and bundle review of the v0.1.0 codebase (`Next.js 15.2.4`, `Re
 
 Before promoting v1.0.0 to production:
 1. Run Lighthouse CI on staging against all 5 core routes using simulated Mobile Slow 4G throttling.
-2. Execute k6 Scenarios **S1**, **S2**, and **S3** against staging (`sin1`) and verify `p95` latencies, zero 5xx responses, and PgBouncer pool utilization `< 75%`.
+2. Execute k6 Scenarios **S1**, **S2**, and **S3** against staging (`sin1`) and verify `p95` latencies, zero 5xx responses, and PgBouncer pool usage `< 75%`.
 3. Confirm `Cache-Control` headers on static assets (`public, max-age=31536000, immutable`) and CDN caching on R2/Cloudinary gallery images.
 4. Archive Lighthouse JSON reports and k6 summary outputs in the release evidence folder for `66-pre-launch-checklist.md`.

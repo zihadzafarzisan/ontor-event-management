@@ -13,7 +13,7 @@
 
 ## 1. Purpose & Support Scope
 
-This plan defines the preventive maintenance schedules, software update policies, support tiers, and **Service Level Agreements (SLAs)** required to keep **Ontor Event Management** secure, fast, and reliable after `v1.0.0` Go-Live — with heightened operational vigilance during Bangladesh's peak wedding & corporate season (**November–March**).
+This plan defines the preventive maintenance schedules, software update policies, support tiers, and **Service Level Agreements (SLAs)** required to keep **Ontor Event Management** secure, fast, and reliable after `v1.0.0` Go-Live, with heightened operational vigilance during Bangladesh's peak wedding & corporate season (**November–March**).
 
 ### Covered Components
 * Next.js 15 App Router frontend & API Route Handlers (Vercel `sin1`)
@@ -42,11 +42,11 @@ This plan defines the preventive maintenance schedules, software update policies
 - [ ] Verify Google Search Console crawl health, indexing errors, and `sitemap.xml` freshness.
 - [ ] Spot-check 5 random curated venue Google Maps links & gallery images for dead links.
 
-### Quarterly Maintenance (Jan, Apr, Jul, Oct — Sunday 10:00 BST)
+### Quarterly Maintenance (Jan, Apr, Jul, Oct; Sunday 10:00 BST)
 - [ ] Execute the **Disaster Recovery Restore Drill** (Doc 65) into an isolated database and log achieved RPO/RTO.
 - [ ] Conduct **Access & Secret Hygiene Review**: review Vercel, Cloudflare, Neon/Supabase, Resend, GitHub, and Sentry admin rosters; rotate 180-day API tokens as scheduled.
 - [ ] Run full **WCAG 2.2 AA accessibility check** (`axe-core` + keyboard navigation + Bengali typography check).
-- [ ] Review hosting utilization & monthly cloud spend against budget (`$60–$132/mo` Phase 1 baseline) and pre-scale before **November 1** peak wedding season.
+- [ ] Review hosting usage & monthly cloud spend against budget (`$60–$132/mo` Phase 1 baseline) and pre-scale before **November 1** peak wedding season.
 - [ ] Review legal policies (`/privacy-policy`, `/terms`, cancellation rules) with Banani leadership for any business policy updates.
 
 ### Annual Maintenance
@@ -60,9 +60,9 @@ This plan defines the preventive maintenance schedules, software update policies
 
 | Tier | Team | Scope of Handling |
 | --- | --- | --- |
-| **Tier 1 — Operations Desk** | Banani Operations Staff (`contact@ontorevents.com` / WhatsApp) | Customer "how-to" questions, manual quote resends, venue/gallery CMS edits, offline payment confirmations |
-| **Tier 2 — Application Support** | Full-Stack Support Engineer | Bug triage, UI/bilingual glitches, `/my` login issues, Resend template fixes, non-critical data corrections |
-| **Tier 3 — Infrastructure & Core Eng** | Lead Architect / DevOps On-Call | Outages, Vercel/DB/Cloudflare incidents, security vulnerabilities, rollbacks, PITR database recovery |
+| **Tier 1: Operations Desk** | Banani Operations Staff (`contact@ontorevents.com` / WhatsApp) | Customer "how-to" questions, manual quote resends, venue/gallery CMS edits, offline payment confirmations |
+| **Tier 2: Application Support** | Full-Stack Support Engineer | Bug triage, UI/bilingual glitches, `/my` login issues, Resend template fixes, non-critical data corrections |
+| **Tier 3: Infrastructure & Core Eng** | Lead Architect / DevOps On-Call | Outages, Vercel/DB/Cloudflare incidents, security vulnerabilities, rollbacks, PITR database recovery |
 
 ---
 
@@ -76,7 +76,7 @@ This plan defines the preventive maintenance schedules, software update policies
 | **P4 (Low)** | Cosmetic tweak, copy typo, minor enhancement | Bengali phrasing polish; icon spacing; FAQ text update | **<= 1 business day** | Scheduled in backlog | **Next sprint / monthly release** | Sat–Thu 09:00–18:00 BST |
 
 ### Peak Wedding Season SLA Boost (November 1 – March 31)
-During Dhaka's peak event season, **P2 incidents impacting enquiry capture, WhatsApp routing, or quotation issuance are automatically elevated to P1 response times** during weekend evenings (Thursday–Saturday, 18:00–23:30 BST).
+During Dhaka's peak event season, **P2 incidents impacting enquiry capture, WhatsApp routing, or quotation issuance are automatically upgraded to P1 response times** during weekend evenings (Thursday–Saturday, 18:00–23:30 BST).
 
 ---
 

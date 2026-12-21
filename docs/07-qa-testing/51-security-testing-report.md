@@ -1,9 +1,9 @@
-# Security Testing Report — Ontor Event Management
+# Security Testing Report: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-QA-051` |
-| **Phase** | Phase 7 — Quality Assurance & Testing |
+| **Phase** | Phase 7: Quality Assurance & Testing |
 | **Version** | 1.0.0 |
 | **Status** | Baseline Code Review Completed; Staging Pen-Test Scheduled |
 | **Last Updated** | 2026-12-22 |
@@ -56,7 +56,7 @@ Ontor Event Management processes sensitive personal and commercial data, includi
 
 ---
 
-## 4. Baseline Security Findings Tracker (v0.1.0 Scaffold — 2026-12-22)
+## 4. Baseline Security Findings Tracker (v0.1.0 Scaffold, 2026-12-22)
 
 The current repository (`v0.1.0`) is a frontend scaffold prior to backend wiring. The following security items are tracked as mandatory engineering tasks before v1.0.0 production launch:
 

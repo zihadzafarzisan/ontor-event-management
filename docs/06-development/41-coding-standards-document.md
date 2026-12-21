@@ -1,9 +1,9 @@
-# Coding Standards Document — Ontor Event Management
+# Coding Standards Document: Ontor Event Management
 
 | Metadata Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-DEV-041` |
-| **Phase** | Phase 6 — Development |
+| **Phase** | Phase 6: Development |
 | **Version** | `1.0.0` |
 | **Status** | Mandatory for All Contributors |
 | **Owner** | Technical Architecture & Development Lead |
@@ -39,7 +39,7 @@
 ### 2.2 Styling & Tailwind CSS v4 Rules
 
 * **Use Brand Tokens Defined in `src/app/globals.css`:** Reference `bg-navy`, `text-gold`, `border-card-border`, `bg-ivory`, `text-teal`, `bg-notice-bg`, `text-notice-text`, `.section-container`, `.btn-gold`, `.btn-outline-navy`, `.heading-xl`, and `.heading-lg` instead of repeating raw hex values.
-* **No Inline Styles for Static Layout:** Only use `style={{ ... }}` for genuinely dynamic values or bespoke CSS properties not cleanly expressible in utilities (e.g., `writingMode: "vertical-rl"` in `FloatingUI.tsx`).
+* **No Inline Styles for Static Layout:** Only use `style={{ ... }}` for genuinely dynamic values or custom CSS properties not cleanly expressible in utilities (e.g., `writingMode: "vertical-rl"` in `FloatingUI.tsx`).
 * **Accessible Interactive Controls:** Always include `type="button"` on non-submit `<button>` elements, `aria-label` on icon-only buttons, and `rel="noopener noreferrer"` on `target="_blank"` links.
 
 ---

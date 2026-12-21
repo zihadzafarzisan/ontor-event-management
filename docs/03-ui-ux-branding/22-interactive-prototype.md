@@ -1,9 +1,9 @@
-# Interactive Prototype Specification — Ontor Event Management
+# Interactive Prototype Specification: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-DOC-22` |
-| **Phase** | Phase 3 — UI/UX & Branding |
+| **Phase** | Phase 3: UI/UX & Branding |
 | **Version** | `1.0.0` |
 | **Status** | Approved for Usability Validation |
 | **Owner** | Lead UX Designer & Frontend Architect |
@@ -14,7 +14,7 @@
 
 ## 1. Prototype Strategy (Code-First Live Prototype)
 
-Rather than maintaining a stale static click-through deck, Ontor Event Management uses the **live Next.js 15 App Router scaffold (`src/app/**`, `src/components/**`)** as the canonical high-fidelity interactive prototype, backed by deterministic data in `src/data/site.ts`. This allows real Bangladeshi prospective clients and internal Dhaka coordinators to test actual fluid typography, Bengali script toggling, live venue search filtering, and mobile touch ergonomics on real Android and iOS devices before backend APIs are wired.
+Ontor Event Management uses the **live Next.js 15 App Router scaffold (`src/app/**`, `src/components/**`)** as its working interactive prototype instead of a static click-through deck, backed by deterministic data in `src/data/site.ts`. Prospective clients and Dhaka coordinators can test fluid typography, Bengali script toggling, live venue search, and mobile touch targets on real Android and iOS devices before backend APIs are wired.
 
 ---
 
@@ -71,7 +71,7 @@ Conduct moderated 30-minute remote or in-person (Banani office) sessions with re
 | Task # | Persona Focus | Exact Task Prompt Given to Participant | Target Success Metric |
 | :--- | :--- | :--- | :--- |
 | **T1** | First Impression & Trust | *"Spend 20 seconds on the homepage without scrolling past the notice strip. In your own words, what does Ontor Event Management do, and can you book a hotel hall instantly here?"* | `>=90%` accurately identify custom BDT quote model and understand venue preferences are **not** instant reservations. |
-| **T2** | Planner + Curated Venue | *"You are planning a 500-guest Wedding Reception in Banani or Gulshan and need hotel accommodation for out-of-town relatives. Use the site to find a 5-star hotel in Banani and submit a quote request."* | `>=85%` complete in `<90s` without moderator hints; verify pre-fill carries `Sheraton Dhaka`, `500`, and `Accommodation` into modal. |
+| **T2** | Planner + Listed Venue | *"You are planning a 500-guest Wedding Reception in Banani or Gulshan and need hotel accommodation for out-of-town relatives. Use the site to find a 5-star hotel in Banani and submit a quote request."* | `>=85%` complete in `<90s` without moderator hints; verify pre-fill carries `Sheraton Dhaka`, `500`, and `Accommodation` into modal. |
 | **T3** | BYO Venue + Bengali Mode | *"Switch the website into Bengali. Imagine you want to host a 120-guest Birthday Party on your own Dhanmondi apartment rooftop. Request a quote for that."* | `>=90%` locate `বাংলা` toggle in `<15s` and select `"আমার নিজস্ব ভেন্যু আছে"` inside the venue accordion. |
 | **T4** | Corporate Service Verification | *"You work in HR and need to confirm whether Ontor provides formal corporate invoices and LED walls for an AGM. Find the answer and locate how to get a quote."* | `>=85%` navigate to `/services/corporate-events` and expand the FAQ within `<60s`. |
 | **T5** | Mobile Recovery & Escape Hatch | *"On your phone, suppose you have a rough budget of 6 lakh BDT but prefer chatting instead of filling out a long form. Show how you would reach Ontor immediately."* | `100%` spot either the bottom-right WhatsApp FAB or the modal WhatsApp/Phone footer within `<10s`. |

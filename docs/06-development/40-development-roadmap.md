@@ -1,9 +1,9 @@
-# Development Roadmap — Ontor Event Management
+# Development Roadmap: Ontor Event Management
 
 | Metadata Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-DEV-040` |
-| **Phase** | Phase 6 — Development |
+| **Phase** | Phase 6: Development |
 | **Version** | `1.0.0` |
 | **Status** | Approved for Execution |
 | **Owner** | Technical Architecture & Development Lead |
@@ -17,8 +17,8 @@
 
 The engineering delivery plan evolves the existing Next.js 15 frontend scaffold (`src/app`, `src/components`, `src/data/site.ts`) into a full-stack production platform in two major commercial releases:
 
-* **Release 1.0 (Phase 1 MVP — Sprints 0–5, Weeks 1–12):** Production bilingual storefront, database-backed `#planner` & Enquiry workflow, itemised BDT Quotation Builder + PDF export, Auth.js v5 Client Portal (`/my`) with Guest/RSVP manager, Operations Admin Dashboard (`/admin`) with offline advance payment verification, Vendor applications, and SEO/Security launch readiness.
-* **Release 2.0 (Phase 2 Growth — Sprints 6–8, Weeks 13–18):** Online BDT payment gateways (SSLCommerz, bKash, Nagad), WhatsApp Cloud API automated templates, client-coordinator messaging & file rooms, Google Places venue autocomplete, and advanced analytics dashboards.
+* **Release 1.0 (Phase 1 MVP, Sprints 0–5, Weeks 1–12):** Production bilingual storefront, database-backed `#planner` & Enquiry workflow, itemised BDT Quotation Builder + PDF export, Auth.js v5 Client Portal (`/my`) with Guest/RSVP manager, Operations Admin Dashboard (`/admin`) with offline advance payment verification, Vendor applications, and SEO/Security launch readiness.
+* **Release 2.0 (Phase 2 Growth, Sprints 6–8, Weeks 13–18):** Online BDT payment gateways (SSLCommerz, bKash, Nagad), WhatsApp Cloud API automated templates, client-coordinator messaging & file rooms, Google Places venue autocomplete, and advanced analytics dashboards.
 
 ```mermaid
 flowchart LR
@@ -38,7 +38,7 @@ flowchart LR
 
 ### Sprint 0 (Weeks 1–2): Engineering Foundation, Prisma Schema & CI/CD
 
-* **Goal:** Establish rock-solid database, linting, testing, and preview deployment infrastructure without breaking the existing scaffold.
+* **Goal:** Set up database, linting, testing, and preview deployment infrastructure without breaking the existing scaffold.
 * **Key Deliverables:**
   * Add `prisma`, `@prisma/client`, `zod`, `vitest`, `@playwright/test`, `prettier`, `husky`, `lint-staged` to `package.json`.
   * Author `prisma/schema.prisma` (all 14 core entities + Auth.js tables) and run initial migration on Neon/Supabase dev & staging.
@@ -69,7 +69,7 @@ flowchart LR
 
 ### Sprint 3 (Weeks 7–8): Itemised BDT Quotation Engine, PDF Export & Admin Lead Triage
 
-* **Goal:** Empower Dhaka coordinators to triage incoming leads and issue brand-styled, downloadable BDT quotations.
+* **Goal:** Give Dhaka coordinators tools to triage incoming leads and issue brand-styled, downloadable BDT quotations.
 * **Key Deliverables:**
   * Build pure `QuoteCalculationEngine` (`src/lib/pricing/quote-engine.ts`) with 100% unit test coverage across `FIXED`, `PER_GUEST`, `PER_DAY`, discounts, service charge, VAT, and advance rounding.
   * Build `/admin` shell, `/admin/leads` triage board (status filter, coordinator assignment, internal notes), and `/admin/quotations` interactive Quote Builder with live BDT breakdown & versioning (`v1`, `v2`).
@@ -79,7 +79,7 @@ flowchart LR
 
 ### Sprint 4 (Weeks 9–10): Booking Ledger, Offline Advance Verification & Guest/RSVP Manager
 
-* **Goal:** Complete the Phase 1 commercial confirmation loop and flagship wedding/corporate guest management experience.
+* **Goal:** Complete the Phase 1 commercial confirmation loop and wedding/corporate guest management workflow.
 * **Key Deliverables:**
   * Build Cloudflare R2 presigned upload endpoint (`POST /api/v1/uploads/presign`) with MIME/size validation.
   * Implement Phase 1 offline payment submission (`POST /api/v1/bookings/:id/payments/offline` for bank transfer slip / Banani office receipt) and Admin verification (`PATCH /api/v1/payments/:id/verify`) that transitions `Booking` to `CONFIRMED` + generates BDT Receipt PDF.
@@ -97,7 +97,7 @@ flowchart LR
   * Execute Lighthouse CI (`LCP <= 2.5s`, `CLS <= 0.05`), WCAG 2.2 AA audit, OWASP security review, and production cutover to `ontorevents.com`.
 * **Exit Gate:** Phase 1 Go-Live Sign-off with `0` Critical/High defects and live synthetic health monitoring active.
 
-### Sprint 6 (Weeks 13–14): Phase 2 — Online BDT Payments (SSLCommerz, bKash, Nagad)
+### Sprint 6 (Weeks 13–14): Phase 2 - Online BDT Payments (SSLCommerz, bKash, Nagad)
 
 * **Goal:** Add automated online advance and balance payments alongside the existing offline bank/office flow.
 * **Key Deliverables:**
@@ -106,7 +106,7 @@ flowchart LR
   * Update `/my/bookings/[id]` with "Pay Advance Online" UI + live settlement polling and automated BDT payment receipt emails.
 * **Exit Gate:** Sandbox end-to-end tests pass for successful payment, failed payment, cancelled checkout, duplicate webhook replay, and amount-mismatch rejection.
 
-### Sprint 7 (Weeks 15–16): Phase 2 — WhatsApp Cloud API & Client-Coordinator Messaging
+### Sprint 7 (Weeks 15–16): Phase 2 - WhatsApp Cloud API & Client-Coordinator Messaging
 
 * **Goal:** Automate proactive WhatsApp updates and centralize event discussions inside `/my` and `/admin`.
 * **Key Deliverables:**
@@ -115,7 +115,7 @@ flowchart LR
   * Add scheduled cron job for quotation expiry notifications (48h before `validUntil`) and post-event feedback survey triggers.
 * **Exit Gate:** Automated WhatsApp notifications deliver with < 2% failure rate and fall back gracefully to Resend email.
 
-### Sprint 8 (Weeks 17–18): Phase 2 — Google Places, Executive Analytics & Scale Optimization
+### Sprint 8 (Weeks 17–18): Phase 2 - Google Places, Executive Analytics & Scale Optimization
 
 * **Goal:** Enhance venue discovery and give leadership real-time visibility into seasonal revenue and conversion metrics.
 * **Key Deliverables:**

@@ -13,11 +13,11 @@
 
 ## 1. Welcome to Ontor Event Management
 
-**Ontor Event Management** helps you design, quote, and execute weddings, corporate gatherings, birthdays, cultural programs, and destination events across **Dhaka, Cox's Bazar, and the Sundarbans** — completely tailored to your vision and budget in **Bangladeshi Taka (BDT)**.
+**Ontor Event Management** helps you design, quote, and execute weddings, corporate gatherings, birthdays, cultural programs, and destination events across **Dhaka, Cox's Bazar, and the Sundarbans**, tailored to your vision and budget in **Bangladeshi Taka (BDT)**.
 
 ### How It Works in 4 Simple Steps
 1. **Design:** Choose your occasion, guest count, preferred venue, and optional add-ons online in the Event Design Studio.
-2. **Submit:** Send your plan for free team review — no account or upfront payment required.
+2. **Submit:** Send your plan for free team review, with no account or upfront payment required.
 3. **Confirm:** Review your free, itemised BDT quotation, approve it online or with your coordinator, and complete the agreed advance payment.
 4. **Celebrate:** Relax while our Dhaka-based floor managers and crew handle every cue.
 
@@ -39,7 +39,7 @@ The entire Ontor Event Management website is bilingual in **English** and **Beng
 You can start designing your event from the homepage hero (**Start Designing Your Event**), any of the **18 Occasion Cards**, or the header **Start Planning** button.
 
 ### Step-by-Step Guide
-1. **Choose Your Event Type:** Open the **Event type** dropdown and pick from 18 categories — including *Weddings & Receptions*, *Engagement Ceremonies*, *Birthday Parties*, *Corporate Events*, *Conferences & Seminars*, *Destination Events (Cox's Bazar & Sundarbans)*, or *Custom Events*.
+1. **Choose Your Event Type:** Open the **Event type** dropdown and pick from 18 categories, including *Weddings & Receptions*, *Engagement Ceremonies*, *Birthday Parties*, *Corporate Events*, *Conferences & Seminars*, *Destination Events (Cox's Bazar & Sundarbans)*, or *Custom Events*.
 2. **Enter Expected Guests:** Type your estimated headcount (anywhere from `1` to `100,000`; default is `300`).
 3. **Select Your Preferred Venue (Optional):**
    * By default, **"Please recommend a venue"** is selected if you want our Dhaka team to suggest the best match for your budget.
@@ -59,7 +59,7 @@ Clicking **Send My Plan & Get a Free Quote** opens the pre-filled **Plan your ev
 1. Review your pre-filled event type, guest count, and venue selection.
 2. Enter:
    * **Your Name** *(required)*
-   * **Phone or WhatsApp Number** *(required — e.g., `+880 17XX-XXXXXX`)*
+   * **Phone or WhatsApp Number** *(required, e.g., `+880 17XX-XXXXXX`)*
    * **Email Address** *(recommended so we can send your itemised PDF quotation)*
    * **Preferred Event Date** and **Estimated Budget (BDT)** (adjustable in `৳1,000` increments)
    * **Message / Special Notes** (e.g., *Holud + Reception 2-day event, traditional kacchi menu, fresh floral stage*)

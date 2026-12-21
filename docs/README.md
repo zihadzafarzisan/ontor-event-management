@@ -1,4 +1,4 @@
-# Ontor Event Management — Master Documentation Suite
+# Ontor Event Management: Master Documentation Suite
 
 | Metadata | Details |
 | :--- | :--- |
@@ -16,7 +16,7 @@
 
 ## Executive Anchors
 
-Start here before diving into individual phase deliverables:
+Start here before reading individual phase deliverables:
 
 | Document | Link | Purpose |
 | :--- | :--- | :--- |
@@ -43,7 +43,7 @@ Start here before diving into individual phase deliverables:
 
 ---
 
-## Phase 1 — Business Planning & Discovery (`01-business-planning/`)
+## Phase 1: Business Planning & Discovery (`01-business-planning/`)
 
 | # | Document | Relative Link | Summary |
 | :---: | :--- | :--- | :--- |
@@ -57,7 +57,7 @@ Start here before diving into individual phase deliverables:
 
 ---
 
-## Phase 2 — Requirements Engineering (`02-requirements-engineering/`)
+## Phase 2: Requirements Engineering (`02-requirements-engineering/`)
 
 | # | Document | Relative Link | Summary |
 | :---: | :--- | :--- | :--- |
@@ -71,7 +71,7 @@ Start here before diving into individual phase deliverables:
 
 ---
 
-## Phase 3 — UI/UX & Branding (`03-ui-ux-branding/`)
+## Phase 3: UI/UX & Branding (`03-ui-ux-branding/`)
 
 | # | Document | Relative Link | Summary |
 | :---: | :--- | :--- | :--- |
@@ -87,7 +87,7 @@ Start here before diving into individual phase deliverables:
 
 ---
 
-## Phase 4 — Technical Architecture (`04-technical-architecture/`)
+## Phase 4: Technical Architecture (`04-technical-architecture/`)
 
 | # | Document | Relative Link | Summary |
 | :---: | :--- | :--- | :--- |
@@ -104,7 +104,7 @@ Start here before diving into individual phase deliverables:
 
 ---
 
-## Phase 5 — Content & Marketing (`05-content-marketing/`)
+## Phase 5: Content & Marketing (`05-content-marketing/`)
 
 | # | Document | Relative Link | Summary |
 | :---: | :--- | :--- | :--- |
@@ -117,7 +117,7 @@ Start here before diving into individual phase deliverables:
 
 ---
 
-## Phase 6 — Development (`06-development/`)
+## Phase 6: Development (`06-development/`)
 
 | # | Document | Relative Link | Summary |
 | :---: | :--- | :--- | :--- |
@@ -131,7 +131,7 @@ Start here before diving into individual phase deliverables:
 
 ---
 
-## Phase 7 — QA & Testing (`07-qa-testing/`)
+## Phase 7: QA & Testing (`07-qa-testing/`)
 
 | # | Document | Relative Link | Summary |
 | :---: | :--- | :--- | :--- |
@@ -146,7 +146,7 @@ Start here before diving into individual phase deliverables:
 
 ---
 
-## Phase 8 — Legal & Compliance (`08-legal-compliance/`)
+## Phase 8: Legal & Compliance (`08-legal-compliance/`)
 
 | # | Document | Relative Link | Summary |
 | :---: | :--- | :--- | :--- |
@@ -159,7 +159,7 @@ Start here before diving into individual phase deliverables:
 
 ---
 
-## Phase 9 — Deployment & Launch (`09-deployment-launch/`)
+## Phase 9: Deployment & Launch (`09-deployment-launch/`)
 
 | # | Document | Relative Link | Summary |
 | :---: | :--- | :--- | :--- |
@@ -174,7 +174,7 @@ Start here before diving into individual phase deliverables:
 
 ---
 
-## Phase 10 — Maintenance & Future Growth (`10-maintenance-future/`)
+## Phase 10: Maintenance & Future Growth (`10-maintenance-future/`)
 
 | # | Document | Relative Link | Summary |
 | :---: | :--- | :--- | :--- |

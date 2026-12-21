@@ -1,9 +1,9 @@
-# Social Media Integration Plan — Ontor Event Management
+# Social Media Integration Plan: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-DOC-39` |
-| **Phase** | Phase 5 — Content & Marketing |
+| **Phase** | Phase 5: Content & Marketing |
 | **Version** | `1.0.0` |
 | **Status** | Approved for Launch |
 | **Owner** | Social Media & Digital Growth Lead |
@@ -69,7 +69,7 @@ openGraph: {
       url: "https://ontorevents.com/images/og/og-default-en.jpg", // or route-specific og-svc-<slug>.jpg
       width: 1200,
       height: 630,
-      alt: "Ontor Event Management — Dhaka, Cox's Bazar & Sundarbans",
+      alt: "Ontor Event Management: Dhaka, Cox's Bazar & Sundarbans",
     },
   ],
 },
@@ -105,4 +105,4 @@ All outbound social bios, paid ad creatives, WhatsApp broadcasts, and email news
 
 1. **Meta Pixel & LinkedIn Insight Tag Gating:** Never fire Meta Pixel (`PageView`, `Lead`) or LinkedIn Insight Tag on initial page load unless `ontor-cookie-choice === "accepted"`. When consented, fire Meta `Lead` strictly upon `POST /api/enquiries` `201 Created` (deduplicated with Meta Conversions API `event_id` in Phase 2).
 2. **Site-to-Social Footer Links:** Include accessible social profile icon links (`Facebook`, `Instagram`, `YouTube`, `LinkedIn`, `WhatsApp`) in `SiteFooter.tsx` (`rel="noopener noreferrer"`, explicit `aria-label` in `en`/`bn`) and include them inside the `LocalBusiness` JSON-LD `sameAs` array for Google Knowledge Graph verification.
-3. **Zero Heavy Third-Party Embeds:** Do **not** embed raw Instagram/Facebook iframe feeds on the homepage (they degrade mobile LCP by 1.5s–3s and break privacy consent). Instead, curate top social highlights into `/admin/gallery` as native optimized WebP tiles with optional outbound *"See more on Instagram"* links.
+3. **Zero Heavy Third-Party Embeds:** Do **not** embed raw Instagram/Facebook iframe feeds on the homepage (they degrade mobile LCP by 1.5s–3s and break privacy consent). Instead, publish top social highlights in `/admin/gallery` as native optimized WebP tiles with optional outbound *"See more on Instagram"* links.

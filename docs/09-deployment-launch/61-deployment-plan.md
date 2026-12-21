@@ -122,7 +122,7 @@ Every smoke check below must pass within 20 minutes of cutover; failure of any *
 
 ## 6. Post-Launch Hypercare (T+1h to T+72h)
 
-* **T+1h to T+6h:** Active war-room monitoring of Sentry error rate, Vercel `sin1` function duration, Neon/Supabase connection pool utilization, and Resend email delivery/bounce rate.
+* **T+1h to T+6h:** Active war-room monitoring of Sentry error rate, Vercel `sin1` function duration, Neon/Supabase connection pool usage, and Resend email delivery/bounce rate.
 * **T+24h:** First daily operations review at 10:00 BST with Banani Operations team to verify real customer enquiries, WhatsApp clicks, and admin quotation turnaround.
 * **T+72h:** Restore Cloudflare DNS TTL to standard values (`Auto`), close the Launch War Room, and transition to BAU support under [71-maintenance-support-plan.md](../10-maintenance-future/71-maintenance-support-plan.md).
 

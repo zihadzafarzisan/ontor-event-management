@@ -1,9 +1,9 @@
-# Intellectual Property & Asset Licensing Register — Ontor Event Management
+# Intellectual Property & Asset Licensing Register: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-LEG-060` |
-| **Phase** | Phase 8 — Legal & Compliance |
+| **Phase** | Phase 8: Legal & Compliance |
 | **Version** | 1.0.0 |
 | **Status** | Active Governance Register |
 | **Last Updated** | 2026-12-22 |
@@ -26,7 +26,7 @@ All original assets created by or commissioned for **Ontor Event Management Bang
 | **Brand Name & Wordmark** | `Ontor Event Management`, `Ontor Events`, `অন্তর ইভেন্ট ম্যানেজমেন্ট`, circular navy/gold emblem | Ontor Event Management Bangladesh | Recommended trademark filing with **DPDT** (Department of Patents, Designs and Trademarks, Bangladesh) under Class 41 (Event Management) & Class 43 (Catering/Hospitality) |
 | **Domain Names** | `ontorevents.com` (and any defensive `.com.bd` / `.bd` registrations) | Ontor Event Management Bangladesh | Registered under company corporate account (never personal developer account) |
 | **Original Platform Code** | Next.js 15 App Router codebase (`src/**`), Prisma schema, custom APIs, `en`/`bn` translation dictionaries | Ontor Event Management Bangladesh | Private Git repository; contributor IP assignment in employment/freelance contracts |
-| **Custom Stage Mockups & Proposals** | 2D/3D stage blueprints, floor plans, itemised BDT quotation templates | Ontor Event Management Bangladesh | Watermarked with `"Confidential — Ontor Event Management"` prior to booking confirmation |
+| **Custom Stage Mockups & Proposals** | 2D/3D stage blueprints, floor plans, itemised BDT quotation templates | Ontor Event Management Bangladesh | Watermarked with `"Confidential: Ontor Event Management"` prior to booking confirmation |
 | **Original Event Photography & Video** | Portfolio shoots captured by Ontor in-house or contracted photographers | Ontor Event Management Bangladesh (with Client Release) | Tracked in Section 4 Photography Release Register |
 
 ---
@@ -35,7 +35,7 @@ All original assets created by or commissioned for **Ontor Event Management Bang
 
 All OSS dependencies in `package.json` and the planned production stack use permissive commercial-friendly licenses (**MIT**, **ISC**, **Apache-2.0**). Zero copyleft (`GPL`/`AGPL`) runtime libraries are permitted in the application bundle without explicit legal approval.
 
-### 3.1 Verified Dependencies (`package.json` — v0.1.0)
+### 3.1 Verified Dependencies (`package.json`, v0.1.0)
 
 | Package | Version Range | License | Scope | Obligations / Notes |
 | :--- | :--- | :---: | :--- | :--- |
@@ -57,7 +57,7 @@ All OSS dependencies in `package.json` and the planned production stack use perm
 | `zod` | **MIT** | Runtime input & API schema validation | Approved (permissive) |
 | `resend` | **MIT** | Transactional email SDK | Approved (permissive) |
 | `vitest` / `@testing-library/react` | **MIT** | Unit & component testing (Dev only) | Approved |
-| `@playwright/test` / `@axe-core/playwright` | **Apache-2.0** / **MPL-2.0** | E2E & WCAG a11y testing (Dev/CI only — never bundled in production app) | Approved (dev-only tool) |
+| `@playwright/test` / `@axe-core/playwright` | **Apache-2.0** / **MPL-2.0** | E2E & WCAG a11y testing (Dev/CI only; never bundled in production app) | Approved (dev-only tool) |
 | `k6` (Grafana k6) | **AGPL-3.0** | Standalone CLI load testing tool (never linked into or shipped with Ontor code) | Approved (external QA binary only) |
 | **Fonts (System Stack / Optional `Noto Sans Bengali`)** | System OS / **SIL OFL 1.1** | Typography for `en` & `bn` | OFL 1.1 permits commercial web embedding with zero royalty |
 

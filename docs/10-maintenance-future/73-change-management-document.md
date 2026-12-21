@@ -79,7 +79,7 @@ Before CAB approval, the assigned Engineer verifies:
 ## 5. Change Request Template (`CR-YYYY-NNN`)
 
 ```markdown
-## Change Request: CR-2026-001 — [Title]
+## Change Request: CR-2026-001 ([Title])
 - **Category:** Standard / Normal / Major / Emergency
 - **Requester:** [Name / Role]
 - **Target Release Window (BST):** YYYY-MM-DD HH:MM BST

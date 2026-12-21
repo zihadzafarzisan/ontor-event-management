@@ -1,9 +1,9 @@
-# UI/UX Design Specification — Ontor Event Management
+# UI/UX Design Specification: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-DOC-20` |
-| **Phase** | Phase 3 — UI/UX & Branding |
+| **Phase** | Phase 3: UI/UX & Branding |
 | **Version** | `1.0.0` |
 | **Status** | Approved for Production |
 | **Owner** | Lead UI/UX Designer |

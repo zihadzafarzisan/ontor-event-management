@@ -1,9 +1,9 @@
-# Admin Dashboard Specification — Ontor Event Management (`/admin`)
+# Admin Dashboard Specification: Ontor Event Management (`/admin`)
 
 | Metadata Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-ADM-044` |
-| **Phase** | Phase 6 — Development |
+| **Phase** | Phase 6: Development |
 | **Version** | `1.0.0` |
 | **Status** | Approved for Implementation |
 | **Owner** | Technical Architecture & Development Lead |
@@ -15,7 +15,7 @@
 
 ## 1. Purpose & Operational Design Principles
 
-The `/admin` Operations Dashboard is the internal command center used by Ontor Event Management's Banani, Dhaka team to convert online `#planner` enquiries into confirmed, well-orchestrated events. It replaces ad-hoc spreadsheets and scattered WhatsApp threads with a single audited workspace.
+The `/admin` Operations Dashboard is the internal tool used by Ontor Event Management's Banani, Dhaka team to turn online `#planner` enquiries into confirmed events. It replaces ad-hoc spreadsheets and scattered WhatsApp threads with one audited workspace.
 
 ### Core UX Requirements
 

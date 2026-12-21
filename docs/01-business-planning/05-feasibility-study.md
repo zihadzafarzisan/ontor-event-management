@@ -1,4 +1,4 @@
-# Feasibility Study — Ontor Event Management Web Platform
+# Feasibility Study: Ontor Event Management Web Platform
 
 | Metadata | Value |
 | --- | --- |
@@ -7,7 +7,7 @@
 | **Status** | `Approved` |
 | **Owner** | Lead Architect & Finance Lead, Ontor Event Management |
 | **Last Updated** | `2026-12-22` |
-| **Phase** | Phase 1 — Business Planning & Discovery |
+| **Phase** | Phase 1: Business Planning & Discovery |
 
 ---
 
@@ -15,7 +15,7 @@
 
 **Overall Assessment: HIGHLY FEASIBLE (Recommended to Proceed Immediately).**
 
-Building the Ontor Event Management platform on **Next.js 15 (App Router), TypeScript, Tailwind CSS v4, PostgreSQL/Prisma, and Auth.js** is technically low-risk, operationally aligned with Ontor's Banani team workflows, and financially compelling—reaching full ROI within **4 to 6 months** of launch via incremental wedding and corporate bookings.
+Building the Ontor Event Management platform on **Next.js 15 (App Router), TypeScript, Tailwind CSS v4, PostgreSQL/Prisma, and Auth.js** is technically low-risk, operationally aligned with Ontor's Banani team workflows, and financially sound, reaching full ROI within **4 to 6 months** of launch via incremental wedding and corporate bookings.
 
 ---
 
@@ -42,11 +42,11 @@ The repository (`e:\Ontor_Event_Management`) already has a verified **Next.js 15
 
 | Operational Area | Current Readiness | Required Enablement |
 | --- | --- | --- |
-| **Enquiry Triage & Quoting** | High — Banani coordinators already prepare custom BDT estimates | 2-hour staff training on `/admin` pipeline & quotation templates prior to launch |
-| **Venue Data Maintenance** | Medium — 19 venues seeded in `src/data/site.ts` | Operations team to curate and verify 29+ additional venues (reaching 48+) by Week 8 |
-| **Bilingual Content Governance** | High — Team is fluent in English and Bengali | Enforce mandatory `en` + `bn` fields in `/admin` CMS before publishing any service/gallery item |
-| **Offline Payment Verification** | High — Standard bank transfer & office receipt process already active | Staff must log bank reference numbers & receipt scans inside `/admin` to flip booking status to `Confirmed` |
-| **Customer Support Hours** | High — Office operates Sat–Thu, 9:00 AM–6:00 PM BST | Auto-responder email sets clear expectation for Friday/after-hours submissions |
+| **Enquiry Triage & Quoting** | High: Banani coordinators already prepare custom BDT estimates | 2-hour staff training on `/admin` pipeline & quotation templates prior to launch |
+| **Venue Data Maintenance** | Medium: 19 venues seeded in `src/data/site.ts` | Operations team to curate and verify 29+ additional venues (reaching 48+) by Week 8 |
+| **Bilingual Content Governance** | High: Team is fluent in English and Bengali | Enforce mandatory `en` + `bn` fields in `/admin` CMS before publishing any service/gallery item |
+| **Offline Payment Verification** | High: Standard bank transfer & office receipt process already active | Staff must log bank reference numbers & receipt scans inside `/admin` to flip booking status to `Confirmed` |
+| **Customer Support Hours** | High: Office operates Sat–Thu, 9:00 AM–6:00 PM BST | Auto-responder email sets clear expectation for Friday/after-hours submissions |
 
 ### Operational Verdict
 **Feasible.** The platform codifies Ontor's existing consultative sales process rather than forcing an unnatural self-checkout model.

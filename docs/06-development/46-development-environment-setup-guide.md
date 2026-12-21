@@ -1,9 +1,9 @@
-# Development Environment Setup Guide — Ontor Event Management
+# Development Environment Setup Guide: Ontor Event Management
 
 | Metadata Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-ENV-046` |
-| **Phase** | Phase 6 — Development |
+| **Phase** | Phase 6: Development |
 | **Version** | `1.0.0` |
 | **Status** | Approved for Onboarding |
 | **Owner** | Technical Architecture & Development Lead |
@@ -23,7 +23,7 @@ Install the following tools before cloning the repository:
 | **npm** | `10.x` (bundled with Node 22) | `npm -v` |
 | **Git** | `2.40+` | `git --version` |
 | **Docker Desktop** *(optional if using Neon Dev branch)* | Latest stable | `docker --version` |
-| **IDE** | VS Code / Cursor with ESLint, Prettier, Prisma & Tailwind CSS IntelliSense extensions | — |
+| **IDE** | VS Code / Cursor with ESLint, Prettier, Prisma & Tailwind CSS IntelliSense extensions | - |
 
 ---
 
@@ -186,7 +186,7 @@ npx prisma db seed
 npx prisma studio
 ```
 
-### Default Local Seed Accounts (Development Only — Never Seeded in Production)
+### Default Local Seed Accounts (Development Only, Never Seeded in Production)
 
 | Role | Email | Password | Portal Access |
 | :--- | :--- | :--- | :--- |

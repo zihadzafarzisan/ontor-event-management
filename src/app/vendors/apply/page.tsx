@@ -189,8 +189,8 @@ export default function VendorApplyPage() {
                 <Building2 className="h-4 w-4 text-gold shrink-0 mt-0.5" />
                 <span>
                   {isEn
-                    ? "Work across 48 curated venues in Dhaka, Cox's Bazar & Sundarbans"
-                    : "ঢাকা, কক্সবাজার ও সুন্দরবনের ৪৮টি কিউরেটেড ভেন্যুতে কাজের সুযোগ"}
+                    ? "Work across 48 vetted venues in Dhaka, Cox's Bazar & Sundarbans"
+                    : "ঢাকা, কক্সবাজার ও সুন্দরবনের ৪৮টি তালিকাভুক্ত ভেন্যুতে কাজের সুযোগ"}
                 </span>
               </li>
               <li className="flex items-start gap-2">

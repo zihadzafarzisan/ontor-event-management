@@ -1,4 +1,4 @@
-# User Stories & Acceptance Criteria — Ontor Event Management
+# User Stories & Acceptance Criteria: Ontor Event Management
 
 | Metadata | Value |
 | --- | --- |
@@ -7,7 +7,7 @@
 | **Status** | `Approved` |
 | **Owner** | Product Owner & QA Lead, Ontor Event Management |
 | **Last Updated** | `2026-12-22` |
-| **Phase** | Phase 2 — Requirements Engineering |
+| **Phase** | Phase 2: Requirements Engineering |
 
 ---
 
@@ -19,7 +19,7 @@ Each user story follows the standard format (*As a [persona], I want [action], s
 
 ## 2. Epic 1: Bilingual Discovery & Homepage Experience
 
-### `US-01`: Switch Between English and Bengali Seamlessly (`FR-01`)
+### `US-01`: Switch Between English and Bengali Instantly (`FR-01`)
 * **Story:** As a wedding family member (`PER-01`), I want to toggle the entire website between English and Bengali (`বাংলা`) at any time so my parents can read event options and disclaimers comfortably.
 * **Acceptance Criteria:**
   * **Given** I am viewing the homepage in English (`en`) and have selected `Weddings & Receptions` and `500` guests in `#planner`,

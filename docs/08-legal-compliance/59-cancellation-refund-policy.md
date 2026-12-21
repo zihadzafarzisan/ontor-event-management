@@ -1,9 +1,9 @@
-# Cancellation, Rescheduling & Refund Policy — Ontor Event Management
+# Cancellation, Rescheduling & Refund Policy: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-LEG-059` |
-| **Phase** | Phase 8 — Legal & Compliance |
+| **Phase** | Phase 8: Legal & Compliance |
 | **Version** | 1.0.0 (Draft for Legal Review) |
 | **Status** | Pending Bangladesh Legal Counsel Sign-Off |
 | **Last Updated** | 2026-12-22 |
@@ -40,7 +40,7 @@ Refund calculations apply to **Ontor Event Management's service fees** after ded
 
 ## 3. Third-Party Venue & Vendor Pass-Through Deductions
 
-When Ontor Event Management pays deposits on your behalf to independent third parties — including **5-star hotels** (e.g., InterContinental, Sheraton, Westin, Radisson), **convention halls** (e.g., ICCB, Sena Kunja, BCFCC, private clubs), **Cox's Bazar resorts**, **Sundarbans cruise vessels**, **celebrity performers/artists**, or **custom imported floral/fabric suppliers**:
+When Ontor Event Management pays deposits on your behalf to independent third parties, including **5-star hotels** (e.g., InterContinental, Sheraton, Westin, Radisson), **convention halls** (e.g., ICCB, Sena Kunja, BCFCC, private clubs), **Cox's Bazar resorts**, **Sundarbans cruise vessels**, **celebrity performers/artists**, or **custom imported floral/fabric suppliers**:
 1. Those third-party deposits are governed strictly by **each venue's or vendor's own cancellation terms**.
 2. Ontor Event Management will advocate in good faith to recover the maximum possible refund or date-transfer credit from third-party partners on your behalf.
 3. Any non-refundable third-party deposit or documented custom material purchase already incurred prior to your cancellation notice will be **itemised with receipts and deducted** before calculating your net refund.
@@ -65,7 +65,7 @@ We understand family schedules and corporate calendars can shift. We encourage *
 
 ### 5.1 Qualifying Force Majeure Events
 Neither party is in breach if performance becomes impossible or unsafe due to extraordinary events beyond reasonable control, including:
-* Severe weather & natural disasters — including **Bangladesh Meteorological Department (BMD) Cyclone Danger Signals** (especially affecting Cox's Bazar coastal resorts and Sundarbans river cruises), severe flooding, or earthquakes.
+* Severe weather & natural disasters, including **Bangladesh Meteorological Department (BMD) Cyclone Danger Signals** (especially affecting Cox's Bazar coastal resorts and Sundarbans river cruises), severe flooding, or earthquakes.
 * Sudden **government-mandated lockdowns, curfews, public-health gathering bans**, or official civil-authority closures of the contracted venue.
 * Widespread **civic unrest, city-wide transport blockades, or security directives** making safe guest and crew movement legally or practically impossible.
 
@@ -89,7 +89,7 @@ In the extremely rare event that Ontor Event Management must cancel a confirmed 
 | Payment Channel Used | Refund Method | Processing Timeline (After Written Settlement Agreement) |
 | :--- | :--- | :--- |
 | **Bank Transfer / Cheque / Office Cash (Phase 1)** | Direct bank transfer (BEFTN/NPSB) or Account Payee Cheque in the **booking holder's name only** | **7 to 14 business days** (BST) |
-| **Online Gateway — SSLCommerz / bKash / Nagad (Phase 2)** | Reversal to original payment instrument via gateway refund API (subject to bank/MFS settlement windows; non-refundable gateway MDR fees may be deducted if retained by gateway) | **7 to 15 business days** per Bangladesh Bank / gateway rules |
+| **Online Gateway: SSLCommerz / bKash / Nagad (Phase 2)** | Reversal to original payment instrument via gateway refund API (subject to bank/MFS settlement windows; non-refundable gateway MDR fees may be deducted if retained by gateway) | **7 to 15 business days** per Bangladesh Bank / gateway rules |
 
 *Security Rule:* Refunds are never issued to third-party or unverified accounts without notarized/written authorization from the original contracting client.
 
@@ -98,5 +98,5 @@ In the extremely rare event that Ontor Event Management must cancel a confirmed 
 ## 8. Contact for Cancellations & Rescheduling
 
 * **Client Portal:** Submit a request directly under your active booking in `/my`
-* **Email:** `contact@ontorevents.com` (Subject: `Cancellation / Reschedule Request — [Booking Ref]`)
+* **Email:** `contact@ontorevents.com` (Subject: `Cancellation / Reschedule Request: [Booking Ref]`)
 * **Office:** Banani, Dhaka 1213, Bangladesh (Sat–Thu, 9:00 AM–6:00 PM BST)

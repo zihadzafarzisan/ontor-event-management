@@ -1,4 +1,4 @@
-# Use Case Document — Ontor Event Management
+# Use Case Document: Ontor Event Management
 
 | Metadata | Value |
 | --- | --- |
@@ -7,7 +7,7 @@
 | **Status** | `Approved` |
 | **Owner** | Business Analyst & System Architect, Ontor Event Management |
 | **Last Updated** | `2026-12-22` |
-| **Phase** | Phase 2 — Requirements Engineering |
+| **Phase** | Phase 2: Requirements Engineering |
 
 ---
 

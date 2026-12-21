@@ -1,9 +1,9 @@
-# Version Control & Branching Strategy — Ontor Event Management
+# Version Control & Branching Strategy: Ontor Event Management
 
 | Metadata Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-VCS-045` |
-| **Phase** | Phase 6 — Development |
+| **Phase** | Phase 6: Development |
 | **Version** | `1.0.0` |
 | **Status** | Mandatory for All Contributors |
 | **Owner** | Technical Architecture & Development Lead |
@@ -15,7 +15,7 @@
 
 ## 1. Branching Model (Pragmatic GitFlow for Web Releases)
 
-Ontor Event Management uses a streamlined **two-long-lived-branch model** (`main` and `develop`) paired with short-lived topic branches (`feature/*`, `fix/*`, `hotfix/*`, `docs/*`, `chore/*`). This balances fast daily integration onto `staging.ontorevents.com` with strictly controlled, auditable production releases on `ontorevents.com`.
+Ontor Event Management uses a **two-long-lived-branch model** (`main` and `develop`) paired with short-lived topic branches (`feature/*`, `fix/*`, `hotfix/*`, `docs/*`, `chore/*`). This balances fast daily integration onto `staging.ontorevents.com` with strictly controlled, auditable production releases on `ontorevents.com`.
 
 ```mermaid
 gitGraph
@@ -51,7 +51,7 @@ gitGraph
 
 | Branch Pattern | Base Branch | Merges Into | Deployment Target | Lifetime & Rules |
 | :--- | :--- | :--- | :--- | :--- |
-| `main` | — | — | **Production** (`ontorevents.com`) | Always deployable. Protected; direct pushes forbidden. Accepts PRs only from `release/*`, `develop` (coordinated release), or `hotfix/*`. |
+| `main` | - | - | **Production** (`ontorevents.com`) | Always deployable. Protected; direct pushes forbidden. Accepts PRs only from `release/*`, `develop` (coordinated release), or `hotfix/*`. |
 | `develop` | `main` | `release/*` → `main` | **Staging** (`staging.ontorevents.com`) | Primary integration branch. Protected; requires passing CI + PR approval. |
 | `feature/<ticket>-<slug>` | `develop` | `develop` | Ephemeral PR Preview | Short-lived (`1–5 days`). Example: `feature/oem-104-quote-builder`. Deleted automatically on merge. |
 | `fix/<ticket>-<slug>` | `develop` | `develop` | Ephemeral PR Preview | Non-urgent bug fixes discovered in dev/staging. Example: `fix/oem-118-bn-modal-scroll`. |
@@ -87,7 +87,7 @@ gitGraph
 Every PR must use `.github/pull_request_template.md` and confirm:
 1. Scope is focused (`<= 500` net lines changed unless auto-generated lockfile/migration/docs).
 2. Bilingual (`en` & `bn`) UI copy verified with screenshots attached for UI changes.
-3. Database migrations (`prisma/migrations/*`) are backward-compatible (expand-and-contract pattern—never drop/rename columns in the same deploy that code stops reading them).
+3. Database migrations (`prisma/migrations/*`) are backward-compatible (expand-and-contract pattern: never drop or rename columns in the same deploy that code stops reading them).
 4. RBAC and Zod validation tests added for any new endpoint or Server Action.
 5. Zero `.env`, API keys, or real client PII committed.
 

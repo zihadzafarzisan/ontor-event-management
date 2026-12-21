@@ -1,9 +1,9 @@
-# Information Architecture (IA) — Ontor Event Management
+# Information Architecture (IA): Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-DOC-16` |
-| **Phase** | Phase 3 — UI/UX & Branding |
+| **Phase** | Phase 3: UI/UX & Branding |
 | **Version** | `1.0.0` |
 | **Status** | Approved for Production |
 | **Owner** | Lead Information Architect & UX Designer |
@@ -14,11 +14,11 @@
 
 ## 1. IA Strategy & Structural Philosophy
 
-Ontor Event Management is architected as a **Lead-Generation-First Planning Platform** rather than an e-commerce store with rigid SKU carts. Visitors arrive with diverse mental models—some search by **life occasion** (*"Holud"*, *"Birthday"*, *"AGM"*), others by **service capability** (*"Stage Decoration"*, *"Catering"*), and others by **geography** (*"Gulshan banquet hall"*, *"Cox's Bazar resort"*).
+Ontor Event Management is built as a **Lead-Generation-First Planning Platform** instead of an e-commerce store with rigid SKU carts. Visitors arrive with different mental models: some search by **life occasion** (*"Holud"*, *"Birthday"*, *"AGM"*), others by **service capability** (*"Stage Decoration"*, *"Catering"*), and others by **geography** (*"Gulshan banquet hall"*, *"Cox's Bazar resort"*).
 
 The Information Architecture resolves all three mental models into a **single converging funnel**:
 1. **Discovery Layer:** 18 Occasion tiles, 8 Service Detail pages, Filterable Gallery (8 categories), and FAQ knowledge base.
-2. **Configuration Layer:** The interactive **Event Design Studio (`#planner`)** with 25 areas, curated venues, guest scaling, and transport/accommodation toggles.
+2. **Configuration Layer:** The interactive **Event Design Studio (`#planner`)** with 25 areas, vetted venues, guest scaling, and transport/accommodation toggles.
 3. **Conversion Layer:** Pre-filled **Enquiry Modal** (`Plan your event with us`) + direct Phone/WhatsApp escape hatches.
 4. **Fulfillment & Retention Layer:** Authenticated **Client Portal (`/my`)** for quotation approval, menu selection, guest RSVP management, and messaging, mirrored by the internal **Admin Operations Dashboard (`/admin`)**.
 
@@ -90,15 +90,15 @@ The Information Architecture resolves all three mental models into a **single co
 ### 3.3 Geographic & Venue Directory Taxonomy
 
 The Event Design Studio (`#planner`) organizes venues along three orthogonal facets:
-* **Facet 1 — Area (25 structured options):**
+* **Facet 1: Area (25 structured options):**
   * *Dhaka Prime Commercial & Residential (22):* Banani, Gulshan, Baridhara, Uttara, Dhanmondi, Mirpur, Bashundhara R/A, Purbachal, Bailey Road, Shahbagh, Karwan Bazar, Motijheel, Niketon, Mohakhali, Agargaon, Mohammadpur, Wari, Lalmatia, Khilgaon, Cantonment, Keraniganj, Narayanganj.
   * *Destination Regions (2):* Cox's Bazar, Sundarbans (Khulna).
   * *Escape Hatch (1):* `My area is not listed`.
-* **Facet 2 — Venue Type (8 standardized tags):** `5-Star Hotel`, `Boutique Hotel`, `Convention Hall`, `Convention Center`, `Exhibition Center`, `Club Hall`, `Private Club`, `Beach Resort`, `Cruise Ship`.
-* **Facet 3 — Fallback Selection States:**
+* **Facet 2: Venue Type (8 standardized tags):** `5-Star Hotel`, `Boutique Hotel`, `Convention Hall`, `Convention Center`, `Exhibition Center`, `Club Hall`, `Private Club`, `Beach Resort`, `Cruise Ship`.
+* **Facet 3: Fallback Selection States:**
   * Default: `"Please recommend a venue"` (lowers friction for early-stage planners).
   * Bring-Your-Own: `"I have my own venue"` (homes, apartment rooftops, office auditoriums, private lawns).
-  * Curated Venue: Selecting any venue from the live-searchable directory (19 seed venues in `src/data/site.ts`, expanding to 48+ database-managed venues in Prisma `Venue` table) with capacity range and outbound `View on Google Maps` link.
+  * Listed Venue: Selecting any venue from the live-searchable directory (19 seed venues in `src/data/site.ts`, expanding to 48+ database-managed venues in Prisma `Venue` table) with capacity range and outbound `View on Google Maps` link.
 
 ### 3.4 Gallery Taxonomy (8 Filter Categories)
 
@@ -147,13 +147,13 @@ Authenticated clients access a focused PWA-ready workspace organized into **7 op
 ### 5.2 Admin Operations Dashboard IA (`/admin`)
 
 Role-based internal workspace (`SUPER_ADMIN`, `COORDINATOR`, `FINANCE`, `CONTENT_EDITOR`):
-* `/admin` — Executive KPI overview (New enquiries, pending quotes, expiring quotes, upcoming 14-day events, BDT pipeline value).
-* `/admin/enquiries` — Lead inbox with status pipeline (`NEW` → `REVIEWING` → `QUOTED` → `APPROVED` → `CONFIRMED` → `COMPLETED` / `ARCHIVED`).
-* `/admin/quotes` — Itemised BDT Quotation Builder (catalog templates, per-guest multipliers, VAT/service charge toggles, expiry date, PDF generator, send to `/my` + email/WhatsApp).
-* `/admin/bookings` — Confirmed event calendar, advance payment verification ledger, coordinator assignment, run-of-show checklist.
-* `/admin/venues` — Curated Venue Directory CRUD (areas, capacity, Google Maps URL, featured ordering).
-* `/admin/gallery` — Portfolio photography uploader, category tagging, EN/BN caption editor, publish toggle.
-* `/admin/vendors` — Incoming vendor applications review, status approval, category directory.
+* `/admin`: Executive KPI overview (New enquiries, pending quotes, expiring quotes, upcoming 14-day events, BDT pipeline value).
+* `/admin/enquiries`: Lead inbox with status pipeline (`NEW` → `REVIEWING` → `QUOTED` → `APPROVED` → `CONFIRMED` → `COMPLETED` / `ARCHIVED`).
+* `/admin/quotes`: Itemised BDT Quotation Builder (catalog templates, per-guest multipliers, VAT/service charge toggles, expiry date, PDF generator, send to `/my` + email/WhatsApp).
+* `/admin/bookings`: Confirmed event calendar, advance payment verification ledger, coordinator assignment, run-of-show checklist.
+* `/admin/venues`: Venue Directory CRUD (areas, capacity, Google Maps URL, featured ordering).
+* `/admin/gallery`: Portfolio photography uploader, category tagging, EN/BN caption editor, publish toggle.
+* `/admin/vendors`: Incoming vendor applications review, status approval, category directory.
 
 ---
 

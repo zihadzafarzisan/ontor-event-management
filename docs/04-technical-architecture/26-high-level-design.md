@@ -1,9 +1,9 @@
-# High-Level Design (HLD) — Ontor Event Management
+# High-Level Design (HLD): Ontor Event Management
 
 | Metadata Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-HLD-026` |
-| **Phase** | Phase 4 — Technical Architecture |
+| **Phase** | Phase 4: Technical Architecture |
 | **Version** | `1.0.0` |
 | **Status** | Approved for Implementation |
 | **Owner** | Technical Architecture & Development Lead |
@@ -18,7 +18,7 @@ Ontor Event Management operates as a cloud-native, edge-accelerated web platform
 
 1. **Prospective Event Clients (Public Visitors):** Browse occasions, services, and inspiration gallery in English or Bengali; design an event in `#planner`; submit a free quotation enquiry or chat via WhatsApp.
 2. **Registered Clients (`/my` Portal):** Track enquiries, review and approve itemised BDT quotations, download PDF quotes/receipts, manage guest lists & RSVPs, and communicate with assigned coordinators.
-3. **Operations Staff (`/admin` Dashboard — `COORDINATOR`, `ADMIN`, `SUPER_ADMIN`):** Triage incoming leads, construct itemised quotations, verify offline advance payments (Phase 1) or reconcile gateway transactions (Phase 2), manage the curated venue & service catalog, onboard vendors, and inspect audit logs.
+3. **Operations Staff (`/admin` Dashboard: `COORDINATOR`, `ADMIN`, `SUPER_ADMIN`):** Triage incoming leads, construct itemised quotations, verify offline advance payments (Phase 1) or reconcile gateway transactions (Phase 2), manage the curated venue & service catalog, onboard vendors, and inspect audit logs.
 4. **Partner Vendors:** Submit vendor partnership applications with portfolio attachments for Operations review.
 
 ---
@@ -132,8 +132,8 @@ sequenceDiagram
 | :--- | :--- | :--- | :--- |
 | **Presentation Layer** | `src/app/**`, `src/components/**` | Render responsive EN/BN UI, execute `#planner` filtering, validate client forms, display role-specific dashboards. | Never import Prisma directly in client components; communicate via RSC props, Server Actions, or `/api/v1/*`. |
 | **Edge & Perimeter Layer** | CDN/WAF, `src/middleware.ts` | Terminate TLS 1.3, enforce CSP/HSTS headers, resolve `ontor_locale` cookie, block unauthenticated requests to `/my/*` and `/admin/*`. | Runs on Edge Runtime (no Node-only libraries or direct Prisma calls). |
-| **API & Auth Layer** | `src/app/api/v1/**`, `src/lib/auth/**` | Authenticate HTTP-only sessions via Auth.js v5, enforce rate limits (Upstash Redis), parse payloads via Zod, map domain errors to HTTP status codes. | Thin controllers only; zero business arithmetic or multi-table orchestration. |
-| **Domain Service Layer** | `src/server/services/**`, `src/lib/pricing/**` | Enforce state-machine transitions, compute BDT quotation totals/discounts/VAT, verify RBAC ownership, orchestrate transactions and async notifications. | Pure TypeScript + repository interfaces; fully unit-testable. |
+| **API & Auth Layer** | `src/app/api/v1/**`, `src/lib/auth/**` | Authenticate HTTP-only sessions via Auth.js v5, enforce rate limits (Upstash Redis), parse payloads via Zod, map domain errors to HTTP status codes. | Thin controllers only; zero business arithmetic or multi-table transaction logic. |
+| **Domain Service Layer** | `src/server/services/**`, `src/lib/pricing/**` | Enforce state-machine transitions, compute BDT quotation totals/discounts/VAT, verify RBAC ownership, coordinate database transactions and async notifications. | Pure TypeScript + repository interfaces; fully unit-testable. |
 | **Persistence & Storage Layer** | `src/server/repositories/**`, Prisma, PostgreSQL, R2/Cloudinary | Execute parameterized SQL queries, manage ACID transactions, store media/PDF objects, enforce unique and foreign-key constraints. | Only layer allowed to import `prisma` client directly. |
 | **Integration & Telemetry Layer** | Resend, WhatsApp, Google Maps, Payment Gateways, Sentry | Deliver emails/messages, process Phase 2 payment webhooks, collect structured error traces and funnel events. | Always wrapped behind adapter interfaces (`src/lib/integrations/*`) with timeouts and graceful fallback. |
 

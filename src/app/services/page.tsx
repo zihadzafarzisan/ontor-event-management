@@ -25,8 +25,8 @@ export default function ServicesPage() {
           </h1>
           <p className="text-sm md:text-base text-navy/75">
             {locale === "en"
-              ? "Explore our eight core services—each backed by dedicated coordination, clear BDT quotations, and on-day supervision."
-              : "আমাদের ৮টি মূল সেবা সম্পর্কে জানুন—প্রতিটির সাথে রয়েছে দক্ষ সমন্বয় ও স্বচ্ছ বাজেট।"}
+              ? "Review our eight core services. Each includes a dedicated coordinator, an itemised BDT quotation, and on-day floor supervision."
+              : "আমাদের ৮টি মূল সেবা সম্পর্কে জানুন। প্রতিটির সাথে রয়েছে দক্ষ সমন্বয় ও স্বচ্ছ বাজেট।"}
           </p>
         </div>
 
@@ -65,7 +65,7 @@ export default function ServicesPage() {
           <p className="text-sm text-white/85 max-w-xl mx-auto">
             {locale === "en"
               ? "Combine decor, catering, AV, transport, and hotel stays in one itemised quotation."
-              : "ডেকোরেশন, ক্যাটারিং, এভি, পরিবহন ও আবাসন—সব একসাথে একটি কোটেশনে নিন।"}
+              : "ডেকোরেশন, ক্যাটারিং, এভি, পরিবহন ও আবাসন, সব একসাথে একটি কোটেশনে নিন।"}
           </p>
           <button type="button" onClick={() => openEnquiry()} className="btn-gold text-sm px-6 py-3">
             {UI_COPY.ctaGetFreeQuote[locale]}

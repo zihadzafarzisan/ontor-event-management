@@ -97,12 +97,12 @@ export function HomeClient() {
         <div className="section-container space-y-10">
           <div className="max-w-2xl space-y-2">
             <span className="text-xs font-bold uppercase tracking-widest text-teal">
-              {locale === "en" ? "Discover your occasion" : "আপনার আয়োজন বেছে নিন"}
+              {locale === "en" ? "Choose your occasion" : "আপনার আয়োজন বেছে নিন"}
             </span>
             <h2 className="heading-lg font-bold text-navy">
               {locale === "en"
-                ? "Every Occasion. Beautifully Planned."
-                : "প্রতিটি উপলক্ষ, নিখুঁত পরিকল্পনায়।"}
+                ? "18 Occasion Categories, One Planning Team"
+                : "১৮ ধরনের আয়োজন, একটি পরিকল্পনা টিম"}
             </h2>
           </div>
 
@@ -265,8 +265,8 @@ export function HomeClient() {
               </span>
               <h2 className="heading-lg font-bold text-navy">
                 {locale === "en"
-                  ? "Discover Ideas for Your Next Celebration"
-                  : "আপনার পরবর্তী আয়োজনের জন্য আইডিয়া খুঁজুন"}
+                  ? "Event Setups & Stage Concepts"
+                  : "ইভেন্ট সেটআপ ও স্টেজ কনসেপ্ট"}
               </h2>
             </div>
 
@@ -306,8 +306,8 @@ export function HomeClient() {
           </div>
           <p className="text-xs text-navy/60">
             {locale === "en"
-              ? "Placeholder concept tiles — replace with your own event photography in /public/images/."
-              : "প্রিভিউ কনসেপ্ট টাইলস — পরবর্তীতে নিজস্ব ইভেন্ট ছবি যুক্ত করতে পারবেন।"}
+              ? "Sample concept tiles. Replace with your own event photography in /public/images/."
+              : "প্রিভিউ কনসেপ্ট টাইলস। পরবর্তীতে নিজস্ব ইভেন্ট ছবি যুক্ত করতে পারবেন।"}
           </p>
         </div>
       </section>
@@ -317,13 +317,13 @@ export function HomeClient() {
         <div className="section-container text-center space-y-5">
           <h2 className="heading-lg font-bold text-white">
             {locale === "en"
-              ? "Your Perfect Event Starts Here."
-              : "আপনার স্বপ্নের ইভেন্ট শুরু হোক এখান থেকেই।"}
+              ? "Start Planning Your Event"
+              : "আজই আপনার ইভেন্ট পরিকল্পনা শুরু করুন"}
           </h2>
           <p className="max-w-xl mx-auto text-sm md:text-base text-white/85">
             {locale === "en"
-              ? "Share your vision online and receive a free, transparent quotation tailored to your guest count and preferred venue."
-              : "আপনার পরিকল্পনা জানান এবং অতিথি সংখ্যা ও ভেন্যু অনুযায়ী বিনামূল্যে স্বচ্ছ কোটেশন পান।"}
+              ? "Share your event details online and receive a free itemised BDT quotation based on your guest count and preferred venue."
+              : "আপনার পরিকল্পনা জানান এবং অতিথি সংখ্যা ও ভেন্যু অনুযায়ী বিনামূল্যে বিস্তারিত BDT কোটেশন পান।"}
           </p>
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <a href="#planner" className="btn-gold px-7 py-3.5 text-sm md:text-base">

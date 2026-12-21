@@ -1,4 +1,4 @@
-# Statement of Work (SOW) — Ontor Event Management Platform
+# Statement of Work (SOW): Ontor Event Management Platform
 
 | Metadata | Value |
 | --- | --- |
@@ -7,7 +7,7 @@
 | **Status** | `Approved` |
 | **Owner** | Project Manager & Executive Sponsor, Ontor Event Management |
 | **Last Updated** | `2026-12-22` |
-| **Phase** | Phase 1 — Business Planning & Discovery |
+| **Phase** | Phase 1: Business Planning & Discovery |
 
 ---
 
@@ -18,7 +18,7 @@ This Statement of Work (SOW) defines the exact workstreams, deliverables, exclus
 * **Client:** Ontor Event Management Bangladesh (Banani, Dhaka 1213)
 * **Delivery Team:** Ontor Digital Engineering, UI/UX, QA & Architecture Team
 * **Target Engagement Duration:** 12 Weeks (Phase 1 MVP)
-* **Repository & Stack:** `e:\Ontor_Event_Management` — Next.js 15 (App Router), React 19, TypeScript 5.8, Tailwind CSS v4, PostgreSQL, Prisma ORM, Auth.js, Resend, Cloudflare R2/Cloudinary, Vercel (`sin1`).
+* **Repository & Stack:** `e:\Ontor_Event_Management` (Next.js 15 App Router, React 19, TypeScript 5.8, Tailwind CSS v4, PostgreSQL, Prisma ORM, Auth.js, Resend, Cloudflare R2/Cloudinary, Vercel `sin1`).
 
 ---
 

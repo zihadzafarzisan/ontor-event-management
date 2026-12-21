@@ -1,9 +1,9 @@
-# Cookie & Browser Storage Policy — Ontor Event Management
+# Cookie & Browser Storage Policy: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-LEG-057` |
-| **Phase** | Phase 8 — Legal & Compliance |
+| **Phase** | Phase 8: Legal & Compliance |
 | **Version** | 1.0.0 (Draft for Legal Review) |
 | **Status** | Aligned with v0.1.0 Implementation & v1.0.0 Production Architecture |
 | **Last Updated** | 2026-12-22 |
@@ -46,7 +46,7 @@ Optional analytics scripts are **blocked by default** until you click **"Allow"*
 | Campaign Attribution Tags (Optional, Phase 2) | Marketing (Opt-In) | Measure effectiveness of Facebook/Instagram wedding & corporate event campaigns | Up to 90 days (only when explicitly enabled & consented) |
 
 ### 2.3 Third-Party External Links
-Clicking external outbound links — such as **WhatsApp (`wa.me`)** or **Google Maps (`maps.google.com`)** from our venue finder — opens those third-party services in a new tab (`rel="noopener noreferrer"`). Their own cookie and privacy policies govern your interaction once you leave `ontorevents.com`.
+Clicking external outbound links (such as **WhatsApp (`wa.me`)** or **Google Maps (`maps.google.com`)** from our venue finder) opens those third-party services in a new tab (`rel="noopener noreferrer"`). Their own cookie and privacy policies govern your interaction once you leave `ontorevents.com`.
 
 ---
 

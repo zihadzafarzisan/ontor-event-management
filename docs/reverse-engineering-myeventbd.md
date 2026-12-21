@@ -8,11 +8,11 @@
 
 ## 1. Overview
 
-* **Platform:** **MyEventBD** — the online event-planning front end for **Event Management Solutions Bangladesh (EMS BD)**, a Dhaka-based full-service event management company (12 years of experience).
+* **Platform:** **MyEventBD**, the online event-planning front end for **Event Management Solutions Bangladesh (EMS BD)**, a Dhaka-based full-service event management company (12 years of experience).
 * **Taglines & Value Proposition:**
   * Primary H1: *"Your Event. We Do It Your Way."*
   * Sub-tagline: *"You Design. We Deliver."* / *"Your occasion · Your vision · Our expertise"*
-  * Core Promise: *"Design your perfect event online. Our experts bring it to life."* — visitors pick an occasion, guest count, venue preference, and add-ons online to receive a free, itemised quotation in BDT.
+  * Core Promise: *"Design your perfect event online. Our experts bring it to life."* Visitors pick an occasion, guest count, venue preference, and add-ons online to receive a free, itemised quotation in BDT.
   * Booking disclaimer: *"Venue preferences are not reservations; bookings require review and an approved advance payment."*
 * **Public Contact & Branding Details:**
   * Office: Level 4, House 7, Road 17, Banani, Dhaka 1213, Bangladesh
@@ -41,12 +41,12 @@
      * **Social & Milestones:** Weddings & Receptions, Engagement Ceremonies, Birthday Parties, Anniversaries, Reunions, Religious & Family Gatherings.
      * **Corporate & Institutional:** Corporate Events, Conferences & Seminars, Exhibitions & Trade Fairs, Product Launches, Award Ceremonies, Government & Institutional Events.
      * **Cultural, Campus & Sports:** Cultural Programmes, School, College & University Events, Sports Events, Bangladeshi Festivals.
-     * **Travel & Bespoke:** Destination Events (Cox's Bazar & Sundarbans), Custom Events.
+     * **Travel & Custom:** Destination Events (Cox's Bazar & Sundarbans), Custom Events.
 6. **How It Works Band (`.steps-band`, 4-col):**
    * **1. Design** → **2. Submit** → **3. Confirm** → **4. Celebrate**
 7. **Event Design Studio (`#planner`, 2-col):**
    * Left: Intro copy + banquet hall photo.
-   * Right: Elevated white planner card (Event type, Expected guests, Preferred venue accordion/search, optional Transportation & Accommodation checkboxes, *"Send My Plan & Get a Free Quote"* button).
+   * Right: Raised white planner card (Event type, Expected guests, Preferred venue accordion/search, optional Transportation & Accommodation checkboxes, *"Send My Plan & Get a Free Quote"* button).
 8. **Why Choose MyEventBD (`#why`, 4-col benefits grid):**
    * **8 benefit cards** with left gold accent border: `Personalized for You`, `Transparent Pricing`, `Stress-Free Planning`, `Exceptional Catering`, `Professional Coordination`, `Smart Event Management`, `Everything in One Place`, `Dedicated Support`.
    * *Note:* No numeric stats counter section or testimonials carousel on the homepage.

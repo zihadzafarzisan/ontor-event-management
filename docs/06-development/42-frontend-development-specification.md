@@ -1,9 +1,9 @@
-# Frontend Development Specification — Ontor Event Management
+# Frontend Development Specification: Ontor Event Management
 
 | Metadata Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-FE-042` |
-| **Phase** | Phase 6 — Development |
+| **Phase** | Phase 6: Development |
 | **Version** | `1.0.0` |
 | **Status** | Approved for Implementation |
 | **Owner** | Technical Architecture & Development Lead |

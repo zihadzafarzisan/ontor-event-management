@@ -27,7 +27,7 @@ export default function TermsPage() {
       title: isEn ? "2. Non-Reservation Venue Disclaimer" : "২. ভেন্যু পছন্দ সংক্রান্ত ঘোষণা",
       body: isEn
         ? [
-            "Selecting a curated hotel, convention hall, club, Cox's Bazar beach resort, or Sundarbans vessel indicates preference only. All third-party venues operate under their own availability rules, peak-season surcharges (Nov–Mar), and deposit requirements.",
+            "Selecting a listed hotel, convention hall, club, Cox's Bazar beach resort, or Sundarbans vessel indicates preference only. All third-party venues operate under their own availability rules, peak-season surcharges (Nov–Mar), and deposit requirements.",
             "If you choose 'I have my own venue' (residence, rooftop, club, or office), you are responsible for venue access permissions, load-in/load-out slots, power capacity, and local society/municipal permissions.",
           ]
         : [
@@ -52,7 +52,7 @@ export default function TermsPage() {
       body: isEn
         ? [
             "A booking becomes binding only when you formally approve an active quotation (in /my or in writing) AND Ontor Event Management verifies receipt of the agreed advance payment via bank transfer or our Banani, Dhaka office.",
-            "Final guest counts, dietary lists, and stage/menu sign-offs must be provided 7–10 days before the event date so our fabrication and culinary teams can execute smoothly.",
+            "Final guest counts, dietary lists, and stage/menu sign-offs must be provided 7–10 days before the event date so our fabrication and culinary teams can prepare on schedule.",
           ]
         : [
             "সক্রিয় কোটেশন অনুমোদন এবং ব্যাংক ট্রান্সফার বা আমাদের বনানী অফিসে নির্ধারিত অগ্রিম পেমেন্ট যাচাই হওয়ার পরই বুকিং চূড়ান্ত হয়।",

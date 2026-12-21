@@ -1,9 +1,9 @@
-# Design System — Ontor Event Management
+# Design System: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-DOC-21` |
-| **Phase** | Phase 3 — UI/UX & Branding |
+| **Phase** | Phase 3: UI/UX & Branding |
 | **Version** | `1.0.0` |
 | **Status** | Approved for Production |
 | **Owner** | Design Systems & Frontend Lead |
@@ -64,7 +64,7 @@ Ontor uses **Tailwind CSS v4** CSS-first theming (`@import "tailwindcss";` + `@t
 | **Service Card** | `rounded-xl border border-card-border bg-white shadow-xs hover:-translate-y-0.5 hover:shadow-md` | `h-28` (`h-32` on `/services`) visual header (`CheckCircle2` gold icon) + title, hook/tagline, `See details →` link | Homepage `#services` & `/services` Hub |
 | **Step Card (Dark Surface)** | `rounded-xl border border-white/15 bg-white/5 p-6 space-y-2` | Gold step numeral (`01`–`04`, `text-2xl font-bold`), White `h3`, `text-white/75` description | Homepage How It Works band |
 | **Gallery Tile** | `aspect-[4/3] rounded-xl overflow-hidden relative flex flex-col justify-end p-5 text-white shadow-sm` | Full-bleed photo with bottom Navy scrim (`from-navy/90 via-navy/30 to-transparent`), category gold badge, title, neighborhood + guest subtitle | Homepage `#gallery` |
-| **Elevated Form / Auth Sheet** | `rounded-2xl border border-card-border bg-white p-6 md:p-8 shadow-xl` | Header bar + `space-y-5` form fields + primary Gold submit + footer helper note | `#planner`, `/my` Auth Gate |
+| **Raised Form / Auth Sheet** | `rounded-2xl border border-card-border bg-white p-6 md:p-8 shadow-xl` | Header bar + `space-y-5` form fields + primary Gold submit + footer helper note | `#planner`, `/my` Auth Gate |
 | **Admin KPI Stat Card** | `rounded-xl border border-card-border bg-white p-5 shadow-xs` | Muted uppercase label (`text-xs text-navy/60`), bold tabular-nums metric (`text-2xl font-bold text-navy`), delta pill | `/admin` Dashboard |
 
 ### 2.3 Form Controls
@@ -90,10 +90,10 @@ Ontor standardizes on **two accordion patterns**:
 | :--- | :--- | :--- |
 | **Notice Strip Banner** | `bg-notice-bg text-notice-text border-b border-gold/30 py-3 text-xs sm:text-sm font-medium` | Global non-reservation disclaimer below Hero |
 | **Inline Info Alert (`/my`)** | `rounded-lg bg-notice-bg border border-gold/40 p-3 text-xs text-notice-text` | Portal auth notices, quote expiry warnings |
-| **Status Badge — `NEW` / `REVIEWING`** | `rounded-full bg-teal/10 text-teal-dark border border-teal/25 px-2.5 py-0.5 text-[11px] font-semibold` | Enquiry pipeline & `/my` tracker |
-| **Status Badge — `QUOTED` / `PENDING ADVANCE`** | `rounded-full bg-notice-bg text-notice-text border border-gold/50 px-2.5 py-0.5 text-[11px] font-semibold` | Awaiting client approval or advance payment slip |
-| **Status Badge — `CONFIRMED` / `ATTENDING`** | `rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-semibold` | Verified advance payment, confirmed booking, RSVP yes |
-| **Status Badge — `CANCELLED` / `DECLINED`** | `rounded-full bg-red-50 text-red-800 border border-red-200 px-2.5 py-0.5 text-[11px] font-semibold` | Rejected slip, cancelled booking, RSVP no |
+| **Status Badge: `NEW` / `REVIEWING`** | `rounded-full bg-teal/10 text-teal-dark border border-teal/25 px-2.5 py-0.5 text-[11px] font-semibold` | Enquiry pipeline & `/my` tracker |
+| **Status Badge: `QUOTED` / `PENDING ADVANCE`** | `rounded-full bg-notice-bg text-notice-text border border-gold/50 px-2.5 py-0.5 text-[11px] font-semibold` | Awaiting client approval or advance payment slip |
+| **Status Badge: `CONFIRMED` / `ATTENDING`** | `rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-semibold` | Verified advance payment, confirmed booking, RSVP yes |
+| **Status Badge: `CANCELLED` / `DECLINED`** | `rounded-full bg-red-50 text-red-800 border border-red-200 px-2.5 py-0.5 text-[11px] font-semibold` | Rejected slip, cancelled booking, RSVP no |
 
 ---
 

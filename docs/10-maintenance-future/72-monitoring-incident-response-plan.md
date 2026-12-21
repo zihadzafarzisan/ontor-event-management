@@ -99,7 +99,7 @@ flowchart LR
 Complete within **48 business hours** of incident resolution and archive in `docs/incidents/INC-YYYYMMDD.md`:
 
 ```markdown
-# Post-Incident Review: INC-YYYYMMDD — [Short Title]
+# Post-Incident Review: INC-YYYYMMDD ([Short Title])
 
 - **Date & Time (BST):** YYYY-MM-DD HH:MM – HH:MM BST
 - **Severity:** P1 / P2
@@ -110,11 +110,11 @@ Complete within **48 business hours** of incident resolution and archive in `doc
 [2–3 sentence plain-English summary of what happened and how it was resolved.]
 
 ## 2. Timeline (BST, UTC+6)
-- `HH:MM` — Triggering event / deployment / third-party failure
-- `HH:MM` — Alert fired via [Sentry / Better Stack]
-- `HH:MM` — Incident acknowledged; IC assigned
-- `HH:MM` — Mitigation applied (e.g., Vercel instant rollback)
-- `HH:MM` — Service verified healthy and closed
+- `HH:MM`: Triggering event / deployment / third-party failure
+- `HH:MM`: Alert fired via [Sentry / Better Stack]
+- `HH:MM`: Incident acknowledged; IC assigned
+- `HH:MM`: Mitigation applied (e.g., Vercel instant rollback)
+- `HH:MM`: Service verified healthy and closed
 
 ## 3. Root Cause & Contributing Factors (5 Whys)
 1. Why did the issue occur? ...

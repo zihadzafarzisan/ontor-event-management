@@ -34,7 +34,7 @@ The **Ontor Event Management Admin Dashboard** is located at `https://www.ontore
 
 ---
 
-## 2. Daily Operations Workflow (Banani Office — Sat–Thu, 09:00–18:00 BST)
+## 2. Daily Operations Workflow (Banani Office, Sat–Thu, 09:00–18:00 BST)
 
 ### 2.1 Managing Incoming Enquiries (`/admin/enquiries`)
 Every time a visitor completes the **Event Design Studio (`#planner`)** or **Enquiry Modal**, a new lead appears under `/admin/enquiries` with status **`NEW`** and triggers an instant email alert to `contact@ontorevents.com`.
@@ -102,8 +102,8 @@ Ontor Event Management operates on **transparent, itemised quotations in Banglad
 
 ### 3.2 Managing the Photo Gallery (`/admin/gallery`)
 1. Go to `/admin/gallery` -> click **Upload Photo**.
-2. **Image Guidelines:** Upload crisp, landscape (`4:3` or `16:9`) event photos (minimum `1600px` wide, max `5 MB`, JPEG/PNG/WebP — Cloudflare R2/Cloudinary automatically converts to WebP/AVIF). Confirm client photography release exists per [60-ip-asset-licensing-register.md](../08-legal-compliance/60-ip-asset-licensing-register.md).
-3. Enter **both English and Bengali** Title and Subtitle (mandatory — publishing is blocked if Bengali text is missing).
+2. **Image Guidelines:** Upload crisp, landscape (`4:3` or `16:9`) event photos (minimum `1600px` wide, max `5 MB`, JPEG/PNG/WebP; Cloudflare R2/Cloudinary automatically converts to WebP/AVIF). Confirm client photography release exists per [60-ip-asset-licensing-register.md](../08-legal-compliance/60-ip-asset-licensing-register.md).
+3. Enter **both English and Bengali** Title and Subtitle (mandatory; publishing is blocked if Bengali text is missing).
 4. Assign one of the 7 filterable categories (`Weddings`, `Birthday Parties`, `Corporate Events`, `Stage Decoration`, `Catering`, `Cultural Events`, `Special Celebrations`).
 5. Click **Publish** to display immediately in `#gallery`.
 

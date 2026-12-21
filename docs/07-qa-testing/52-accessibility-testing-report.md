@@ -1,9 +1,9 @@
-# Accessibility Testing Report — Ontor Event Management
+# Accessibility Testing Report: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-QA-052` |
-| **Phase** | Phase 7 — Quality Assurance & Testing |
+| **Phase** | Phase 7: Quality Assurance & Testing |
 | **Version** | 1.0.0 |
 | **Status** | Baseline Code Audit Completed (v0.1.0); Full Staging Audit Scheduled |
 | **Last Updated** | 2026-12-22 |
@@ -14,7 +14,7 @@
 
 ## 1. Accessibility Objectives
 
-Ontor Event Management serves diverse families, senior hosts planning weddings, and corporate coordinators across Bangladesh. Every core journey — designing an event, searching venues, submitting a quote enquiry, toggling between English and Bengali, browsing FAQs, and managing RSVPs in `/my` — must be perceivable, operable, understandable, and robust for keyboard-only, low-vision, and screen-reader users.
+Ontor Event Management serves diverse families, senior hosts planning weddings, and corporate coordinators across Bangladesh. Every core journey (designing an event, searching venues, submitting a quote enquiry, toggling between English and Bengali, browsing FAQs, and managing RSVPs in `/my`) must be perceivable, operable, understandable, and compatible with assistive technology for keyboard-only, low-vision, and screen-reader users.
 
 ---
 
@@ -32,7 +32,7 @@ Ontor Event Management serves diverse families, senior hosts planning weddings, 
 | White text on Navy | `#ffffff` on `#10243a` | Top bar, footer, hero overlay | **15.7 : 1** | >= 4.5:1 | **Pass (AAA)** |
 | Gold text on Navy | `#d4b475` on `#10243a` | Eyebrows, sticky tab, accents | **8.7 : 1** | >= 4.5:1 | **Pass (AAA)** |
 | Muted Navy (`navy/60`) on White | `rgba(16,36,58,0.60)` on `#ffffff` | Helper captions (`text-[11px]`) | **~5.4 : 1** | >= 4.5:1 | **Pass (Watch)** |
-| Placeholder / Icon (`navy/45`) on White | `rgba(16,36,58,0.45)` on `#ffffff` | Input icons / hints | **~3.4 : 1** | >= 3:1 (UI), >= 4.5:1 (Text) | **Verify** — never use `< navy/60` for instructional text |
+| Placeholder / Icon (`navy/45`) on White | `rgba(16,36,58,0.45)` on `#ffffff` | Input icons / hints | **~3.4 : 1** | >= 3:1 (UI), >= 4.5:1 (Text) | **Verify**: never use `< navy/60` for instructional text |
 
 ### 2.2 WCAG 2.2 AA Criteria Verification Matrix
 
@@ -73,7 +73,7 @@ Special attention is required for Bengali (`bn`) rendering to meet readability a
 
 ---
 
-## 5. Baseline Accessibility Findings (v0.1.0 Code Audit — 2026-12-22)
+## 5. Baseline Accessibility Findings (v0.1.0 Code Audit, 2026-12-22)
 
 Direct inspection of `src/components/*.tsx` and `src/app/my/page.tsx` identified the following concrete issues to remediate prior to v1.0.0 launch:
 

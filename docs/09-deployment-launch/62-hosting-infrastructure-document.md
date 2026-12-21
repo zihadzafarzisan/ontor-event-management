@@ -7,7 +7,7 @@
 | **Status** | Approved |
 | **Owner** | Cloud & Infrastructure Architect |
 | **Last Updated** | `2026-12-22` |
-| **Primary Region** | Singapore (`sin1` / `ap-southeast-1`) — optimized for Dhaka, Bangladesh |
+| **Primary Region** | Singapore (`sin1` / `ap-southeast-1`), optimized for Dhaka, Bangladesh |
 
 ---
 
@@ -82,7 +82,7 @@ flowchart TB
 * **Provider:** **Neon PostgreSQL (Scale Tier)** or **Supabase Pro (Managed Postgres)** deployed in **`aws-ap-southeast-1` (Singapore)** to co-locate with Vercel `sin1`.
 * **Connection Pooling:** Serverless functions connect through **PgBouncer (Transaction Mode)** via `DATABASE_URL` (`?pgbouncer=true&connection_limit=10`), preventing connection exhaustion during traffic bursts.
 * **Direct Migrations:** Prisma CLI (`prisma migrate deploy`) uses the non-pooled `DIRECT_URL`.
-* **Storage & Scaling:** Initial allocation `10 GB` SSD with autoscaling compute (`0.25–4 vCPU`, `1–16 GB RAM`) to seamlessly absorb 5x–10x seasonal spikes during Nov–Mar wedding weekends or viral Facebook/Instagram ad campaigns.
+* **Storage & Scaling:** Initial allocation `10 GB` SSD with autoscaling compute (`0.25–4 vCPU`, `1–16 GB RAM`) to absorb 5x–10x seasonal spikes during Nov–Mar wedding weekends or viral Facebook/Instagram ad campaigns.
 * **Encryption:** TLS 1.2+ enforced in transit (`sslmode=require`); AES-256 encryption at rest.
 
 ---

@@ -1,4 +1,4 @@
-# Business Requirements Document (BRD) — Ontor Event Management
+# Business Requirements Document (BRD): Ontor Event Management
 
 | Metadata | Value |
 | --- | --- |
@@ -7,7 +7,7 @@
 | **Status** | `Approved` |
 | **Owner** | Business Analyst & Product Owner, Ontor Event Management |
 | **Last Updated** | `2026-12-22` |
-| **Phase** | Phase 1 — Business Planning & Discovery |
+| **Phase** | Phase 1: Business Planning & Discovery |
 
 ---
 
@@ -15,7 +15,7 @@
 
 This Business Requirements Document (BRD) defines the high-level business capabilities, operational rules, and commercial outcomes required for the **Ontor Event Management** web platform. Operating from **Banani, Dhaka 1213** with coverage across **Dhaka, Cox's Bazar, and the Sundarbans**, Ontor Event Management delivers end-to-end event planning across 18 social, corporate, cultural, and destination occasion types.
 
-The business operates on a **consultative, custom-quotation model**—not a rigid e-commerce shopping cart. Every client interaction must smoothly capture event parameters, set transparent expectations regarding venue availability and advance payments, and empower coordinators to produce itemised Bangladeshi Taka (BDT) proposals rapidly.
+The business operates on a **consultative, custom-quotation model** rather than a fixed-price shopping cart. Every client interaction captures event parameters cleanly, sets clear expectations about venue availability and advance payments, and equips coordinators to produce itemised Bangladeshi Taka (BDT) proposals quickly.
 
 ---
 
@@ -23,7 +23,7 @@ The business operates on a **consultative, custom-quotation model**—not a rigi
 
 * **Lead-First Conversion:** Turn anonymous website visitors into structured, high-context enquiries through the interactive **Event Design Studio (`#planner`)** without mandatory upfront registration.
 * **Single Digital Ecosystem:** Bridge public discovery, client collaboration (`/my`), and internal execution (`/admin`) inside one unified PostgreSQL-backed Next.js 15 application.
-* **Cultural & Linguistic Authenticity:** Support seamless switching between **English (`en`)** and **Bengali (`bn`)** across all customer-facing screens, reflecting Bangladesh's bilingual consumer and corporate base.
+* **Cultural & Linguistic Authenticity:** Support instant switching between **English (`en`)** and **Bengali (`bn`)** across all customer-facing screens to serve Bangladesh's bilingual families and corporate teams.
 * **Phased Payment Evolution:** Support zero-gateway-fee verified offline advance payments (bank transfer / Banani office) in Phase 1, architected cleanly to plug in **SSLCommerz, bKash, and Nagad** in Phase 2.
 
 ---
@@ -36,12 +36,12 @@ The business operates on a **consultative, custom-quotation model**—not a rigi
 | **BR-02** | **Curated Venue Directory & BYO Fallback** | The platform must offer a searchable, filterable curated directory of premier venues across 22 Dhaka neighborhoods, Cox's Bazar, and Sundarbans (Khulna), with capacity hints and Google Maps links, plus explicit fallbacks for *"Please recommend a venue"*, *"Venue or area not listed"*, and *"I have my own venue"*. | Must Have | Phase 1 | 100% of enquiries capture structured venue intent (curated ID, recommend, or BYO) |
 | **BR-03** | **Free Itemised BDT Quotation Workflow** | Every valid enquiry must be routed to Ontor operations staff to produce a free, non-binding, itemised quotation denominated in Bangladeshi Taka (`BDT` / `৳`) with explicit line items (venue, decor, catering, AV, transport, accommodation, service fee) and a quotation expiry date. | Must Have | Phase 1 | Median quote turnaround ≤ 24 business hours; 0 hidden-fee disputes |
 | **BR-04** | **Full Bilingual Experience (`en` / `bn`)** | Every public page, navigation item, occasion card, service detail page, planner control, FAQ, policy page, and transactional notification must support instant toggling between English (`en`) and Bengali (`bn`) without losing user context. | Must Have | Phase 1 | 100% key coverage across `en` and `bn`; 0 untranslated strings in QA |
-| **BR-05** | **18 Occasion Showcase & 8 Dedicated Service Pages** | The platform must showcase all 18 event occasions grouped into 4 categories (Social & Milestones, Corporate & Institutional, Cultural/Campus/Sports, Travel & Bespoke) and provide a `/services` hub plus 8 dedicated conversion-focused service detail pages with deliverables, FAQs, and cross-sell links. | Must Have | Phase 1 | All 18 occasions map to `#planner`; all 8 `/services/[slug]` pages live & indexed |
+| **BR-05** | **18 Occasion Showcase & 8 Dedicated Service Pages** | The platform must showcase all 18 event occasions grouped into 4 categories (Social & Milestones, Corporate & Institutional, Cultural/Campus/Sports, Travel & Custom) and provide a `/services` hub plus 8 dedicated conversion-focused service detail pages with deliverables, FAQs, and cross-sell links. | Must Have | Phase 1 | All 18 occasions map to `#planner`; all 8 `/services/[slug]` pages live & indexed |
 | **BR-06** | **Filterable Event Portfolio Gallery** | The platform must display curated real-event photography filterable across 8 categories (`All`, `Weddings`, `Birthday Parties`, `Corporate Events`, `Stage Decoration`, `Catering`, `Cultural Events`, `Special Celebrations`) with venue/guest-count captions to build buyer trust. | Must Have | Phase 1 | ≥ 30% of homepage visitors interact with gallery filters before submitting |
 | **BR-07** | **Omnichannel Direct Consultation** | Visitors must be able to initiate enquiries through multiple low-friction entry points: `#planner` CTA, persistent left-edge `Plan your event` sticky tab, floating WhatsApp Business FAB (`+880 1700-000000`), direct `tel:` / `mailto:` links, and Banani office hours display (`Sat–Thu, 9:00 AM–6:00 PM`). | Must Have | Phase 1 | 100% channel reachability across desktop and mobile devices |
 | **BR-08** | **Client Self-Service Portal (`/my`)** | Authenticated clients must have a secure portal (`/my`) to view submitted event designs, compare and approve itemised BDT quotations, submit menu/decor preferences, exchange coordinator messages, access shared files/mockups, view payment records, and manage guest lists (name, phone, WhatsApp, RSVP, table, arrival). | Must Have | Phase 1 | ≥ 65% of booked clients adopt `/my` for quote approval & guest management |
 | **BR-09** | **Internal Admin Operations Dashboard (`/admin`)** | Ontor staff must have a role-restricted dashboard (`/admin`) to manage the enquiry-to-booking pipeline (`New → Reviewing → Quoted → Approved → Confirmed → Completed / Cancelled`), assemble itemised BDT quotes, record offline payments, and update venues, gallery items, services, and FAQs without engineering intervention. | Must Have | Phase 1 | 100% of enquiries processed inside `/admin`; zero ad-hoc spreadsheet tracking |
-| **BR-10** | **Phased Advance Payment Confirmation** | In Phase 1, bookings must be confirmed only after written quotation approval and staff-verified offline advance payment (bank transfer or Banani office receipt). The data model and UI must support seamless activation of **SSLCommerz, bKash, and Nagad** online advance payments in Phase 2. | Must Have (P1 Offline) / Should Have (P2 Online) | Phase 1 & Phase 2 | 100% of confirmed bookings linked to a verified payment ledger record |
+| **BR-10** | **Phased Advance Payment Confirmation** | In Phase 1, bookings must be confirmed only after written quotation approval and staff-verified offline advance payment (bank transfer or Banani office receipt). The data model and UI must allow direct activation of **SSLCommerz, bKash, and Nagad** online advance payments in Phase 2. | Must Have (P1 Offline) / Should Have (P2 Online) | Phase 1 & Phase 2 | 100% of confirmed bookings linked to a verified payment ledger record |
 | **BR-11** | **Non-Reservation Disclaimer & Policy Transparency** | The platform must prominently display the booking disclaimer (*"Venue preferences are not reservations; bookings require team review and an approved advance payment"*) in the homepage notice strip, planner, FAQs, and Terms, alongside a transparent 30-day cancellation/refund policy and cookie consent control. | Must Have | Phase 1 | Zero legal/dispute escalations caused by misunderstood venue holds |
 | **BR-12** | **Newsletter Lead Capture & Double Opt-In** | The platform must provide a footer newsletter subscription form and an optional newsletter opt-in checkbox inside the enquiry modal, enforcing double opt-in email confirmation and one-click unsubscribe compliance. | Should Have | Phase 1 | ≥ 8% non-converting visitor email capture rate; < 1% spam complaints |
 | **BR-13** | **Destination Event Logistics Support** | The platform must explicitly support out-of-Dhaka destination events in **Cox's Bazar** (beach resorts such as Sayeman & Sea Pearl) and the **Sundarbans, Khulna** (chartered river cruise vessels), capturing group transportation and hotel/accommodation needs for peak Nov–Mar planning. | Must Have | Phase 1 | ≥ 15% of Q4–Q1 enquiries include destination or transport/accommodation add-ons |

@@ -1,9 +1,9 @@
-# Browser & Device Compatibility Report — Ontor Event Management
+# Browser & Device Compatibility Report: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-QA-049` |
-| **Phase** | Phase 7 — Quality Assurance & Testing |
+| **Phase** | Phase 7: Quality Assurance & Testing |
 | **Version** | 1.0.0 |
 | **Status** | Baseline Completed (v0.1.0 Scaffold); Staging Matrix Ready |
 | **Last Updated** | 2026-12-22 |
@@ -60,7 +60,7 @@ This report defines:
 
 ---
 
-## 4. Baseline Compatibility Audit Results (v0.1.0 Scaffold — 2026-12-22)
+## 4. Baseline Compatibility Audit Results (v0.1.0 Scaffold, 2026-12-22)
 
 | Target Environment | Home & Planner | Venue Filter | Enquiry Modal | EN/BN Toggle | Services & FAQ | `/my` Portal | Status | Notes / Findings |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |

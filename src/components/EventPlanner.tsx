@@ -166,12 +166,12 @@ export function EventPlanner() {
             </span>
             <h2 className="heading-lg font-bold text-navy">
               {locale === "en"
-                ? "You Imagine It. We Bring It to Life."
-                : "আপনি কল্পনা করুন। আমরা বাস্তবে রূপ দেব।"}
+                ? "Configure Your Event Plan"
+                : "আপনার ইভেন্ট পরিকল্পনা সাজান"}
             </h2>
             <p className="text-sm md:text-base text-navy/75 leading-relaxed">
               {locale === "en"
-                ? "Choose your occasion, expected guest count, preferred neighborhood or venue, and optional travel add-ons. We will prepare a free, itemised BDT quotation tailored to your plan."
+                ? "Choose your occasion, expected guest count, preferred neighborhood or venue, and optional travel add-ons. We will prepare a free itemised BDT quotation for your brief."
                 : "আপনার ইভেন্ট, অতিথি সংখ্যা, পছন্দের এলাকা বা ভেন্যু এবং প্রয়োজনীয় অতিরিক্ত সেবা বেছে নিন। আমরা বিনামূল্যে বিস্তারিত বাজেট তৈরি করে দেব।"}
             </p>
           </div>
@@ -182,17 +182,17 @@ export function EventPlanner() {
             </div>
             <h3 className="text-lg font-bold">
               {locale === "en"
-                ? "Find the Perfect Setting for Your Occasion."
-                : "আপনার আয়োজনের জন্য সেরা ভেন্যু খুঁজুন।"}
+                ? "Pick a Listed Venue or Bring Your Own"
+                : "তালিকাভুক্ত ভেন্যু বাছাই করুন বা নিজস্ব ভেন্যু ব্যবহার করুন"}
             </h3>
             <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
               {locale === "en"
-                ? `Explore ${VENUES.length} curated 5-star hotels, convention halls, private clubs, Cox's Bazar beach resorts, and Sundarbans river vessels—or tell us if you already have your own space.`
-                : `৫-তারকা হোটেল, কনভেনশন হল, প্রাইভেট ক্লাব, কক্সবাজার রিসোর্ট ও সুন্দরবন ক্রুজসহ ${VENUES.length}টি কিউরেটেড ভেন্যু খুঁজুন—অথবা আপনার নিজস্ব ভেন্যুর কথা জানান।`}
+                ? `Browse ${VENUES.length} vetted 5-star hotels, convention halls, private clubs, Cox's Bazar beach resorts, and Sundarbans river vessels, or tell us if you already have your own space.`
+                : `৫-তারকা হোটেল, কনভেনশন হল, প্রাইভেট ক্লাব, কক্সবাজার রিসোর্ট ও সুন্দরবন ক্রুজসহ ${VENUES.length}টি তালিকাভুক্ত ভেন্যু খুঁজুন, অথবা আপনার নিজস্ব ভেন্যুর কথা জানান।`}
             </p>
             <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-medium text-gold">
               <span className="rounded-full bg-white/10 px-3 py-1">
-                {VENUES.length} {locale === "en" ? "Curated Venues" : "কিউরেটেড ভেন্যু"}
+                {VENUES.length} {locale === "en" ? "Listed Venues" : "তালিকাভুক্ত ভেন্যু"}
               </span>
               <span className="rounded-full bg-white/10 px-3 py-1">Dhaka · 22+ Areas</span>
               <span className="rounded-full bg-white/10 px-3 py-1">Cox&apos;s Bazar</span>
@@ -214,7 +214,7 @@ export function EventPlanner() {
                 </h3>
                 <p className="text-xs text-navy/65">
                   {locale === "en"
-                    ? "Step 1 of 2 · Share preferences to unlock your free quote"
+                    ? "Step 1 of 2 · Select your preferences for a free BDT quote"
                     : "ধাপ ১ / ২ · ফ্রি কোটেশনের জন্য পছন্দগুলো নির্বাচন করুন"}
                 </p>
               </div>
@@ -268,8 +268,8 @@ export function EventPlanner() {
                 <div>
                   <div className="text-[11px] font-semibold uppercase tracking-wider text-teal">
                     {locale === "en"
-                      ? `Preferred venue (${VENUES.length} curated venues)`
-                      : `পছন্দের ভেন্যু (${VENUES.length}টি কিউরেটেড ভেন্যু)`}
+                      ? `Preferred venue (${VENUES.length} listed venues)`
+                      : `পছন্দের ভেন্যু (${VENUES.length}টি তালিকাভুক্ত ভেন্যু)`}
                   </div>
                   <div className="text-sm font-semibold text-navy">
                     {displayVenueSummary()}
@@ -365,8 +365,8 @@ export function EventPlanner() {
                   <div className="flex items-center justify-between text-[11px] font-medium text-navy/65">
                     <span>
                       {locale === "en"
-                        ? `Matching venues: ${liveVenues.length} of ${VENUES.length} curated venues`
-                        : `পাওয়া ভেন্যু: ${liveVenues.length}টি (মোট ${VENUES.length}টি কিউরেটেড ভেন্যু)`}
+                        ? `Matching venues: ${liveVenues.length} of ${VENUES.length} listed venues`
+                        : `পাওয়া ভেন্যু: ${liveVenues.length}টি (মোট ${VENUES.length}টি তালিকাভুক্ত ভেন্যু)`}
                     </span>
                     {loadingVenues && (
                       <span className="inline-flex items-center gap-1 text-teal">
@@ -381,8 +381,8 @@ export function EventPlanner() {
                       <div className="p-4 text-xs text-navy/65 text-center">
                         {selectedArea === "My area is not listed"
                           ? locale === "en"
-                            ? "No problem — describe your neighborhood or venue in the next step and we will scout options for you."
-                            : "কোনো সমস্যা নেই — পরবর্তী ধাপে আপনার এলাকার নাম লিখুন, আমরা ভেন্যু খুঁজে দেব।"
+                            ? "No problem. Describe your neighborhood or venue in the next step and we will scout options for you."
+                            : "কোনো সমস্যা নেই। পরবর্তী ধাপে আপনার এলাকার নাম লিখুন, আমরা ভেন্যু খুঁজে দেব।"
                           : locale === "en"
                           ? 'No venues match that filter. Select "I have my own venue" or "Please recommend a venue" above.'
                           : "এই ফিল্টারে কোনো ভেন্যু পাওয়া যায়নি।"}

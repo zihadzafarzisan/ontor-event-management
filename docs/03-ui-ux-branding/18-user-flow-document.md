@@ -1,9 +1,9 @@
-# User Flow Document — Ontor Event Management
+# User Flow Document: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-DOC-18` |
-| **Phase** | Phase 3 — UI/UX & Branding |
+| **Phase** | Phase 3: UI/UX & Branding |
 | **Version** | `1.0.0` |
 | **Status** | Approved for Production |
 | **Owner** | Senior UX Designer |
@@ -15,13 +15,13 @@
 ## 1. Flow Overview & Conversion Principles
 
 Every user flow on Ontor Event Management is engineered around three principles derived from Bangladeshi event-buying behavior:
-1. **Zero Forced Sign-Up Before Enquiry:** Users explore all 18 occasions, filter curated venues, and submit a full event plan without creating an account. Account creation (`/my`) is offered *after* submission to track quotations and RSVPs.
+1. **Zero Forced Sign-Up Before Enquiry:** Users explore all 18 occasions, filter listed venues, and submit a full event plan without creating an account. Account creation (`/my`) is offered *after* submission to track quotations and RSVPs.
 2. **Pre-Filled Context Preservation:** Selections made on an occasion card, service page, or inside `#planner` automatically hydrate the `EnquiryModal` fields so users never type the same detail twice.
 3. **Human Escape Hatches Everywhere:** At every decision point (especially budget or custom venue hesitation), a direct **WhatsApp** or **Phone** fallback sits one tap away.
 
 ---
 
-## 2. Flow 1 — Event Design Studio (`#planner`) to Free BDT Quote
+## 2. Flow 1: Event Design Studio (`#planner`) to Free BDT Quote
 
 **Primary Actor:** Prospective Host (Wedding Family, Corporate HR, Birthday Organizer, Destination Planner)  
 **Entry Points:** Homepage Hero `Start Designing Your Event`, Nav `Design Your Event`, Occasion Card `Plan your event →`, Final CTA `Get a Free Quote`  
@@ -36,7 +36,7 @@ flowchart TD
     DEF_VEN["Keep Default:\n'Please recommend a venue'"]
     VEN_FILTER["Filter by Area (25 options)\nand/or Live Search (Sheraton, ICCB, Resort...)"]
     VEN_PICK{"Venue Choice"}
-    PICK_CUR["Click 'Choose' on Curated Venue\n(Optional: 'Maps' opens Google Maps in new tab)"]
+    PICK_CUR["Click 'Choose' on Listed Venue\n(Optional: 'Maps' opens Google Maps in new tab)"]
     PICK_BYO["Click Quick Pill:\n'I have my own venue'"]
     PICK_REC["Click Quick Pill:\n'Please recommend a venue'"]
     ADDONS["Toggle Optional Add-ons:\n[ ] Transportation  [ ] Accommodation"]
@@ -67,7 +67,7 @@ flowchart TD
 
 ---
 
-## 3. Flow 2 — Service Discovery & Inspiration Exploration
+## 3. Flow 2: Service Discovery & Inspiration Exploration
 
 **Primary Actor:** Research-stage Visitor comparing wedding, corporate, decor, catering, or destination capabilities  
 **Entry Points:** Organic search (Google EN/BN), Header `Our Services` dropdown, Homepage `#services` grid, Homepage `#gallery`
@@ -99,7 +99,7 @@ flowchart TD
 
 ---
 
-## 4. Flow 3 — Client Portal (`/my`): Quotation Approval & Guest RSVP Management
+## 4. Flow 3: Client Portal (`/my`) Quotation Approval & Guest RSVP Management
 
 **Primary Actor:** Authenticated Client (`CLIENT` role)  
 **Preconditions:** Client submitted an enquiry (or registered at `/my`) and received a notification that their itemised BDT quotation is ready.
@@ -140,7 +140,7 @@ flowchart TD
 
 ---
 
-## 5. Flow 4 — Admin Operations (`/admin`): Enquiry Triage to Confirmed Booking
+## 5. Flow 4: Admin Operations (`/admin`) Enquiry Triage to Confirmed Booking
 
 **Primary Actor:** Ontor Event Coordinator (`COORDINATOR`) & Finance Officer (`FINANCE`)  
 **Trigger:** New enquiry arrives from `#planner` or `EnquiryModal` (`POST /api/enquiries`).
@@ -179,7 +179,7 @@ flowchart TD
 ### 6.1 Bilingual Language Switch Flow
 1. User clicks `বাংলা` (or `English`) in the Top Utility Bar (`SiteHeader`).
 2. `LocaleContext.toggleLocale()` updates state, writes `ontor-locale` to `localStorage` (and cookie for SSR parity), and updates `document.documentElement.lang`.
-3. Every visible component—navigation, hero, 18 occasion titles, planner labels, modal copy, FAQs, and footer—re-renders in place without losing scroll position or partially filled form values.
+3. Every visible component (navigation, hero, 18 occasion titles, planner labels, modal copy, FAQs, and footer) re-renders in place without losing scroll position or partially filled form values.
 
 ### 6.2 Cookie / Storage Consent Flow
 1. On first visit (`!localStorage.getItem("ontor-cookie-choice")`), `FloatingUI` slides in the bottom-center toast.

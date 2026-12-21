@@ -27,18 +27,18 @@ Initiate an immediate rollback if **any** of the following conditions occur with
 | --- | --- | --- | --- |
 | `RB-01` | **Health Check Failure** | `/api/v1/health` returns non-200 for `>= 2` consecutive probes | Automated / Release Manager |
 | `RB-02` | **Critical Conversion Broken** | `#planner` venue search, Enquiry Modal submission, or `/my` quotation approval fails | QA Lead / Release Manager |
-| `RB-03` | **Elevated 5xx Error Rate** | HTTP `5xx` rate `> 1%` across any 5-minute window in Vercel / Sentry | On-Call Engineer |
+| `RB-03` | **High 5xx Error Rate** | HTTP `5xx` rate `> 1%` across any 5-minute window in Vercel / Sentry | On-Call Engineer |
 | `RB-04` | **Auth / Security Regression** | Unauthorized access to `/admin` or cross-client data leak in `/my` | Any Engineer (Immediate) |
 | `RB-05` | **Bilingual / Rendering Failure** | Hydration crash, broken Bengali (`?lang=bn`) layout, or missing hero/service imagery on mobile | Frontend / QA Lead |
 | `RB-06` | **Severe Latency Degradation** | p95 SSR response time `> 2,500ms` or DB connection pool saturation `> 90%` | Backend / Infra Lead |
 
 ---
 
-## 3. Instant Application Rollback (Vercel) — Target: < 2 Minutes
+## 3. Instant Application Rollback (Vercel; Target < 2 Minutes)
 
 Vercel keeps every previous production deployment immutable. Rolling back reassigns the `www.ontorevents.com` production alias to the last known good deployment with **zero rebuild time**.
 
-### Option A: Vercel Dashboard (Fastest — ~30 seconds)
+### Option A: Vercel Dashboard (Fastest, ~30 seconds)
 1. Open **Vercel Dashboard -> `ontor-event-management` -> Deployments**.
 2. Filter by **Production** and locate the last verified healthy deployment (e.g., `v1.0.0` prior commit).
 3. Click the **`...` menu -> Instant Rollback -> Confirm Rollback**.
@@ -111,8 +111,8 @@ When renaming or dropping a column/table (e.g., renaming `Enquiry.budgetBdt` to 
 | Audience | Channel | When | Message Owner |
 | --- | --- | --- | --- |
 | **Engineering & DevOps** | `#ontor-incidents` Slack / WhatsApp Ops | Immediately upon declaring rollback (`T+0m`) | Release Manager |
-| **Banani Operations & Sales** | Banani Staff WhatsApp Group + Phone | Within `5 minutes` (`T+5m`) — advise whether enquiries/WhatsApp are unaffected | Operations Lead |
-| **Affected Customers** (if downtime `> 10 min` or failed enquiry submission) | Website banner / Facebook Page / WhatsApp Business Broadcast | Within `15 minutes` (`T+15m`) — apologize briefly and provide direct hotline & WhatsApp | Managing Director / Ops Lead |
+| **Banani Operations & Sales** | Banani Staff WhatsApp Group + Phone | Within `5 minutes` (`T+5m`): advise whether enquiries/WhatsApp are unaffected | Operations Lead |
+| **Affected Customers** (if downtime `> 10 min` or failed enquiry submission) | Website banner / Facebook Page / WhatsApp Business Broadcast | Within `15 minutes` (`T+15m`): apologize briefly and provide direct hotline & WhatsApp | Managing Director / Ops Lead |
 
 ### Post-Rollback Requirement
 Every production rollback automatically triggers a blameless **Post-Incident Review (Postmortem)** within **48 business hours** (template in [72-monitoring-incident-response-plan.md](../10-maintenance-future/72-monitoring-incident-response-plan.md)), and the reverted feature may not re-deploy until an automated regression test covers the failure mode.

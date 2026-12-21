@@ -1563,12 +1563,12 @@ export function AdminDashboard() {
                     >
                       <option value="">
                         {isEn
-                          ? "— Select an enquiry —"
-                          : "— একটি অনুসন্ধান বাছাই করুন —"}
+                          ? "Select an enquiry"
+                          : "একটি অনুসন্ধান বাছাই করুন"}
                       </option>
                       {enquiries.map((enq) => (
                         <option key={enq.id} value={enq.id}>
-                          {enq.referenceCode} — {enq.contactName} (
+                          {enq.referenceCode} · {enq.contactName} (
                           {enq.eventType || enq.occasionLabel || enq.occasionSlug || "Event"},{" "}
                           {enq.expectedGuests} guests)
                         </option>
@@ -2043,7 +2043,7 @@ export function AdminDashboard() {
               {pendingPayments.length === 0 ? (
                 <div className="rounded-xl bg-white/80 p-5 text-center text-xs text-navy/65">
                   {isEn
-                    ? "All caught up — no pending offline payments waiting for verification."
+                    ? "No pending offline payments waiting for verification."
                     : "কোনো অফলাইন পেমেন্ট যাচাইয়ের অপেক্ষায় নেই।"}
                 </div>
               ) : (
@@ -2185,7 +2185,7 @@ export function AdminDashboard() {
                           <td className="px-5 py-3">
                             <div className="flex flex-wrap gap-1">
                               {(bk.payments || []).length === 0 ? (
-                                <span className="text-navy/45">—</span>
+                                <span className="text-navy/45">-</span>
                               ) : (
                                 (bk.payments || []).map((p) => (
                                   <span
@@ -2223,15 +2223,15 @@ export function AdminDashboard() {
         {/* TAB 4: VENUES & VENDORS */}
         {activeTab === "directory" && (
           <div className="space-y-8">
-            {/* Curated Venues Overview */}
+            {/* Listed Venues Overview */}
             <div className="space-y-4">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h2 className="text-lg font-bold text-navy flex items-center gap-2">
                     <Building2 className="h-5 w-5 text-teal" />
                     {isEn
-                      ? `Curated Venue Directory (${filteredVenues.length} / ${venues.length})`
-                      : `কিউরেটেড ভেন্যু তালিকা (${filteredVenues.length} / ${venues.length})`}
+                      ? `Listed Venue Directory (${filteredVenues.length} / ${venues.length})`
+                      : `তালিকাভুক্ত ভেন্যু তালিকা (${filteredVenues.length} / ${venues.length})`}
                   </h2>
                   <p className="text-xs text-navy/65">
                     {isEn
@@ -2374,7 +2374,7 @@ export function AdminDashboard() {
                           </td>
                           <td className="px-5 py-3">
                             <div className="font-medium text-navy">
-                              {v.contactName || v.contactPerson || "—"}
+                              {v.contactName || v.contactPerson || "-"}
                             </div>
                             <div className="text-[11px] text-navy/65">
                               {v.phone} · {v.email}
@@ -2388,7 +2388,7 @@ export function AdminDashboard() {
                           <td className="px-5 py-3 text-navy/75">
                             {Array.isArray(v.serviceAreas)
                               ? v.serviceAreas.join(", ")
-                              : v.coverageAreas || "—"}
+                              : v.coverageAreas || "-"}
                           </td>
                           <td className="px-5 py-3">
                             {v.portfolioUrl ? (
@@ -2401,7 +2401,7 @@ export function AdminDashboard() {
                                 Link <ExternalLink className="h-3 w-3" />
                               </a>
                             ) : (
-                              "—"
+                              "-"
                             )}
                           </td>
                           <td className="px-5 py-3">

@@ -4,7 +4,7 @@ import { AdminDashboard } from "@/components/admin/AdminDashboard";
 export const metadata: Metadata = {
   title: "Operations Admin Console | Ontor Event Management",
   description:
-    "Internal Ontor Event Management command center for lead triage, itemised BDT quotation building, offline payment verification, curated venues, and vendor onboarding.",
+    "Internal Ontor Event Management console for lead triage, itemised BDT quotations, offline payment verification, listed venues, and vendor onboarding.",
   robots: {
     index: false,
     follow: false,

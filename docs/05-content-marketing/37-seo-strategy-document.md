@@ -1,9 +1,9 @@
-# SEO Strategy Document — Ontor Event Management
+# SEO Strategy Document: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-DOC-37` |
-| **Phase** | Phase 5 — Content & Marketing |
+| **Phase** | Phase 5: Content & Marketing |
 | **Version** | `1.0.0` |
 | **Status** | Approved for Engineering & Content |
 | **Owner** | SEO & Technical Growth Lead |
@@ -14,7 +14,7 @@
 
 ## 1. SEO Objectives & Market Positioning
 
-Capture high-intent commercial organic searches in **Dhaka, Cox's Bazar, and nationwide Bangladesh**—plus overseas NRB (UK, US, Canada, Middle East) families planning weddings in Dhaka—across both **English** and **Bengali** queries, converting organic traffic directly into Event Design Studio (`#planner`) submissions and Service Detail quote enquiries.
+Capture high-intent commercial organic searches in **Dhaka, Cox's Bazar, and nationwide Bangladesh** (plus overseas NRB families in the UK, US, Canada, and the Middle East planning weddings in Dhaka) across both **English** and **Bengali** queries, turning organic traffic into Event Design Studio (`#planner`) submissions and Service Detail quote enquiries.
 
 ### 1.1 12-Month Organic KPI Targets
 * Rank **Top 5** on Google Bangladesh (`google.com.bd`) for `>=15` high-intent Dhaka event management and wedding/corporate keywords within 9 months.
@@ -23,7 +23,7 @@ Capture high-intent commercial organic searches in **Dhaka, Cox's Bazar, and nat
 
 ---
 
-## 2. Bilingual Keyword Clusters (Dhaka & Bangladesh — EN + BN)
+## 2. Bilingual Keyword Clusters (Dhaka & Bangladesh: EN + BN)
 
 | Cluster | Target Landing Page | Primary English Keywords | Primary Bengali Keywords (`bn`) | Search Intent |
 | :--- | :--- | :--- | :--- | :--- |
@@ -43,7 +43,7 @@ Capture high-intent commercial organic searches in **Dhaka, Cox's Bazar, and nat
 
 To ensure Google indexes both English and Bengali pages without duplicate-content dilution (mirroring the proven `?lang=en` / `?lang=bn` pattern identified in `docs/reverse-engineering-myeventbd.md`, or Next.js App Router locale routing):
 
-1. **Server-Side Locale Rendering:** Next.js middleware resolves `?lang=bn` (or `/bn` prefix if configured in Phase 2) and passes `x-locale` to Server Components so crawlers receive full Bengali `<title>`, `<meta name="description">`, `<h1>`, and body copy in the initial HTML payload—never relying solely on `localStorage`.
+1. **Server-Side Locale Rendering:** Next.js middleware resolves `?lang=bn` (or `/bn` prefix if configured in Phase 2) and passes `x-locale` to Server Components so crawlers receive full Bengali `<title>`, `<meta name="description">`, `<h1>`, and body copy in the initial HTML payload, never relying solely on `localStorage`.
 2. **Reciprocal `hreflang` Tags (emitted via Next.js `generateMetadata` `alternates.languages`):**
    ```html
    <link rel="canonical" href="https://ontorevents.com/services/wedding-event-management" />

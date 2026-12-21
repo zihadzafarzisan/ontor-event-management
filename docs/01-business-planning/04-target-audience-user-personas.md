@@ -1,4 +1,4 @@
-# Target Audience & User Personas — Ontor Event Management
+# Target Audience & User Personas: Ontor Event Management
 
 | Metadata | Value |
 | --- | --- |
@@ -7,7 +7,7 @@
 | **Status** | `Approved` |
 | **Owner** | Product Owner & UX Lead, Ontor Event Management |
 | **Last Updated** | `2026-12-22` |
-| **Phase** | Phase 1 — Business Planning & Discovery |
+| **Phase** | Phase 1: Business Planning & Discovery |
 
 ---
 
@@ -17,7 +17,7 @@ Ontor Event Management serves four primary external customer segments across Ban
 
 | Segment | Geography | Typical Guest Count | Typical Budget Range (BDT) | Primary Language Preference | Seasonality |
 | --- | --- | --- | --- | --- | --- |
-| **Urban Wedding Families & NRBs** | Dhaka (Gulshan, Banani, Dhanmondi, Uttara, Mirpur) + UK/US/EU diaspora | 250 – 1,500+ | ৳ 5,00,000 – ৳ 35,00,000+ | Bilingual (`en` & `bn`—elders often prefer `bn`) | Peak Nov–Mar; post-Eid spikes |
+| **Urban Wedding Families & NRBs** | Dhaka (Gulshan, Banani, Dhanmondi, Uttara, Mirpur) + UK/US/EU diaspora | 250 – 1,500+ | ৳ 5,00,000 – ৳ 35,00,000+ | Bilingual (`en` & `bn`; elders often prefer `bn`) | Peak Nov–Mar; post-Eid spikes |
 | **Corporate HR, Admin & Procurement** | Motijheel, Gulshan, Banani, Karwan Bazar, Bashundhara, Mohakhali | 50 – 5,000 | ৳ 2,50,000 – ৳ 50,00,000+ | English (`en`) primary | Year-round (Q4 AGM & Q1 dealer meets) |
 | **Social & Milestone Hosts (Birthdays / Family)** | Dhaka residential neighborhoods | 40 – 300 | ৳ 45,000 – ৳ 4,00,000 | Bilingual (`en` & `bn`) | Year-round |
 | **Destination & Retreat Organizers** | Dhaka-based companies, alumni batches, affluent families traveling to Cox's Bazar / Sundarbans | 40 – 600 | ৳ 6,00,000 – ৳ 40,00,000+ | English (`en`) / Bengali (`bn`) | Strictly peak Nov–Mar |

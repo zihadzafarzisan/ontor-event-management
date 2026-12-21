@@ -1,9 +1,9 @@
-# Backend Development Specification — Ontor Event Management
+# Backend Development Specification: Ontor Event Management
 
 | Metadata Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-BE-043` |
-| **Phase** | Phase 6 — Development |
+| **Phase** | Phase 6: Development |
 | **Version** | `1.0.0` |
 | **Status** | Approved for Implementation |
 | **Owner** | Technical Architecture & Development Lead |
@@ -187,4 +187,4 @@ after(async () => {
 | Public REST endpoints, webhook receivers, presigned uploads, PDF download URLs, mobile/external readiness | **Route Handlers (`/api/v1/*`)** | Standard HTTP semantics, clean OpenAPI/Swagger documentation, `Idempotency-Key` & rate-limit headers, external webhook compatibility. |
 | Internal `/my` & `/admin` form mutations with immediate RSC revalidation | **Server Actions (`src/server/actions/*`)** wrapping the exact same Domain Services | Reduces client boilerplate and integrates natively with `revalidatePath` / `revalidateTag` and React 19 `useActionState`. |
 
-Both mechanisms invoke the **exact same** Zod validators and `src/server/services/*` methods—zero duplicate business logic.
+Both mechanisms invoke the **exact same** Zod validators and `src/server/services/*` methods, with zero duplicate business logic.

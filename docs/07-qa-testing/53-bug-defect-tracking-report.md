@@ -1,9 +1,9 @@
-# Bug & Defect Tracking Report — Ontor Event Management
+# Bug & Defect Tracking Report: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-QA-053` |
-| **Phase** | Phase 7 — Quality Assurance & Testing |
+| **Phase** | Phase 7: Quality Assurance & Testing |
 | **Version** | 1.0.0 |
 | **Status** | Active QA Governance Process |
 | **Last Updated** | 2026-12-22 |
@@ -29,7 +29,7 @@ This document establishes the defect severity classification, resolution SLAs, t
 
 ### Priority vs Severity Rule
 * **Severity** reflects technical/user impact (`Sev-1`–`Sev-4`).
-* **Priority** (`P0`–`P3`) reflects business urgency. Example: A typo in the homepage hero headline or wrong Banani office phone number is technically `Sev-4` (text) but elevated to **`P0`** before a major Dhaka wedding campaign launch.
+* **Priority** (`P0`–`P3`) reflects business urgency. Example: A typo in the homepage hero headline or wrong Banani office phone number is technically `Sev-4` (text) but raised to **`P0`** before a major Dhaka wedding campaign launch.
 
 ---
 
@@ -98,7 +98,7 @@ Enquiry modal opens with pre-filled event type, guests `400`, and venue preferen
 
 ---
 
-## 6. Baseline Defect Log (v0.1.0 Pre-Integration Audit — 2026-12-22)
+## 6. Baseline Defect Log (v0.1.0 Pre-Integration Audit, 2026-12-22)
 
 Initial findings recorded from static, accessibility, security, and compatibility reviews of the v0.1.0 Next.js scaffold:
 

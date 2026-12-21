@@ -1,4 +1,4 @@
-# Project Charter — Ontor Event Management Web Platform
+# Project Charter: Ontor Event Management Web Platform
 
 | Metadata | Value |
 | --- | --- |
@@ -7,7 +7,7 @@
 | **Status** | `Approved` |
 | **Owner** | Executive Sponsor & Project Manager, Ontor Event Management |
 | **Last Updated** | `2026-12-22` |
-| **Phase** | Phase 1 — Business Planning & Discovery |
+| **Phase** | Phase 1: Business Planning & Discovery |
 
 ---
 
@@ -21,7 +21,7 @@ Built on **Next.js 15 (App Router), TypeScript, Tailwind CSS v4, PostgreSQL with
 
 ## 2. Business Purpose & Strategic Alignment
 
-Bangladesh's urban event management industry—especially Dhaka's wedding, corporate summit, and winter destination seasons (November–March)—suffers from opaque pricing, fragmented WhatsApp-only communication, and slow turnaround on quotations. Ontor Event Management's platform directly addresses these market gaps by:
+Bangladesh's urban event management industry (especially Dhaka's wedding, corporate summit, and winter destination seasons from November to March) suffers from opaque pricing, fragmented WhatsApp-only communication, and slow turnaround on quotations. Ontor Event Management's platform directly addresses these market gaps by:
 
 1. **Standardizing Discovery & Lead Capture:** Guiding prospects through a zero-friction, 4-step funnel (**01. Design → 02. Submit → 03. Confirm → 04. Celebrate**) without forcing account creation upfront.
 2. **Establishing Price Transparency:** Delivering structured, itemised BDT quotations with clear validity dates and explicit non-reservation disclaimers.
@@ -49,17 +49,17 @@ Bangladesh's urban event management industry—especially Dhaka's wedding, corpo
 
 * **Public Marketing & Conversion Site:** Bilingual (`en`/`bn`) homepage with top utility bar, sticky header, hero banner, non-reservation notice strip, **18 occasion cards**, 4-step process showcase, **8 benefit cards**, **8 service cards**, filterable **photo gallery (8 categories)**, final CTA band, and footer with newsletter double opt-in.
 * **Event Design Studio (`#planner`):** Interactive selection of occasion (18 types), expected guest count (`1–100,000`, default `300`), expandable preferred venue selector across **25 area options** (22 Dhaka neighborhoods + `Cox's Bazar`, `Sundarbans, Khulna`, and `My area is not listed`), live search over curated venues (starting with 19 seeded venues and expandable to 48+ via Admin), Google Maps deep-links, BYO-venue / recommend-a-venue fallbacks, and optional **Transportation** and **Accommodation** toggles.
-* **Pre-Filled Enquiry Modal & Lead Pipeline:** Seamless transfer of `#planner` selections into the enquiry modal (Name, Phone/WhatsApp, Email, Event Type, Event Date, Guests, Budget in BDT, Message, Newsletter opt-in), persisted to PostgreSQL with automated confirmation emails via Resend.
+* **Pre-Filled Enquiry Modal & Lead Pipeline:** Direct transfer of `#planner` selections into the enquiry modal (Name, Phone/WhatsApp, Email, Event Type, Event Date, Guests, Budget in BDT, Message, Newsletter opt-in), persisted to PostgreSQL with automated confirmation emails via Resend.
 * **Dedicated Service & Policy Pages:** `/services` hub, **8 conversion-optimized service detail pages** (`/services/[slug]`), `/faq`, `/privacy-policy`, and `/terms`.
 * **Client Portal (`/my`):** Auth.js authentication (Sign Up, Sign In, Password Reset), submitted plans/enquiries, itemised BDT quotation viewer with online approval, menu/decor notes, guest list & RSVP tracker, file sharing, and booking payment status.
 * **Admin Operations Dashboard (`/admin`):** Role-based access control (Super Admin, Event Coordinator, Content Editor), enquiry CRM pipeline, itemised BDT quotation builder with PDF export, offline advance payment verification ledger, and CMS for venues, gallery items, services, and FAQs.
 
 ### 4.2 Out-of-Scope for Phase 1 (Deferred to Phase 2 / Phase 3)
 
-* Online payment gateway processing (**SSLCommerz, bKash, Nagad**) — planned for **Phase 2**.
-* Automated WhatsApp Cloud API transactional notifications & two-way bot — planned for **Phase 2**.
-* Self-service Vendor Marketplace & Vendor Application Portal — planned for **Phase 3**.
-* AI Budget Estimator, interactive 3D Stage Previews, and native mobile apps — planned for **Phase 3**.
+* Online payment gateway processing (**SSLCommerz, bKash, Nagad**) (planned for **Phase 2**).
+* Automated WhatsApp Cloud API transactional notifications & two-way bot (planned for **Phase 2**).
+* Self-service Vendor Marketplace & Vendor Application Portal (planned for **Phase 3**).
+* AI Budget Estimator, interactive 3D Stage Previews, and native mobile apps (planned for **Phase 3**).
 * Instant automated venue inventory locking (venue availability always requires human team verification).
 
 ---
@@ -85,14 +85,14 @@ The Phase 1 MVP spans **12 weeks** from project kickoff to production launch on 
 
 | Milestone | Target Week | Key Gate Deliverable |
 | --- | --- | --- |
-| **M0 — Kickoff & Discovery** | Weeks 1–2 | Approved Charter, BRD, SOW, Personas, PRD, SRS, and RTM |
-| **M1 — Brand & UI/UX Freeze** | Weeks 3–4 | Design System (`#10243a` / `#d4b475` / `#176b68` / `#f7f5f0`), bilingual wireframes |
-| **M2 — Architecture & Database** | Week 5 | Prisma PostgreSQL schema, Auth.js setup, API specs, seed data |
-| **M3 — Public Site & `#planner`** | Weeks 6–7 | Bilingual homepage, 18 occasions, 8 services, `#planner`, venue directory, enquiry API |
-| **M4 — Client Portal (`/my`)** | Weeks 8–9 | Auth gate, enquiry/quote viewer, approval flow, guest/RSVP manager |
-| **M5 — Admin Dashboard (`/admin`)** | Week 10 | Lead pipeline, itemised BDT quote builder, offline payment ledger, venue/gallery CMS |
-| **M6 — QA, Security & UAT** | Week 11 | Automated tests, WCAG/SEO audit, bilingual verification, Executive UAT sign-off |
-| **M7 — Production Launch** | Week 12 | DNS/SSL cutover, smoke testing (BST UTC+6), staff training, handover |
+| **M0: Kickoff & Discovery** | Weeks 1–2 | Approved Charter, BRD, SOW, Personas, PRD, SRS, and RTM |
+| **M1: Brand & UI/UX Freeze** | Weeks 3–4 | Design System (`#10243a` / `#d4b475` / `#176b68` / `#f7f5f0`), bilingual wireframes |
+| **M2: Architecture & Database** | Week 5 | Prisma PostgreSQL schema, Auth.js setup, API specs, seed data |
+| **M3: Public Site & `#planner`** | Weeks 6–7 | Bilingual homepage, 18 occasions, 8 services, `#planner`, venue directory, enquiry API |
+| **M4: Client Portal (`/my`)** | Weeks 8–9 | Auth gate, enquiry/quote viewer, approval flow, guest/RSVP manager |
+| **M5: Admin Dashboard (`/admin`)** | Week 10 | Lead pipeline, itemised BDT quote builder, offline payment ledger, venue/gallery CMS |
+| **M6: QA, Security & UAT** | Week 11 | Automated tests, WCAG/SEO audit, bilingual verification, Executive UAT sign-off |
+| **M7: Production Launch** | Week 12 | DNS/SSL cutover, smoke testing (BST UTC+6), staff training, handover |
 
 ---
 
@@ -133,5 +133,5 @@ The Phase 1 MVP spans **12 weeks** from project kickoff to production launch on 
 | Approver Role | Signature / Approval Status | Date |
 | --- | --- | --- |
 | Managing Director (Executive Sponsor) | Approved for Phase 1 Execution | `2026-12-22` |
-| Head of Operations (Product Owner) | Approved — Operational Scope Verified | `2026-12-22` |
-| Lead Architect | Approved — Technical Baseline Confirmed | `2026-12-22` |
+| Head of Operations (Product Owner) | Approved (Operational Scope Verified) | `2026-12-22` |
+| Lead Architect | Approved (Technical Baseline Confirmed) | `2026-12-22` |

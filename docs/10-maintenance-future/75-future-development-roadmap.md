@@ -17,7 +17,7 @@
 
 **Phase 2 (`v2.0.0`)** removes friction between quotation approval and confirmed booking by introducing **Bangladesh online advance payments (SSLCommerz, bKash, Nagad)** and **WhatsApp Cloud API automation**.
 
-**Phase 3 (`v3.0.0`)** transforms Ontor from an agency website into Bangladesh's leading **AI-assisted, end-to-end event commerce and visual design ecosystem**.
+**Phase 3 (`v3.0.0`)** expands Ontor with an **AI budget estimator, 3D stage previews, a vendor marketplace, and an installable mobile PWA**.
 
 ---
 
@@ -25,17 +25,17 @@
 
 ```mermaid
 flowchart LR
-    P1["Phase 1: MVP Launch\n(v1.0.0 — Completed)\nBilingual Planner, 48 Venues,\nItemised BDT Quotes, /my & /admin"]
-    P15["Phase 1.5: Conversion Polish\n(v1.1.0 — T+60 Days)\nTestimonials, Starting Price Tiers,\nBangla PDF Quotes, Referral Codes"]
-    P2["Phase 2: Payments & Automation\n(v2.0.0 — T+3 to 6 Months)\nSSLCommerz / bKash / Nagad,\nWhatsApp Cloud API, Smart RSVP QR"]
-    P3["Phase 3: AI, 3D & Marketplace\n(v3.0.0 — T+7 to 12+ Months)\nAI BDT Budget Estimator,\n3D Stage Previews, Vendor Marketplace,\nInstallable Mobile PWA"]
+    P1["Phase 1: MVP Launch\n(v1.0.0, Completed)\nBilingual Planner, 48 Venues,\nItemised BDT Quotes, /my & /admin"]
+    P15["Phase 1.5: Conversion Polish\n(v1.1.0, T+60 Days)\nTestimonials, Starting Price Tiers,\nBangla PDF Quotes, Referral Codes"]
+    P2["Phase 2: Payments & Automation\n(v2.0.0, T+3 to 6 Months)\nSSLCommerz / bKash / Nagad,\nWhatsApp Cloud API, Smart RSVP QR"]
+    P3["Phase 3: AI, 3D & Marketplace\n(v3.0.0, T+7 to 12+ Months)\nAI BDT Budget Estimator,\n3D Stage Previews, Vendor Marketplace,\nInstallable Mobile PWA"]
 
     P1 --> P15 --> P2 --> P3
 ```
 
 ---
 
-## 3. Phase 1.5 — Post-Launch Quick Wins (`v1.1.0`, Launch + 30–60 Days)
+## 3. Phase 1.5: Post-Launch Quick Wins (`v1.1.0`, Launch + 30–60 Days)
 
 | Feature | Business Value | Technical Scope |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ flowchart LR
 
 ---
 
-## 4. Phase 2 — Online Payments, WhatsApp Cloud API & Smart Guest Tech (`v2.0.0`, Months 3–6)
+## 4. Phase 2: Online Payments, WhatsApp Cloud API & Smart Guest Tech (`v2.0.0`, Months 3–6)
 
 ### 4.1 Bangladesh Online Payment Gateways (`SSLCommerz`, `bKash`, `Nagad`)
 * **Capability:** Once a client approves their itemised BDT quotation in `/my`, they can pay the agreed advance (30%–50%) or subsequent installments online using **bKash Tokenized Checkout**, **Nagad Merchant API**, or **SSLCommerz** (Visa, Mastercard, AMEX, DBBL Nexus, Citytouch, Upay).
@@ -73,7 +73,7 @@ flowchart LR
 
 ---
 
-## 5. Phase 3 — AI, 3D Visualization, Vendor Marketplace & Mobile PWA (`v3.0.0`, Months 7–15)
+## 5. Phase 3: AI, 3D Visualization, Vendor Marketplace & Mobile PWA (`v3.0.0`, Months 7–15)
 
 ### 5.1 AI Event Budget Estimator (BDT)
 * **User Experience:** Interactive conversational / slider estimator inside `#planner` powered by historical anonymized Ontor quotation data + LLM reasoning (e.g., Gemini API).

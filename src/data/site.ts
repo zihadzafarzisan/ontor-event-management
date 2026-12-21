@@ -77,16 +77,16 @@ export const UI_COPY = {
     bn: "ভেন্যু পছন্দ কোনো চূড়ান্ত বুকিং নয়; টিম রিভিউ এবং অনুমোদিত অগ্রিম পেমেন্টের মাধ্যমে বুকিং নিশ্চিত হয়।",
   },
   heroEyebrow: {
-    en: "Your occasion · Your vision · Our expertise",
-    bn: "আপনার আয়োজন · আপনার স্বপ্ন · আমাদের দক্ষতা",
+    en: "Event planning across Dhaka, Cox's Bazar & Sundarbans",
+    bn: "ঢাকা, কক্সবাজার ও সুন্দরবনে ইভেন্ট ম্যানেজমেন্ট",
   },
   heroTitle: {
     en: "Your Event. We Do It Your Way.",
     bn: "আপনার আয়োজন। আমরা সাজাই আপনার মতো করে।",
   },
   heroSubtitle: {
-    en: "Design your perfect event online. Our Dhaka-based team reviews your plan and delivers an itemised BDT quotation with end-to-end execution.",
-    bn: "অনলাইনে আপনার স্বপ্নের ইভেন্ট ডিজাইন করুন। আমাদের টিম আপনার পরিকল্পনা পর্যালোচনা করে বিস্তারিত বাজেটসহ সম্পূর্ণ আয়োজন সম্পন্ন করবে।",
+    en: "Plan your event online. Our Dhaka team reviews your brief, sends a free itemised BDT quotation, and runs setup through teardown.",
+    bn: "অনলাইনে আপনার ইভেন্টের পরিকল্পনা করুন। আমাদের ঢাকা টিম আপনার তথ্য দেখে বিনামূল্যে বিস্তারিত BDT কোটেশন পাঠাবে এবং পুরো আয়োজন পরিচালনা করবে।",
   },
   heroArchTagline: {
     en: "You Design. We Deliver.",
@@ -130,7 +130,7 @@ export const OCCASIONS: OccasionItem[] = [
     id: "weddings",
     category: "social",
     title: { en: "Weddings & Receptions", bn: "বিয়ে ও রিসেপশন" },
-    hook: { en: "Holud, Akd, wedding & walima seamlessly orchestrated.", bn: "হলুদ, আকদ, বিয়ে ও ওয়ালিমার পরিপূর্ণ আয়োজন।" },
+    hook: { en: "Holud, Akd, wedding reception, and walima planning.", bn: "হলুদ, আকদ, বিয়ে ও ওয়ালিমার পরিপূর্ণ আয়োজন।" },
     gradient: "from-[#1a3552] via-[#10243a] to-[#5e4722]",
     serviceSlug: "wedding-event-management",
   },
@@ -138,7 +138,7 @@ export const OCCASIONS: OccasionItem[] = [
     id: "engagements",
     category: "social",
     title: { en: "Engagement Ceremonies", bn: "বাগদান অনুষ্ঠান" },
-    hook: { en: "Elegant ring exchanges with custom floral staging.", bn: "নান্দনিক ফ্লোরাল স্টেজসহ বাগদান আয়োজন।" },
+    hook: { en: "Ring exchange setups with custom floral staging and seating.", bn: "নান্দনিক ফ্লোরাল স্টেজসহ বাগদান আয়োজন।" },
     gradient: "from-[#2d4f4d] via-[#176b68] to-[#10243a]",
     serviceSlug: "wedding-event-management",
   },
@@ -154,14 +154,14 @@ export const OCCASIONS: OccasionItem[] = [
     id: "anniversaries",
     category: "social",
     title: { en: "Anniversaries", bn: "বিবাহবার্ষিকী" },
-    hook: { en: "Intimate dinners or milestone family soirées.", bn: "পরিবার ও প্রিয়জনদের নিয়ে স্মরণীয় সন্ধ্যা।" },
+    hook: { en: "Private dinners and milestone family gatherings.", bn: "পরিবার ও প্রিয়জনদের নিয়ে স্মরণীয় সন্ধ্যা।" },
     gradient: "from-[#10243a] via-[#2c3e50] to-[#7a5d2e]",
   },
   {
     id: "reunions",
     category: "social",
     title: { en: "Reunions", bn: "পুনর্মিলনী" },
-    hook: { en: "Batch, alumni, and family gatherings made effortless.", bn: "ব্যাচ, অ্যালামনাই ও পারিবারিক মিলনমেলা।" },
+    hook: { en: "Batch, alumni, and family gatherings with catering and AV.", bn: "ব্যাচ, অ্যালামনাই ও পারিবারিক মিলনমেলা।" },
     gradient: "from-[#176b68] via-[#10243a] to-[#26415c]",
   },
   {
@@ -199,7 +199,7 @@ export const OCCASIONS: OccasionItem[] = [
     id: "launches",
     category: "corporate",
     title: { en: "Product Launches", bn: "প্রোডাক্ট লঞ্চ" },
-    hook: { en: "High-impact reveals, media desks & live production.", bn: "আকর্ষণীয় উন্মোচন ও মিডিয়া ব্যবস্থাপনা।" },
+    hook: { en: "Stage reveals, press desks, lighting, and live production.", bn: "আকর্ষণীয় উন্মোচন ও মিডিয়া ব্যবস্থাপনা।" },
     gradient: "from-[#10243a] via-[#3a3020] to-[#176b68]",
     serviceSlug: "corporate-events",
   },
@@ -259,7 +259,7 @@ export const OCCASIONS: OccasionItem[] = [
     id: "custom",
     category: "special",
     title: { en: "Custom Events", bn: "কাস্টম ইভেন্ট" },
-    hook: { en: "Tell us your vision and we tailor every detail.", bn: "আপনার ভাবনা জানান, আমরা সাজাব প্রতিটি ধাপ।" },
+    hook: { en: "Share your brief and we build a custom plan and BDT quote.", bn: "আপনার ভাবনা জানান, আমরা সাজাব প্রতিটি ধাপ।" },
     gradient: "from-[#10243a] via-[#4a3b20] to-[#176b68]",
     serviceSlug: "event-planning",
   },
@@ -294,7 +294,7 @@ export const STEPS = [
     number: "04",
     title: { en: "Celebrate", bn: "উদযাপন করুন" },
     text: {
-      en: "Relax and enjoy your occasion while our crew manages every cue.",
+      en: "Enjoy your event while our floor crew runs setup, catering, and cues.",
       bn: "আমাদের টিম সব দায়িত্ব সামলাবে; আপনি নিশ্চিন্তে উদযাপন করুন।",
     },
   },
@@ -314,7 +314,7 @@ export const BENEFITS = [
     text: { en: "One dedicated coordinator manages timelines, vendors, and rehearsals.", bn: "একজন সমন্বয়কারী সব ভেন্ডর ও সময়সূচি পরিচালনা করেন।" },
   },
   {
-    title: { en: "Exceptional Catering", bn: "অসাধারণ ক্যাটারিং" },
+    title: { en: "Full-Menu Catering", bn: "মানসম্মত ক্যাটারিং" },
     text: { en: "Traditional kacchi, polao, live fuchka, corporate buffets & diet notes.", bn: "ঐতিহ্যবাহী কাচ্চি, পোলাও, লাইভ ফুচকা ও কর্পোরেট বুফে।" },
   },
   {
@@ -327,7 +327,7 @@ export const BENEFITS = [
   },
   {
     title: { en: "Everything in One Place", bn: "সব সেবা এক ছাদের নিচে" },
-    text: { en: "Decor, catering, photography, transport, and hotel stays bundled smoothly.", bn: "ডেকোরেশন, ক্যাটারিং, ফটোগ্রাফি, পরিবহন ও আবাসন।" },
+    text: { en: "Decor, catering, photography, transport, and hotel stays on one quote.", bn: "ডেকোরেশন, ক্যাটারিং, ফটোগ্রাফি, পরিবহন ও আবাসন।" },
   },
   {
     title: { en: "Dedicated Support", bn: "সার্বক্ষণিক সহায়তা" },
@@ -340,10 +340,10 @@ export const SERVICES: ServiceItem[] = [
     slug: "event-planning",
     title: { en: "Event Planning & Coordination", bn: "ইভেন্ট পরিকল্পনা ও সমন্বয়" },
     shortTitle: { en: "Event Planning", bn: "ইভেন্ট পরিকল্পনা" },
-    tagline: { en: "End-to-end orchestration from initial concept to final guest farewell.", bn: "শুরু থেকে শেষ পর্যন্ত পরিপূর্ণ ইভেন্ট সমন্বয়।" },
+    tagline: { en: "Full coordination from initial budget and venue checks to event-day teardown.", bn: "শুরু থেকে শেষ পর্যন্ত পরিপূর্ণ ইভেন্ট সমন্বয়।" },
     hook: { en: "Timelines, budgeting, vendor liaison & on-day direction.", bn: "টাইমলাইন, বাজেটিং ও ভেন্ডর সমন্বয়।" },
     description: {
-      en: "Our planners turn your vision into a structured run-of-show, managing venues, vendors, budgets, and day-of logistics so hosts stay present.",
+      en: "Our planners turn your brief into a run-of-show, handling venue checks, vendor schedules, budgets, and on-site logistics.",
       bn: "আমাদের পরিকল্পনাকারীরা ভেন্যু, ভেন্ডর, বাজেট ও ইভেন্টের দিনের সব ব্যবস্থাপনা পরিচালনা করেন।",
     },
     gradient: "from-[#10243a] to-[#176b68]",
@@ -372,11 +372,11 @@ export const SERVICES: ServiceItem[] = [
     slug: "wedding-event-management",
     title: { en: "Wedding Event Management", bn: "বিবাহ ইভেন্ট ম্যানেজমেন্ট" },
     shortTitle: { en: "Weddings", bn: "বিবাহ আয়োজন" },
-    tagline: { en: "Holud, Mehndi, Akd, Wedding Reception & Walima crafted with grace.", bn: "হলুদ, মেহেদি, আকদ, রিসেপশন ও ওয়ালিমার নান্দনিক আয়োজন।" },
-    hook: { en: "Complete wedding production tailored to your family traditions.", bn: "পারিবারিক ঐতিহ্য মেনে পরিপূর্ণ বিয়ের আয়োজন।" },
+    tagline: { en: "Holud, Mehndi, Akd, wedding reception, and Walima production.", bn: "হলুদ, মেহেদি, আকদ, রিসেপশন ও ওয়ালিমার নান্দনিক আয়োজন।" },
+    hook: { en: "Full wedding planning, decor, and catering for your family traditions.", bn: "পারিবারিক ঐতিহ্য মেনে পরিপূর্ণ বিয়ের আয়োজন।" },
     description: {
       en: "From intimate Akd ceremonies to grand convention-hall receptions, we handle floral staging, bridal entry concepts, catering, photography, and guest hospitality.",
-      bn: "ছোট আকদ থেকে শুরু করে গ্র্যান্ড রিসেপশন—স্টেজ, ফ্লোরাল, ক্যাটারিং ও ফটোগ্রাফির সব দায়িত্ব আমাদের।",
+      bn: "ছোট আকদ থেকে বড় রিসেপশন, স্টেজ, ফ্লোরাল, ক্যাটারিং ও ফটোগ্রাফির সব দায়িত্ব আমাদের।",
     },
     gradient: "from-[#5c4722] to-[#10243a]",
     deliverables: [
@@ -392,7 +392,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         q: { en: "Can we customize the stage colors and flowers?", bn: "স্টেজের রঙ ও ফুল কি পছন্দমতো বদলানো যাবে?" },
-        a: { en: "Absolutely. We share mockups before production begins.", bn: "অবশ্যই, কাজ শুরুর আগে ডিজাইন প্রিভিউ শেয়ার করা হয়।" },
+        a: { en: "Yes. We share stage and floral mockups before production begins.", bn: "অবশ্যই, কাজ শুরুর আগে ডিজাইন প্রিভিউ শেয়ার করা হয়।" },
       },
       {
         q: { en: "Do you coordinate out-of-town guest stays?", bn: "বাইরের অতিথিদের আবাসন ব্যবস্থা কি করেন?" },
@@ -407,7 +407,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: { en: "Sharp brand execution for AGMs, launches, award nights & dealer meets.", bn: "এজিএম, প্রোডাক্ট লঞ্চ, অ্যাওয়ার্ড নাইট ও ডিলার মিট।" },
     hook: { en: "Brand-safe stage design, AV production & executive hospitality.", bn: "ব্র্যান্ডসম্মত স্টেজ, এভি ও আতিথেয়তা।" },
     description: {
-      en: "We help organizations deliver polished internal and external gatherings with reliable technical crews, crisp branding, and on-time stage direction.",
+      en: "We run internal and public corporate events with dedicated AV crews, branded staging, and on-schedule show calling.",
       bn: "নির্ভরযোগ্য টেকনিক্যাল টিম ও সময়ানুবর্তিতার মাধ্যমে কর্পোরেট অনুষ্ঠান সফল করে তুলি।",
     },
     gradient: "from-[#10243a] to-[#1e3f5a]",
@@ -439,7 +439,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: { en: "Structured booths, badge check-in, breakout rooms & AV engineering.", bn: "স্টল, ব্যাজ চেক-ইন ও পেশাদার এভি ব্যবস্থাপনা।" },
     hook: { en: "Stall fabrication, registration & multi-track scheduling.", bn: "স্টল নির্মাণ ও রেজিস্ট্রেশন পরিচালনা।" },
     description: {
-      en: "From academic summits to trade expos at ICCB or hotel ballrooms, we build exhibition stalls, manage attendee flow, and keep sessions running smoothly.",
+      en: "For academic summits and trade expos at ICCB or hotel ballrooms, we build exhibition stalls, run badge check-in, and keep sessions on schedule.",
       bn: "ট্রেড এক্সপো বা সেমিনারের স্টল নির্মাণ থেকে শুরু করে অডিয়েন্স ম্যানেজমেন্ট পর্যন্ত সব কিছু।" ,
     },
     gradient: "from-[#176b68] to-[#10243a]",
@@ -468,11 +468,11 @@ export const SERVICES: ServiceItem[] = [
     slug: "birthday-parties",
     title: { en: "Birthday Party Planning", bn: "জন্মদিনের পার্টি প্ল্যানিং" },
     shortTitle: { en: "Birthday Parties", bn: "জন্মদিন" },
-    tagline: { en: "Creative themes, balloon arches, custom cakes & joyful activities.", bn: "আকর্ষণীয় থিম, ডেকোরেশন ও মজার আয়োজন।" },
-    hook: { en: "Home, rooftop, or banquet setups tailored for all ages.", bn: "বাসা, রুফটপ বা হলে সব বয়সের জন্মদিন।" },
+    tagline: { en: "Custom themes, balloon arches, cakes, and activities for all ages.", bn: "আকর্ষণীয় থিম, ডেকোরেশন ও মজার আয়োজন।" },
+    hook: { en: "Home, rooftop, and banquet hall setups for kids and adults.", bn: "বাসা, রুফটপ বা হলে সব বয়সের জন্মদিন।" },
     description: {
-      en: "Whether it is a child's first birthday or a milestone 50th celebration, we design playful or sophisticated setups with catering and entertainment.",
-      bn: "প্রথম জন্মদিন হোক বা পরিবারের বিশেষ উদযাপন—থিম ডেকোরেশন ও ক্যাটারিংয়ে সবকিছু প্রাণবন্ত করি।",
+      en: "For a child's first birthday or a 50th milestone dinner, we handle themed decor, catering, photography, and entertainment.",
+      bn: "প্রথম জন্মদিন হোক বা পরিবারের বিশেষ উদযাপন, থিম ডেকোরেশন ও ক্যাটারিংয়ে পুরো আয়োজন আমরা সাজিয়ে দিই।",
     },
     gradient: "from-[#6e5225] to-[#176b68]",
     deliverables: [
@@ -488,7 +488,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         q: { en: "Can we bring our own cake?", bn: "আমরা কি নিজেদের কেক আনতে পারবো?" },
-        a: { en: "Of course—we will style the dessert table around it.", bn: "অবশ্যই, আমরা আপনার কেক অনুযায়ী টেবিল সাজিয়ে দেব।" },
+        a: { en: "Yes. We will style the dessert table around your cake.", bn: "অবশ্যই, আমরা আপনার কেক অনুযায়ী টেবিল সাজিয়ে দেব।" },
       },
       {
         q: { en: "How much notice do you need for a birthday?", bn: "জন্মদিনের জন্য কতদিন আগে জানাতে হবে?" },
@@ -500,10 +500,10 @@ export const SERVICES: ServiceItem[] = [
     slug: "event-decoration",
     title: { en: "Event Decoration & Stage Design", bn: "ইভেন্ট ডেকোরেশন ও স্টেজ ডিজাইন" },
     shortTitle: { en: "Stage & Decor", bn: "স্টেজ ও ডেকোর" },
-    tagline: { en: "Floral architecture, Holud sets, fairy lights & bespoke stage previews.", bn: "ফ্লোরাল আর্ট, হলুদ সেট ও আধুনিক লাইটিং।" },
-    hook: { en: "Hand-crafted stages, drapes, entrances & table centerpieces.", bn: "নিখুঁত স্টেজ, প্রবেশদ্বার ও টেবিল সাজসজ্জা।" },
+    tagline: { en: "Floral staging, Holud sets, ambient lighting, and pre-build stage mockups.", bn: "ফ্লোরাল আর্ট, হলুদ সেট ও আধুনিক লাইটিং।" },
+    hook: { en: "Custom stages, drapes, entry gates, and table centerpieces.", bn: "নিখুঁত স্টেজ, প্রবেশদ্বার ও টেবিল সাজসজ্জা।" },
     description: {
-      en: "Our fabrication and floral team turns blank halls and open lawns into warm, photogenic environments matched to your palette and lighting plan.",
+      en: "Our fabrication and floral crew dresses convention halls, rooftops, and lawns to match your color palette and lighting plan.",
       bn: "আমাদের ডিজাইন ও ফ্লোরাল টিম যেকোনো ভেন্যুকে নান্দনিক ও ফটোজেনিক রূপ দেয়।",
     },
     gradient: "from-[#1a3552] to-[#7a5c2c]",
@@ -516,11 +516,11 @@ export const SERVICES: ServiceItem[] = [
     faqs: [
       {
         q: { en: "Do you work with fresh flowers?", bn: "আপনারা কি তাজা ফুল দিয়ে সাজান?" },
-        a: { en: "Yes, we offer fresh flowers, premium silk florals, or hybrid options.", bn: "হ্যাঁ, তাজা ফুল ও প্রিমিয়াম আর্টিফিশিয়াল—উভয় অপশনই আছে।" },
+        a: { en: "Yes, we offer fresh flowers, premium silk florals, or hybrid options.", bn: "হ্যাঁ, তাজা ফুল ও প্রিমিয়াম আর্টিফিশিয়াল, উভয় অপশনই আছে।" },
       },
       {
         q: { en: "Can I share Pinterest or reference photos?", bn: "আমি কি রেফারেন্স ছবি দিতে পারি?" },
-        a: { en: "Yes! Attach or describe your inspirations during consultation.", bn: "হ্যাঁ, আলোচনার সময় আপনার পছন্দের ডিজাইন শেয়ার করতে পারেন।" },
+        a: { en: "Yes. Share your reference photos or links during consultation.", bn: "হ্যাঁ, আলোচনার সময় আপনার পছন্দের ডিজাইন শেয়ার করতে পারেন।" },
       },
       {
         q: { en: "Do you also handle venue teardown?", bn: "ইভেন্ট শেষে খোলা ও পরিষ্কার করার দায়িত্ব কার?" },
@@ -535,7 +535,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: { en: "Authentic Bangladeshi feasts, live street-food stalls & corporate buffets.", bn: "ঐতিহ্যবাহী কাচ্চি, লাইভ ফুচকা ও কর্পোরেট বুফে।" },
     hook: { en: "Kacchi, polao, roast, firni, pitha & allergy-aware menus.", bn: "কাচ্চি, পোলাও, ফিরনি, পিঠা ও বিশেষ মেনু।" },
     description: {
-      en: "Memorable events center around food. We partner with trusted culinary teams for hygienic, generous spreads with uniformed waitstaff and live counters.",
+      en: "We work with vetted culinary teams to serve hygienic spreads with uniformed waitstaff and live counters.",
       bn: "স্বাস্থ্যসম্মত ও সুস্বাদু খাবার এবং দক্ষ পরিবেশন টিমের মাধ্যমে অতিথিদের মন জয় করুন।",
     },
     gradient: "from-[#4e3d21] to-[#10243a]",
@@ -551,7 +551,7 @@ export const SERVICES: ServiceItem[] = [
         a: { en: "Yes, tasting sessions can be arranged for large bookings upon approval.", bn: "বড় আয়োজনের ক্ষেত্রে পূর্বানুমোদনের ভিত্তিতে টেস্টিংয়ের ব্যবস্থা করা হয়।" },
       },
       {
-        q: { en: "Can we select both buffet and plated service?", bn: "বুফে ও প্লেটেড—উভয় সার্ভিস কি সম্ভব?" },
+        q: { en: "Can we select both buffet and plated service?", bn: "বুফে ও প্লেটেড, উভয় সার্ভিস কি সম্ভব?" },
         a: { en: "Yes, we support table-served traditional meals and buffet formats.", bn: "হ্যাঁ, টেবিল সার্ভিস ও বুফে দুটোই আয়োজন করা যায়।" },
       },
       {
@@ -564,7 +564,7 @@ export const SERVICES: ServiceItem[] = [
     slug: "destination-events",
     title: { en: "Destination Events: Cox's Bazar & Sundarbans", bn: "ডেস্টিনেশন ইভেন্ট: কক্সবাজার ও সুন্দরবন" },
     shortTitle: { en: "Destination Events", bn: "ডেস্টিনেশন ইভেন্ট" },
-    tagline: { en: "Beachfront celebrations and curated Sundarbans ship retreats.", bn: "সমুদ্রসৈকতে উদযাপন ও সুন্দরবন ক্রুজ ইভেন্ট।" },
+    tagline: { en: "Beachfront events in Cox's Bazar and chartered Sundarbans ship retreats.", bn: "সমুদ্রসৈকতে উদযাপন ও সুন্দরবন ক্রুজ ইভেন্ট।" },
     hook: { en: "Nov–Mar peak season planning with travel & hotel blocks.", bn: "নভেম্বর–মার্চ মৌসুমে হোটেল ও পরিবহনসহ আয়োজন।" },
     description: {
       en: "Take your wedding, reunion, or corporate offsite beyond Dhaka. We arrange beach resort blocks, river vessels, logistics, and full on-location production.",
@@ -664,7 +664,7 @@ export const MAIN_FAQS = [
     },
     a: {
       en: "Yes. Every enquiry submitted through our Event Design Studio receives a free, non-binding, itemised quotation in Bangladeshi Taka (BDT) breaking down stage/decor, catering, AV, coordination, transport, accommodation, and applicable taxes with zero hidden fees.",
-      bn: "হ্যাঁ, প্রতিটি পরিকল্পনার জন্য বাংলাদেশি টাকায় (BDT) বিনামূল্যে বিস্তারিত কোটেশন দেওয়া হয়—যেখানে স্টেজ, ক্যাটারিং, এভি, সমন্বয় ও প্রযোজ্য চার্জ আলাদাভাবে উল্লেখ থাকে।",
+      bn: "হ্যাঁ, প্রতিটি পরিকল্পনার জন্য বাংলাদেশি টাকায় (BDT) বিনামূল্যে বিস্তারিত কোটেশন দেওয়া হয়, যেখানে স্টেজ, ক্যাটারিং, এভি, সমন্বয় ও প্রযোজ্য চার্জ আলাদাভাবে উল্লেখ থাকে।",
     },
   },
   {
@@ -703,7 +703,7 @@ export const MAIN_FAQS = [
       bn: "আমি কি নিজস্ব ভেন্যু বা বাইরের ক্যাটারার ব্যবহার করতে পারবো?",
     },
     a: {
-      en: "Absolutely. Select \"I have my own venue\" in the Event Design Studio if you are hosting at a residence, rooftop, private club, or corporate premises—we tailor stage design, lighting, catering, and full floor coordination around your space.",
+      en: "Yes. Select \"I have my own venue\" in the Event Design Studio if you are hosting at a residence, rooftop, private club, or corporate premises. We adapt stage design, lighting, catering, and floor coordination to fit your space.",
       bn: "অবশ্যই। বাসা, রুফটপ, ক্লাব বা অফিস প্রাঙ্গণে আয়োজন করতে চাইলে প্ল্যানারে 'আমার নিজস্ব ভেন্যু আছে' নির্বাচন করুন; আমরা আপনার স্থান অনুযায়ী সম্পূর্ণ সাজসজ্জা ও সমন্বয় করে দেব।",
     },
   },
@@ -733,7 +733,7 @@ export const MAIN_FAQS = [
       bn: "আপনাদের ৩০ দিনের বাতিলকরণ, তারিখ পরিবর্তন ও রিফান্ড নীতি কী?",
     },
     a: {
-      en: "Written cancellations 30+ days before the event qualify for a 75% refund of paid Ontor service fees (or 100% credit toward one complimentary date change within 6 months), less non-recoverable third-party venue deposits. Tiered refunds apply for 15–29 days (50%) and 7–14 days (20%), with Force Majeure postponement protection—see our Cancellation Policy page for full terms.",
+      en: "Written cancellations 30+ days before the event qualify for a 75% refund of paid Ontor service fees (or 100% credit toward one complimentary date change within 6 months), less non-recoverable third-party venue deposits. Tiered refunds apply for 15–29 days (50%) and 7–14 days (20%), with Force Majeure postponement protection. See our Cancellation Policy page for full terms.",
       bn: "ইভেন্টের ৩০+ দিন আগে লিখিতভাবে বাতিল করলে অন্তর সার্ভিস ফির ৭৫% রিফান্ড অথবা ৬ মাসের মধ্যে বিনামূল্যে ১ বার তারিখ পরিবর্তনের ১০০% ক্রেডিট পাওয়া যায় (তৃতীয় পক্ষের অফেরতযোগ্য ডিপোজিট বাদে)। ১৫–২৯ দিনে ৫০% এবং ৭–১৪ দিনে ২০% রিফান্ড প্রযোজ্য; বিস্তারিত আমাদের বাতিল ও রিফান্ড নীতি পাতায় দেখুন।",
     },
   },
@@ -743,8 +743,8 @@ export const MAIN_FAQS = [
       bn: "ঢাকা, কক্সবাজার ও সুন্দরবনের কোন কোন এলাকায় আপনারা সেবা দেন?",
     },
     a: {
-      en: "We serve 22+ neighborhoods across Dhaka (including Banani, Gulshan, Baridhara, Uttara, Dhanmondi, Mirpur, Bashundhara R/A, Purbachal, Shahbagh, Cantonment, and Narayanganj) with 48 curated venues, plus full destination production in Cox's Bazar beach resorts and chartered Sundarbans river cruise vessels.",
-      bn: "আমরা ঢাকার ২২+ এলাকায় (বনানী, গুলশান, বারিধারা, উত্তরা, ধানমন্ডি, মিরপুর, বসুন্ধরা, পূর্বাচল, শাহবাগ, ক্যান্টনমেন্ট ও নারায়ণগঞ্জ) ৪৮টি কিউরেটেড ভেন্যুসহ কক্সবাজারের বিচ রিসোর্ট এবং সুন্দরবনের চার্টার্ড ক্রুজ জাহাজে সম্পূর্ণ ইভেন্ট পরিচালনা করি।",
+      en: "We serve 22+ neighborhoods across Dhaka (including Banani, Gulshan, Baridhara, Uttara, Dhanmondi, Mirpur, Bashundhara R/A, Purbachal, Shahbagh, Cantonment, and Narayanganj) across 48 vetted Dhaka & destination venues, including Cox's Bazar beach resorts and chartered Sundarbans river cruise vessels.",
+      bn: "আমরা ঢাকার ২২+ এলাকায় (বনানী, গুলশান, বারিধারা, উত্তরা, ধানমন্ডি, মিরপুর, বসুন্ধরা, পূর্বাচল, শাহবাগ, ক্যান্টনমেন্ট ও নারায়ণগঞ্জ) ৪৮টি যাচাইকৃত ভেন্যুসহ কক্সবাজারের বিচ রিসোর্ট এবং সুন্দরবনের চার্টার্ড ক্রুজ জাহাজে সম্পূর্ণ ইভেন্ট পরিচালনা করি।",
     },
   },
 ];

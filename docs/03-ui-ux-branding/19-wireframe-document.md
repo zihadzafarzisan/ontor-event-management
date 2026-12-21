@@ -1,9 +1,9 @@
-# Wireframe Document — Ontor Event Management
+# Wireframe Document: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-DOC-19` |
-| **Phase** | Phase 3 — UI/UX & Branding |
+| **Phase** | Phase 3: UI/UX & Branding |
 | **Version** | `1.0.0` |
 | **Status** | Approved for Production |
 | **Owner** | Senior UI/UX Designer |
@@ -50,7 +50,7 @@ All wireframes below adhere to the `1320px` max-width `.section-container` (`24p
 | NOTICE STRIP (#fff4d9, text #563b0e, centered)                                       |
 | Venue preferences are not reservations; bookings require review & approved advance.  |
 +======================================================================================+
-| #events — OCCASION CATEGORIES GRID (#f7f5f0, 5 columns on xl:)                       |
+| #events - OCCASION CATEGORIES GRID (#f7f5f0, 5 columns on xl:)                       |
 | DISCOVER YOUR OCCASION / Every Occasion. Beautifully Planned.                        |
 | +----------+ +----------+ +----------+ +----------+ +----------+                     |
 | |[Img/Grad]| |[Img/Grad]| |[Img/Grad]| |[Img/Grad]| |[Img/Grad]|   (18 total cards   |
@@ -66,23 +66,23 @@ All wireframes below adhere to the `1320px` max-width `.section-container` (`24p
 | | Pick ideas... |  | Share plan... |  | Approve BDT.. |  | Relax while.. |           |
 | +---------------+  +---------------+  +---------------+  +---------------+           |
 +======================================================================================+
-| #planner — EVENT DESIGN STUDIO (#ffffff, 12-col: 5 left / 7 right)  [See Section 3]  |
+| #planner - EVENT DESIGN STUDIO (#ffffff, 12-col: 5 left / 7 right)  [See Section 3]  |
 +======================================================================================+
-| #why — WHY CHOOSE ONTOR (#f7f5f0, 4-col grid x 2 rows)                               |
+| #why - WHY CHOOSE ONTOR (#f7f5f0, 4-col grid x 2 rows)                               |
 | WHY ONTOR / You Celebrate. We Handle Details.    [Plan My Event] [Get a Free Quote]  |
 | ||Personalized  ||Transparent   ||Stress-Free   ||Exceptional Catering               |
 | ||Coordination  ||Smart Mgmt    ||All-in-One    ||Dedicated Support                  |
 +======================================================================================+
-| #services — CORE SERVICES (#ffffff, 4-col grid x 2 rows -> /services/[slug])         |
+| #services - CORE SERVICES (#ffffff, 4-col grid x 2 rows -> /services/[slug])         |
 | [Planning] [Weddings] [Corporate] [Conferences]                                      |
 | [Birthdays] [Stage & Decor] [Catering] [Destination]                                 |
 +======================================================================================+
-| #gallery — FILTERABLE PHOTO GALLERY (#f7f5f0)                                        |
+| #gallery - FILTERABLE PHOTO GALLERY (#f7f5f0)                                        |
 | (All*) (Weddings) (Birthday) (Corporate) (Stage) (Catering) (Cultural) (Special)     |
 | [ 4:3 Photo ] [ 4:3 Photo ] [ 4:3 Photo ] [ 4:3 Photo ]                              |
 | [ 4:3 Photo ] [ 4:3 Photo ] [ 4:3 Photo ] [ 4:3 Photo ]                              |
 +======================================================================================+
-| #contact — FINAL CTA BAND (#176b68 Teal, centered)                                   |
+| #contact - FINAL CTA BAND (#176b68 Teal, centered)                                   |
 | Your Perfect Event Starts Here.  [ Get a Free Quote ] [ Send an Enquiry ]            |
 +======================================================================================+
 | FOOTER (#10243a, 5-col: Brand[2] | Events[1] | Services[1] | Actions+Newsletter[1])  |
@@ -139,11 +139,11 @@ All wireframes below adhere to the `1320px` max-width `.section-container` (`24p
 
 ## 3. Event Design Studio (`#planner`) & Enquiry Modal Wireframe
 
-### 3.1 Planner Studio — Desktop (`12-col`)
+### 3.1 Planner Studio: Desktop (`12-col`)
 
 ```text
 +----------------------------------+  +------------------------------------------------+
-| [col-span-5]                     |  | [col-span-7] Elevated White Card (shadow-xl)   |
+| [col-span-5]                     |  | [col-span-7] Raised White Card (shadow-xl)     |
 | EVENT DESIGN STUDIO              |  | Design Your Event                          (*) |
 | You Imagine It. We Bring It      |  | Step 1 of 2 · Share preferences for free quote |
 | to Life.                         |  |------------------------------------------------|
@@ -265,7 +265,7 @@ All wireframes below adhere to the `1320px` max-width `.section-container` (`24p
 
 ## 6. Client Portal Wireframe (`/my` Auth & `/my/events/[id]`)
 
-### 6.1 Portal Auth Gate (`/my` — Desktop & Mobile Centered)
+### 6.1 Portal Auth Gate (`/my`, Desktop & Mobile Centered)
 
 ```text
 +--------------------------------------+

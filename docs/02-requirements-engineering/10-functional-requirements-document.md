@@ -1,4 +1,4 @@
-# Functional Requirements Document (FRD) — Ontor Event Management
+# Functional Requirements Document (FRD): Ontor Event Management
 
 | Metadata | Value |
 | --- | --- |
@@ -7,7 +7,7 @@
 | **Status** | `Approved` |
 | **Owner** | Business Analyst & Lead Full-Stack Engineer, Ontor Event Management |
 | **Last Updated** | `2026-12-22` |
-| **Phase** | Phase 2 — Requirements Engineering |
+| **Phase** | Phase 2: Requirements Engineering |
 
 ---
 
@@ -20,8 +20,8 @@ This Functional Requirements Document (FRD) translates the SRS (`OEM-DOC-09`) in
 ## 2. Module 1: Event Design Studio (`#planner`)
 
 ### 2.1 Functional Behavior
-* **Layout:** Two-column desktop section (Left: bilingual intro copy + banquet hall visual + non-reservation reassurance; Right: elevated white card `#ffffff` with `#e0ded8` border). Stacks vertically on mobile (`<1024px`).
-* **Occasion Selector:** Dropdown populated with all **18 occasions** grouped by category (`Social & Milestones`, `Corporate & Institutional`, `Cultural, Campus & Sports`, `Travel & Bespoke`). Clicking any Occasion Card in `#events` smoothly scrolls to `#planner` and sets this dropdown value.
+* **Layout:** Two-column desktop section (Left: bilingual intro copy + banquet hall visual + non-reservation reassurance; Right: raised white card `#ffffff` with `#e0ded8` border). Stacks vertically on mobile (`<1024px`).
+* **Occasion Selector:** Dropdown populated with all **18 occasions** grouped by category (`Social & Milestones`, `Corporate & Institutional`, `Cultural, Campus & Sports`, `Travel & Custom`). Clicking any Occasion Card in `#events` smoothly scrolls to `#planner` and sets this dropdown value.
 * **Expected Guest Count:** Numeric input (`type="number"`, `min=1`, `max=100000`, default `300`). Quick-select helper chips optional (`50`, `150`, `300`, `600`, `1000+`). Values outside `1–100000` show inline validation error in active locale.
 * **Add-On Toggles:** Two checkboxes with localized labels:
   * `Transportation` (AC coaches, microbuses, guest airport transfers)

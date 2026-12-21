@@ -1,9 +1,9 @@
-# Technical Requirements Document (TRD) — Ontor Event Management
+# Technical Requirements Document (TRD): Ontor Event Management
 
 | Metadata Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-TRD-024` |
-| **Phase** | Phase 4 — Technical Architecture |
+| **Phase** | Phase 4: Technical Architecture |
 | **Version** | `1.0.0` |
 | **Status** | Approved for Implementation |
 | **Owner** | Technical Architecture & Development Lead |
@@ -15,7 +15,7 @@
 
 ## 1. Executive Summary & System Purpose
 
-This Technical Requirements Document (TRD) translates the business, product, and UX specifications of **Ontor Event Management** (`ontorevents.com`) into verifiable engineering requirements. The platform serves as the full-stack digital storefront, interactive **Event Design Studio** (`#planner`), **Client Portal** (`/my`), and **Operations Admin Dashboard** (`/admin`) for a Banani, Dhaka-based full-service event management company covering Dhaka (22+ neighborhoods), Cox's Bazar, and the Sundarbans.
+This Technical Requirements Document (TRD) translates the business, product, and UX specifications of **Ontor Event Management** (`ontorevents.com`) into verifiable engineering requirements. The platform combines a full-stack digital storefront, interactive **Event Design Studio** (`#planner`), **Client Portal** (`/my`), and **Operations Admin Dashboard** (`/admin`) for a Banani, Dhaka-based full-service event management company covering Dhaka (22+ neighborhoods), Cox's Bazar, and the Sundarbans.
 
 The current repository (`package.json` v`0.1.0`) contains a production-structured frontend scaffold built with **Next.js 15.2.4 (App Router)**, **React 19.0.0**, **TypeScript 5.8.2 (`strict: true`)**, **Tailwind CSS v4.0.14**, and **Lucide React 0.475.0**. This TRD defines the engineering requirements to evolve that scaffold into a full-stack, bilingual (`en`/`bn`), lead-to-booking production platform backed by **PostgreSQL + Prisma ORM**, **Auth.js v5**, **Zod**, **Resend**, **Cloudflare R2 / Cloudinary**, **WhatsApp Business**, and **Phase 2 Bangladesh payment gateways (SSLCommerz, bKash, Nagad)**.
 
@@ -36,8 +36,8 @@ The current repository (`package.json` v`0.1.0`) contains a production-structure
 
 ### 2.2 Phased Delivery Boundaries
 
-* **Phase 1 (MVP — Sprints 0–5):** Public bilingual site, Event Design Studio (`#planner`), database-backed Enquiry & Itemised BDT Quotation workflow, PDF quotation generation, Client Portal (`/my`), Admin Dashboard (`/admin`), offline advance payment verification ledger, guest/RSVP management, vendor applications, newsletter double opt-in.
-* **Phase 2 (Growth — Sprints 6–8):** Online advance payment integration via **SSLCommerz** (cards, mobile wallets) + direct **bKash** & **Nagad** webhooks, WhatsApp Cloud API automated status notifications, client-coordinator in-portal messaging with file attachments, Google Places venue autocomplete.
+* **Phase 1 (MVP, Sprints 0–5):** Public bilingual site, Event Design Studio (`#planner`), database-backed Enquiry & Itemised BDT Quotation workflow, PDF quotation generation, Client Portal (`/my`), Admin Dashboard (`/admin`), offline advance payment verification ledger, guest/RSVP management, vendor applications, newsletter double opt-in.
+* **Phase 2 (Growth, Sprints 6–8):** Online advance payment integration via **SSLCommerz** (cards, mobile wallets) + direct **bKash** & **Nagad** webhooks, WhatsApp Cloud API automated status notifications, client-coordinator in-portal messaging with file attachments, Google Places venue autocomplete.
 
 ---
 
@@ -62,14 +62,14 @@ The current repository (`package.json` v`0.1.0`) contains a production-structure
 
 ### 4.1 Performance & Core Web Vitals
 
-| Req ID | Metric / Target | Threshold (Production — Dhaka 4G & Desktop) | Measurement Tool |
+| Req ID | Metric / Target | Threshold (Production: Dhaka 4G & Desktop) | Measurement Tool |
 | :--- | :--- | :--- | :--- |
 | **TR-PERF-01** | Largest Contentful Paint (LCP) | `<= 2.5 s` (p75 mobile 4G), `<= 1.5 s` (desktop) | Lighthouse CI + Vercel Speed Insights |
 | **TR-PERF-02** | Interaction to Next Paint (INP) | `<= 200 ms` (p75) including venue search & gallery filter | Chrome UX / Playwright trace |
 | **TR-PERF-03** | Cumulative Layout Shift (CLS) | `<= 0.05` across all public and portal routes | Lighthouse CI |
 | **TR-PERF-04** | Time to First Byte (TTFB) | `<= 200 ms` (cached RSC/ISR), `<= 500 ms` (authenticated SSR) | k6 / Synthetic probes (Singapore/Mumbai edge) |
 | **TR-PERF-05** | API Response Latency | `<= 300 ms` p95 for read endpoints; `<= 800 ms` p95 for write/transaction endpoints; `<= 3.0 s` p95 for PDF generation | OpenTelemetry / Sentry Performance |
-| **TR-PERF-06** | Client JS Bundle Budget | `<= 160 KB` gzipped initial JS on Homepage (`/`), leveraging React Server Components for static sections | `@next/bundle-analyzer` in CI |
+| **TR-PERF-06** | Client JS Bundle Budget | `<= 160 KB` gzipped initial JS on Homepage (`/`), using React Server Components for static sections | `@next/bundle-analyzer` in CI |
 
 ### 4.2 Scalability & Capacity Planning
 
@@ -105,7 +105,7 @@ The current repository (`package.json` v`0.1.0`) contains a production-structure
 ### 4.5 Compatibility, Accessibility & Observability
 
 * **TR-COMP-01 (Browsers):** Full support for latest 2 major versions of Chrome, Safari (macOS/iOS), Firefox, Edge, and Samsung Internet (critical for Bangladesh Android market share).
-* **TR-COMP-02 (Responsive Viewports):** Seamless layouts from `360px` (budget Android smartphones) to `1440px+` desktop (`max-width: 1320px` container).
+* **TR-COMP-02 (Responsive Viewports):** Responsive layouts from `360px` (budget Android smartphones) to `1440px+` desktop (`max-width: 1320px` container).
 * **TR-A11Y-01 (WCAG 2.2 AA):** Semantic landmarks, keyboard-trapped accessible modals (`EnquiryModal`), minimum `4.5:1` text contrast, visible gold focus rings (`#b47c21`), and Unicode Bengali (`bn`) screen-reader support.
 * **TR-OBS-01 (Structured Logging):** JSON logs with `requestId`, `userId`, `route`, `durationMs`, and `statusCode` (PII scrubbed).
 * **TR-OBS-02 (Error & Uptime Monitoring):** Sentry SDK for client + server exceptions; external synthetic health checks polling `GET /api/v1/health` every 60 seconds.

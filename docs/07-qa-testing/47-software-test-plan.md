@@ -1,9 +1,9 @@
-# Software Test Plan (STP) — Ontor Event Management
+# Software Test Plan (STP): Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-QA-047` |
-| **Phase** | Phase 7 — Quality Assurance & Testing |
+| **Phase** | Phase 7: Quality Assurance & Testing |
 | **Version** | 1.0.0 |
 | **Status** | Approved for Execution |
 | **Last Updated** | 2026-12-22 |
@@ -52,10 +52,10 @@ Ontor Event Management follows a risk-weighted, four-tier test pyramid integrate
 
 ```mermaid
 flowchart TB
-    L4["Manual Exploratory, UAT & Pen-Test<br/>(5% — Business sign-off, Bengali UX, Edge cases)"]
-    L3["Playwright E2E, Visual & Axe A11y<br/>(15% — Critical user journeys, EN/BN, /my & /admin)"]
-    L2["API Integration & Security Tests<br/>(30% — Route Handlers, Prisma + Test Postgres, RBAC, Zod)"]
-    L1["Vitest Unit & Component Tests<br/>(50% — BDT calculations, filters, schema validators, UI logic)"]
+    L4["Manual Exploratory, UAT & Pen-Test<br/>(5%: Business sign-off, Bengali UX, Edge cases)"]
+    L3["Playwright E2E, Visual & Axe A11y<br/>(15%: Critical user journeys, EN/BN, /my & /admin)"]
+    L2["API Integration & Security Tests<br/>(30%: Route Handlers, Prisma + Test Postgres, RBAC, Zod)"]
+    L1["Vitest Unit & Component Tests<br/>(50%: BDT calculations, filters, schema validators, UI logic)"]
     L1 --> L2 --> L3 --> L4
 ```
 
@@ -63,7 +63,7 @@ flowchart TB
 | :--- | :--- | :--- | :--- |
 | **Static Analysis** | TypeScript (`tsc --noEmit`), ESLint (`next lint`) | 0 type errors, 0 ESLint errors | Every push & PR |
 | **Unit & Component** | Vitest + React Testing Library + `@testing-library/user-event` | >= 80% line coverage on `src/lib/**` and `src/components/**`; 100% on BDT quotation/cancellation math | Every push & PR |
-| **API Integration** | Vitest + Supertest/Next test harness + ephemeral PostgreSQL container (Prisma migrate + seed) | 100% of `/api/**` endpoints (happy path, 400 validation, 401/403 RBAC, 429 rate limit) | Every PR & `main` merge |
+| **API Integration** | Vitest + Supertest/Next test runner + ephemeral PostgreSQL container (Prisma migrate + seed) | 100% of `/api/**` endpoints (happy path, 400 validation, 401/403 RBAC, 429 rate limit) | Every PR & `main` merge |
 | **End-to-End (E2E)** | Playwright (Chromium, WebKit, Mobile Chrome 390×844) | 100% of P0/P1 user journeys (`TC-01`–`TC-35` automated subset) | PR to `main` & nightly staging |
 | **Accessibility** | `@axe-core/playwright` + manual NVDA/VoiceOver pass | 0 Critical / 0 Serious WCAG 2.2 AA violations | Every PR & pre-release |
 | **Performance & Load** | Lighthouse CI + k6 load scripts | LCP <= 2.5s, INP <= 200ms, CLS <= 0.1, API p95 < 400ms | Pre-release & weekly staging |
@@ -82,11 +82,11 @@ flowchart TB
 
 ### 4.1 Seeded Test Accounts & Fixtures
 All staging and CI runs use deterministic Prisma seed data (`prisma/seed.test.ts`):
-* `client.test@ontorevents.com` (Role: `CLIENT`) — owns 2 enquiries, 1 active BDT quotation, 25 sample guest RSVPs.
-* `client.other@ontorevents.com` (Role: `CLIENT`) — used exclusively for negative IDOR / cross-tenant isolation tests.
-* `coordinator.test@ontorevents.com` (Role: `COORDINATOR`) — manages assigned enquiries, quotations, and venue catalog.
-* `admin.test@ontorevents.com` (Role: `ADMIN`) — full access to `/admin`, user role management, and payment ledger.
-* `vendor.test@ontorevents.com` (Role: `VENDOR_APPLICANT`) — vendor onboarding submission fixture.
+* `client.test@ontorevents.com` (Role: `CLIENT`): owns 2 enquiries, 1 active BDT quotation, 25 sample guest RSVPs.
+* `client.other@ontorevents.com` (Role: `CLIENT`): used exclusively for negative IDOR / cross-tenant isolation tests.
+* `coordinator.test@ontorevents.com` (Role: `COORDINATOR`): manages assigned enquiries, quotations, and venue catalog.
+* `admin.test@ontorevents.com` (Role: `ADMIN`): full access to `/admin`, user role management, and payment ledger.
+* `vendor.test@ontorevents.com` (Role: `VENDOR_APPLICANT`): vendor onboarding submission fixture.
 * **PII Rule:** Production customer phone numbers, guest lists, and WhatsApp contacts must **never** be copied into staging or local databases.
 
 ---
@@ -136,7 +136,7 @@ All staging and CI runs use deterministic Prisma seed data (`prisma/seed.test.ts
 | **QA Lead** | Maintains STP, executes E2E/regression/a11y/security verification, gates releases, compiles defect metrics |
 | **Full-Stack Engineers** | Author Vitest unit & API integration tests alongside features, fix triaged defects within SLA |
 | **Product / Operations Lead (Dhaka)** | Reviews Bengali copy accuracy, executes UAT scenarios (`54-user-acceptance-testing.md`), approves Go-Live |
-| **DevOps / Release Owner** | Maintains CI runners, staging environment, k6 load harness, and rollback readiness |
+| **DevOps / Release Owner** | Maintains CI runners, staging environment, k6 load suite, and rollback readiness |
 
 ### Execution Cadence per Release
 * **Day 1–2 (Feature Freeze):** Automated CI regression + full cross-browser/device matrix pass.
@@ -148,10 +148,10 @@ All staging and CI runs use deterministic Prisma seed data (`prisma/seed.test.ts
 
 ## 8. Deliverables & Related Documents
 
-* [48-test-cases-test-scenarios.md](./48-test-cases-test-scenarios.md) — Detailed test cases `TC-01` through `TC-35`
-* [49-browser-device-compatibility-report.md](./49-browser-device-compatibility-report.md) — Browser & mobile viewport matrix
-* [50-performance-testing-report.md](./50-performance-testing-report.md) — Core Web Vitals, Lighthouse & k6 load plan
-* [51-security-testing-report.md](./51-security-testing-report.md) — OWASP, Auth, RBAC & rate-limit matrix
-* [52-accessibility-testing-report.md](./52-accessibility-testing-report.md) — WCAG 2.2 AA & Bengali typography audit
-* [53-bug-defect-tracking-report.md](./53-bug-defect-tracking-report.md) — Severity/Priority SLA & defect workflow
-* [54-user-acceptance-testing.md](./54-user-acceptance-testing.md) — Stakeholder UAT sign-off protocol
+* [48-test-cases-test-scenarios.md](./48-test-cases-test-scenarios.md): Detailed test cases `TC-01` through `TC-35`
+* [49-browser-device-compatibility-report.md](./49-browser-device-compatibility-report.md): Browser & mobile viewport matrix
+* [50-performance-testing-report.md](./50-performance-testing-report.md): Core Web Vitals, Lighthouse & k6 load plan
+* [51-security-testing-report.md](./51-security-testing-report.md): OWASP, Auth, RBAC & rate-limit matrix
+* [52-accessibility-testing-report.md](./52-accessibility-testing-report.md): WCAG 2.2 AA & Bengali typography audit
+* [53-bug-defect-tracking-report.md](./53-bug-defect-tracking-report.md): Severity/Priority SLA & defect workflow
+* [54-user-acceptance-testing.md](./54-user-acceptance-testing.md): Stakeholder UAT sign-off protocol

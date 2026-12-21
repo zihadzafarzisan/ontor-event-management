@@ -1,11 +1,11 @@
-# Ontor Event Management — Master Architecture & Website Build Plan
+# Ontor Event Management: Master Architecture & Website Build Plan
 
 | Metadata | Details |
 | :--- | :--- |
 | **Document ID** | `ARCH-00-BUILD-PLAN` |
 | **Platform** | Ontor Event Management (`ontor-event-management`) |
 | **Repository** | `e:\Ontor_Event_Management` (`main`) |
-| **Current Codebase Baseline** | `v0.1.0` — Next.js `15.2.4` App Router, React `19.0.0`, TypeScript `5.8.2` (strict), Tailwind CSS `4.0.14`, Lucide React `0.475.0` |
+| **Current Codebase Baseline** | `v0.1.0`: Next.js `15.2.4` App Router, React `19.0.0`, TypeScript `5.8.2` (strict), Tailwind CSS `4.0.14`, Lucide React `0.475.0` |
 | **Target Production Stack** | Next.js 15 + PostgreSQL (Neon/Supabase) + Prisma ORM + Auth.js v5 + Resend + Cloudflare R2/Cloudinary + Vercel (`sin1`) |
 | **Operating Context** | Banani, Dhaka 1213, Bangladesh · Coverage: Dhaka, Cox's Bazar & Sundarbans · Bilingual `en`/`bn` · Currency: BDT · BST (UTC+6) |
 | **Version** | `1.0.0` |
@@ -27,7 +27,7 @@
 
 ### Architectural Principles
 * **Progressive Full-Stack Evolution:** Build directly on the existing `v0.1.0` Next.js 15 + TypeScript + Tailwind v4 scaffold (`src/data/site.ts` seeds PostgreSQL via Prisma) without throwing away working UI components.
-* **Server-First Performance for Bangladesh Networks:** Leverage React Server Components (RSC), Next.js Edge/Node deployment in Singapore (`sin1` for ~35–55ms RTT to Dhaka), system UI typography (zero blocking web-font downloads), and CDN-optimized WebP/AVIF media so 4G mobile visitors achieve `LCP <= 2.5s`.
+* **Server-First Performance for Bangladesh Networks:** Use React Server Components (RSC), Next.js Edge/Node deployment in Singapore (`sin1` for ~35–55ms RTT to Dhaka), system UI typography (zero blocking web-font downloads), and CDN-optimized WebP/AVIF media so 4G mobile visitors achieve `LCP <= 2.5s`.
 * **Strict Layered Boundaries:** UI Components → Route Handlers (`/api/v1/*`) & Server Actions → Zod Validation → Domain Services → Prisma Repositories → PostgreSQL.
 * **Security & Compliance by Design:** HTTP-only Auth.js v5 sessions, strict RBAC (`CLIENT`, `COORDINATOR`, `ADMIN`, `SUPER_ADMIN`), ownership-scoped IDOR checks on `/my`, rate limiting on public forms, and auditable financial state transitions.
 * **Bilingual Parity (`en` / `bn`):** Every customer-facing label, metadata block, email template, and SEO alternate supports English and Bengali natively.
@@ -38,7 +38,7 @@
 
 ```mermaid
 flowchart TB
-    subgraph Clients["Client Layer (Desktop & Mobile Web — EN / BN)"]
+    subgraph Clients["Client Layer (Desktop & Mobile Web, EN / BN)"]
         PUB["Public Storefront\n/, /services/[slug], /faq, /legal"]
         STUDIO["Event Design Studio (#planner)\n& Pre-filled Enquiry Modal"]
         PORTAL["Client Portal (/my)\nQuotes, Bookings, Guests/RSVPs, Vendor Apply"]
@@ -50,7 +50,7 @@ flowchart TB
         CDN["Cloudflare R2 / Cloudinary Media CDN\nEvent Photos, PDF Quotes, Stage Mockups"]
     end
 
-    subgraph App["Next.js 15 App Router Runtime (Vercel — Singapore sin1)"]
+    subgraph App["Next.js 15 App Router Runtime (Vercel, Singapore sin1)"]
         MW["Edge Middleware\nLocale Detection, Security Headers, Rate Limit, Route Guards"]
         RSC["RSC Pages & Layouts\nSEO JSON-LD, hreflang, llms.txt"]
         API["Route Handlers (/api/v1/*) & Server Actions\nZod Validation + Standardized JSON Envelopes"]
@@ -216,15 +216,15 @@ Each milestone maps directly to the 10 SDLC documentation phases and enforces st
 
 | Milestone | Target Window | Mapped Documentation Phases | Primary Engineering Deliverables | Exit Gate / Definition of Done |
 | :--- | :--- | :--- | :--- | :--- |
-| **M0 — Foundation & Baseline** | Week 1 | Phase 1 (`01`–`07`), Phase 2 (`08`–`14`), Phase 6 (`41`, `45`, `46`) | Existing `v0.1.0` Next.js 15 + Tailwind v4 scaffold verified (`npm run typecheck`, `npm run lint`, `npm run build`); GitHub repo branching (`main`/`develop`), `.env.example`, GitHub Actions CI skeleton, and baseline PRD/BRD/RTM sign-off. | CI green on PRs; zero TypeScript errors; stakeholder sign-off on Phase 1–2 docs. |
-| **M1 — Database, Auth & Core API** | Weeks 2–3 | Phase 4 (`24`–`32`), Phase 6 (`43`) | Provision Neon/Supabase PostgreSQL; author `prisma/schema.prisma` (14 models) and `prisma/seed.ts` (migrating `src/data/site.ts` + expanding venues to 48+); implement Auth.js v5 with RBAC middleware (`CLIENT`, `COORDINATOR`, `ADMIN`, `SUPER_ADMIN`); build `/api/v1/health`, `/api/v1/venues`, `/api/v1/enquiries`, `/api/v1/newsletter/*`. | Migrations apply cleanly; seed script idempotent; Vitest integration tests pass for Auth & Enquiry APIs. |
-| **M2 — Public Storefront & Design System Polish** | Weeks 4–5 | Phase 3 (`15`–`23`), Phase 5 (`34`–`39`), Phase 6 (`42`) | Connect `#planner` (`EventPlanner.tsx`) to live `/api/v1/venues` & `EnquiryModal.tsx` to `POST /api/v1/enquiries`; upload real licensed photography to Cloudflare R2/Cloudinary; finalize all 8 `/services/[slug]` pages, 10-item `/faq`, legal pages (`/privacy-policy`, `/terms`, `/cookie-policy`, `/cancellation-policy`), full `en`/`bn` parity, JSON-LD (`LocalBusiness`, `FAQPage`), `hreflang`, `sitemap.ts`, and `llms.txt`. | All public routes Lighthouse Mobile `>= 90` Perf/SEO/A11y; EN/BN visual audit complete; zero broken links. |
-| **M3 — Notifications & Quotation Engine** | Week 6 | Phase 4 (`33`), Phase 6 (`43`) | Integrate Resend transactional email templates (EN/BN enquiry receipts, quote dispatch, booking confirmation, double opt-in newsletter); implement server-side itemised BDT PDF quotation generator stored in R2; configure WhatsApp Business pre-filled deep links with UTM tracking. | Automated quote PDF generates accurate BDT totals + expiry date; SPF/DKIM/DMARC verified in staging. |
-| **M4 — Client Portal (`/my`)** | Weeks 7–8 | Phase 2 (`10`–`12`), Phase 3 (`18`–`19`), Phase 6 (`42`–`43`) | Replace `/my` static auth gate with full authenticated portal: enquiry tracker, itemised quote review & one-click approval, booking timeline & offline payment receipt upload, Guest & RSVP manager (table seating, WhatsApp/phone, CSV import/export), and Vendor Application form. | Strict IDOR tests confirm User A cannot read/mutate User B's quotes, bookings, or guests. |
-| **M5 — Operations Admin Dashboard (`/admin`)** | Weeks 9–10 | Phase 6 (`44`), Phase 10 (`69`) | Build role-guarded `/admin` console: lead inbox & coordinator assignment, interactive BDT Quotation Builder (line items, VAT/discounts, expiry, send email/PDF), offline advance payment verifier (`PENDING_ADVANCE` → `CONFIRMED`), Venue/Gallery/Service CMS, Vendor review queue, and `SUPER_ADMIN` Audit Log viewer. | Full internal lifecycle (Enquiry → Quote → Approval → Offline Advance → Confirmed Booking) verified end-to-end. |
-| **M6 — Quality Assurance, Security & Legal Hardening** | Week 11 | Phase 7 (`47`–`54`), Phase 8 (`55`–`60`) | Execute `TC-01`–`TC-35` (Vitest + Playwright E2E across Chromium/WebKit/Android viewports), k6 peak-season load tests (Nov–Mar wedding surge), OWASP Top 10 & RBAC/IDOR security audit, WCAG 2.2 AA accessibility audit (including Bengali text rendering), cookie consent verification, and Bangladesh legal counsel review of Phase 8 policies. | Zero open P1/P2 defects; all security, performance, a11y, and UAT sign-off gates passed. |
-| **M7 — Production Deployment & Launch** | Week 12 | Phase 9 (`61`–`68`) | Configure Cloudflare DNS, TLS 1.3, HSTS, and `www`/apex canonical redirect; deploy Next.js 15 to Vercel (`sin1`) with production PostgreSQL PITR + daily snapshots; run smoke checks during low-traffic BST (UTC+6) cutover window; complete Go/No-Go Pre-Launch Checklist (`66`); publish `v1.0.0` Release Notes (`67`); validate rollback drill (`68`). | Production `GET /api/v1/health` 200 OK; Sentry & uptime alerts live; stakeholder launch sign-off. |
-| **M8 — Post-Launch Operations & Phase 2/3 Growth** | Month 4+ | Phase 10 (`69`–`76`) | Hand over staff/user manuals (`69`–`70`), activate P1–P4 maintenance SLAs & incident response (`71`–`72`), monitor risk register (`74`), and deliver Phase 2 (**SSLCommerz, bKash, Nagad** online advance payments + **WhatsApp Cloud API**) followed by Phase 3 (AI Event Budget Estimator, 3D Stage Previews, Vendor Marketplace, Mobile PWA). | 99.9% uptime SLA maintained; Phase 2 payment gateway PCI/webhook audit passed prior to activation. |
+| **M0: Foundation & Baseline** | Week 1 | Phase 1 (`01`–`07`), Phase 2 (`08`–`14`), Phase 6 (`41`, `45`, `46`) | Existing `v0.1.0` Next.js 15 + Tailwind v4 scaffold verified (`npm run typecheck`, `npm run lint`, `npm run build`); GitHub repo branching (`main`/`develop`), `.env.example`, GitHub Actions CI skeleton, and baseline PRD/BRD/RTM sign-off. | CI green on PRs; zero TypeScript errors; stakeholder sign-off on Phase 1–2 docs. |
+| **M1: Database, Auth & Core API** | Weeks 2–3 | Phase 4 (`24`–`32`), Phase 6 (`43`) | Provision Neon/Supabase PostgreSQL; author `prisma/schema.prisma` (14 models) and `prisma/seed.ts` (migrating `src/data/site.ts` + expanding venues to 48+); implement Auth.js v5 with RBAC middleware (`CLIENT`, `COORDINATOR`, `ADMIN`, `SUPER_ADMIN`); build `/api/v1/health`, `/api/v1/venues`, `/api/v1/enquiries`, `/api/v1/newsletter/*`. | Migrations apply cleanly; seed script idempotent; Vitest integration tests pass for Auth & Enquiry APIs. |
+| **M2: Public Storefront & Design System Polish** | Weeks 4–5 | Phase 3 (`15`–`23`), Phase 5 (`34`–`39`), Phase 6 (`42`) | Connect `#planner` (`EventPlanner.tsx`) to live `/api/v1/venues` & `EnquiryModal.tsx` to `POST /api/v1/enquiries`; upload real licensed photography to Cloudflare R2/Cloudinary; finalize all 8 `/services/[slug]` pages, 10-item `/faq`, legal pages (`/privacy-policy`, `/terms`, `/cookie-policy`, `/cancellation-policy`), full `en`/`bn` parity, JSON-LD (`LocalBusiness`, `FAQPage`), `hreflang`, `sitemap.ts`, and `llms.txt`. | All public routes Lighthouse Mobile `>= 90` Perf/SEO/A11y; EN/BN visual audit complete; zero broken links. |
+| **M3: Notifications & Quotation Engine** | Week 6 | Phase 4 (`33`), Phase 6 (`43`) | Integrate Resend transactional email templates (EN/BN enquiry receipts, quote dispatch, booking confirmation, double opt-in newsletter); implement server-side itemised BDT PDF quotation generator stored in R2; configure WhatsApp Business pre-filled deep links with UTM tracking. | Automated quote PDF generates accurate BDT totals + expiry date; SPF/DKIM/DMARC verified in staging. |
+| **M4: Client Portal (`/my`)** | Weeks 7–8 | Phase 2 (`10`–`12`), Phase 3 (`18`–`19`), Phase 6 (`42`–`43`) | Replace `/my` static auth gate with full authenticated portal: enquiry tracker, itemised quote review & one-click approval, booking timeline & offline payment receipt upload, Guest & RSVP manager (table seating, WhatsApp/phone, CSV import/export), and Vendor Application form. | Strict IDOR tests confirm User A cannot read/mutate User B's quotes, bookings, or guests. |
+| **M5: Operations Admin Dashboard (`/admin`)** | Weeks 9–10 | Phase 6 (`44`), Phase 10 (`69`) | Build role-guarded `/admin` console: lead inbox & coordinator assignment, interactive BDT Quotation Builder (line items, VAT/discounts, expiry, send email/PDF), offline advance payment verifier (`PENDING_ADVANCE` → `CONFIRMED`), Venue/Gallery/Service CMS, Vendor review queue, and `SUPER_ADMIN` Audit Log viewer. | Full internal lifecycle (Enquiry → Quote → Approval → Offline Advance → Confirmed Booking) verified end-to-end. |
+| **M6: Quality Assurance, Security & Legal Hardening** | Week 11 | Phase 7 (`47`–`54`), Phase 8 (`55`–`60`) | Execute `TC-01`–`TC-35` (Vitest + Playwright E2E across Chromium/WebKit/Android viewports), k6 peak-season load tests (Nov–Mar wedding surge), OWASP Top 10 & RBAC/IDOR security audit, WCAG 2.2 AA accessibility audit (including Bengali text rendering), cookie consent verification, and Bangladesh legal counsel review of Phase 8 policies. | Zero open P1/P2 defects; all security, performance, a11y, and UAT sign-off gates passed. |
+| **M7: Production Deployment & Launch** | Week 12 | Phase 9 (`61`–`68`) | Configure Cloudflare DNS, TLS 1.3, HSTS, and `www`/apex canonical redirect; deploy Next.js 15 to Vercel (`sin1`) with production PostgreSQL PITR + daily snapshots; run smoke checks during low-traffic BST (UTC+6) cutover window; complete Go/No-Go Pre-Launch Checklist (`66`); publish `v1.0.0` Release Notes (`67`); validate rollback drill (`68`). | Production `GET /api/v1/health` 200 OK; Sentry & uptime alerts live; stakeholder launch sign-off. |
+| **M8: Post-Launch Operations & Phase 2/3 Growth** | Month 4+ | Phase 10 (`69`–`76`) | Hand over staff/user manuals (`69`–`70`), activate P1–P4 maintenance SLAs & incident response (`71`–`72`), monitor risk register (`74`), and deliver Phase 2 (**SSLCommerz, bKash, Nagad** online advance payments + **WhatsApp Cloud API**) followed by Phase 3 (AI Event Budget Estimator, 3D Stage Previews, Vendor Marketplace, Mobile PWA). | 99.9% uptime SLA maintained; Phase 2 payment gateway PCI/webhook audit passed prior to activation. |
 
 ---
 

@@ -1,9 +1,9 @@
-# Accessibility Guidelines — Ontor Event Management
+# Accessibility Guidelines: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-DOC-23` |
-| **Phase** | Phase 3 — UI/UX & Branding |
+| **Phase** | Phase 3: UI/UX & Branding |
 | **Version** | `1.0.0` |
 | **Status** | Mandatory Engineering Standard |
 | **Owner** | UI/UX Lead & Frontend Accessibility Champion |
@@ -82,7 +82,7 @@ Every workflow (browsing dropdowns, configuring `#planner`, submitting `EnquiryM
 
 1. **Dynamic `<html lang>` Attribute (WCAG 3.1.1):**
    * `LocaleProvider` must synchronize `document.documentElement.lang = locale` (`"en"` or `"bn"`) on mount and on every `toggleLocale()` call (and SSR middleware must emit the initial `lang` attribute) so NVDA, JAWS, TalkBack, and VoiceOver switch speech synthesizers automatically.
-   * Inline language-switch buttons and mixed-language brand terms declare `lang="bn"` or `lang="en"` (WCAG 3.1.2 Language of Parts)—for example, `<button lang="bn">বাংলা</button>` when the page is in English.
+   * Inline language-switch buttons and mixed-language brand terms declare `lang="bn"` or `lang="en"` (WCAG 3.1.2 Language of Parts), such as `<button lang="bn">বাংলা</button>` when the page is in English.
 2. **Bengali Typography Legibility:**
    * Apply a CSS rule `[lang="bn"] { letter-spacing: 0 !important; }` on headings and eyebrows. Negative letter-spacing (`-0.04em` on `.heading-xl`) or wide uppercase tracking (`0.2em`) breaks Bengali matra (মাত্রা) joins and splits compound conjuncts (যুক্তবর্ণ).
    * Increase minimum line-height for `[lang="bn"]` to `1.25` on display headings and `1.7` on paragraphs so upper *ikar/okar* and lower *ukar/rifola* marks never clip or collide across wrapped lines.
@@ -108,6 +108,6 @@ Every workflow (browsing dropdowns, configuring `#planner`, submitting `EnquiryM
 ## 7. Automated & Manual Accessibility Verification Gate
 
 Before any release to production:
-1. **Automated CI Gate:** Run `@axe-core/playwright` across `/`, `/services`, `/services/wedding-event-management`, `/faq`, `/my`, and open `EnquiryModal` in both `en` and `bn` locales — **0 Critical and 0 Serious violations** allowed.
+1. **Automated CI Gate:** Run `@axe-core/playwright` across `/`, `/services`, `/services/wedding-event-management`, `/faq`, `/my`, and open `EnquiryModal` in both `en` and `bn` locales: **0 Critical and 0 Serious violations** allowed.
 2. **Lighthouse Accessibility Score:** `>=95 / 100` on both Desktop and Mobile audits.
 3. **Manual Assistive Tech Check:** Verify full keyboard completion of `#planner` → `EnquiryModal` and spot-check with NVDA (Windows) and VoiceOver (iOS) in both English and Bengali modes.

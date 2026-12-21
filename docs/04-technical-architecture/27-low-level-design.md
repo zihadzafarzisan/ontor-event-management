@@ -1,9 +1,9 @@
-# Low-Level Design (LLD) — Ontor Event Management
+# Low-Level Design (LLD): Ontor Event Management
 
 | Metadata Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-LLD-027` |
-| **Phase** | Phase 4 — Technical Architecture |
+| **Phase** | Phase 4: Technical Architecture |
 | **Version** | `1.0.0` |
 | **Status** | Approved for Implementation |
 | **Owner** | Technical Architecture & Development Lead |

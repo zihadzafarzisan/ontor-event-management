@@ -1,9 +1,9 @@
-# Analytics & KPI Document — Ontor Event Management
+# Analytics & KPI Document: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-DOC-38` |
-| **Phase** | Phase 5 — Content & Marketing |
+| **Phase** | Phase 5: Content & Marketing |
 | **Version** | `1.0.0` |
 | **Status** | Approved for Implementation |
 | **Owner** | Growth Analytics & Product Lead |
@@ -16,8 +16,8 @@
 
 Ontor Event Management operates a **dual-layer measurement architecture** that balances marketing attribution with strict user privacy:
 
-1. **Privacy-First Core Analytics (Plausible Analytics — Cookieless):** Tracks aggregate pageviews, referrers, UTM campaigns, language split (`en` vs. `bn`), and core funnel goals without personal cookies or cross-site tracking.
-2. **Conversion & Attribution Analytics (Google Analytics 4 — Consent-Gated):** Loads *only* after the user clicks **Allow** on the Cookie Consent Toast (`ontor-cookie-choice="accepted"`). Powers Google Ads remarketing, Meta/Google conversion modeling, and granular funnel drop-off diagnostics.
+1. **Privacy-First Core Analytics (Plausible Analytics, Cookieless):** Tracks aggregate pageviews, referrers, UTM campaigns, language split (`en` vs. `bn`), and core funnel goals without personal cookies or cross-site tracking.
+2. **Conversion & Attribution Analytics (Google Analytics 4, Consent-Gated):** Loads *only* after the user clicks **Allow** on the Cookie Consent Toast (`ontor-cookie-choice="accepted"`). Powers Google Ads remarketing, Meta/Google conversion modeling, and granular funnel drop-off diagnostics.
 3. **Server-Side Revenue Truth (PostgreSQL + `/admin` Analytics):** Authoritative tracking of `Enquiry` → `Quotation` → `Approved` → `Confirmed Booking` and realized BDT value, immune to ad-blockers.
 
 ---
@@ -54,7 +54,7 @@ flowchart LR
 | **Commercial** | Quote-to-Booking Win Rate | `Confirmed Bookings` / `Issued Quotations` | `>=28%` | `/admin` DB |
 | **Commercial** | Average Event Value (AEV) | Mean confirmed BDT contract value (segmented: Wedding vs. Corporate vs. Birthday) | Wedding `>=৳450k`; Corp `>=৳350k`; Bday `>=৳65k` | `/admin` DB |
 | **Portal Adoption** | `/my` Portal Activation | `%` of quoted clients who sign into `/my` to view/approve quotes or manage RSVPs | `>=60%` | Server DB |
-| **Bilingual Health** | Bengali Conversion Parity | Ratio of `bn` lead conversion rate vs. `en` lead conversion rate | `>=0.85` (ensuring zero UX friction in Bengali) | Plausible / Server DB |
+| **Bilingual Health** | Bengali Conversion Parity | Ratio of `bn` lead conversion rate vs. `en` lead conversion rate | `>=0.85` (keeping Bengali UX on par with English) | Plausible / Server DB |
 
 ---
 

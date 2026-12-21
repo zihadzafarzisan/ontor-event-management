@@ -1,9 +1,9 @@
-# Technical Design Document (TDD) — Ontor Event Management
+# Technical Design Document (TDD): Ontor Event Management
 
 | Metadata Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-TDD-025` |
-| **Phase** | Phase 4 — Technical Architecture |
+| **Phase** | Phase 4: Technical Architecture |
 | **Version** | `1.0.0` |
 | **Status** | Approved for Implementation |
 | **Owner** | Technical Architecture & Development Lead |
@@ -14,7 +14,7 @@
 
 ## 1. Design Philosophy & Architectural Style
 
-Ontor Event Management is architected as a **Modular Monolith** built on **Next.js 15 App Router** and **TypeScript (strict mode)**. A modular monolith delivers the rapid iteration speed and transactional consistency required by a Dhaka event-management operations team while maintaining strict internal boundaries (`app/` → `services/` → `repositories/` → `prisma`) so high-load subsystems (e.g., PDF rendering, WhatsApp messaging, payment webhooks) can later extract cleanly if scale demands.
+Ontor Event Management uses a **Modular Monolith** architecture built on **Next.js 15 App Router** and **TypeScript (strict mode)**. This gives the Dhaka operations team fast iteration and transactional consistency with strict internal boundaries (`app/` → `services/` → `repositories/` → `prisma`), so high-load subsystems (PDF rendering, WhatsApp messaging, payment webhooks) can be extracted later if scale demands.
 
 ### 1.1 Core Architectural Principles
 
@@ -22,7 +22,7 @@ Ontor Event Management is architected as a **Modular Monolith** built on **Next.
 2. **Strict Layer Separation:** Route Handlers (`/api/v1/*`) and Server Actions handle transport, auth extraction, and Zod validation only. All business rules live in pure TypeScript domain services (`src/server/services/*`); all Prisma queries live in repositories (`src/server/repositories/*`).
 3. **Database as Source of Truth with Safe Fallback:** During transition from the existing static `src/data/site.ts`, catalog queries read from PostgreSQL via cached server helpers (`unstable_cache` / `revalidateTag`) and seed cleanly from `src/data/site.ts`.
 4. **Eventual Consistency for Side Effects, ACID for Core State:** Enquiries, Quotation approvals, Booking confirmations, and Payment verifications execute inside PostgreSQL ACID transactions (`prisma.$transaction`). Email notifications (Resend), WhatsApp dispatches, and PDF generation run asynchronously with retry and audit tracking.
-5. **Single Source of Truth for Validation:** Zod schemas in `src/lib/validators/*` are shared across frontend form validation (React Hook Form) and backend Route Handlers / Server Actions, preventing schema drift.
+5. **Single Source of Truth for Validation:** Zod schemas in `src/lib/validators/*` are shared across frontend form validation (React Hook Form) and backend Route Handlers / Server Actions to prevent schema drift.
 
 ---
 

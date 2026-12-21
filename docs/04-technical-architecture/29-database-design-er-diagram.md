@@ -1,9 +1,9 @@
-# Database Design & ER Diagram — Ontor Event Management
+# Database Design & ER Diagram: Ontor Event Management
 
 | Metadata Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-DB-029` |
-| **Phase** | Phase 4 — Technical Architecture |
+| **Phase** | Phase 4: Technical Architecture |
 | **Version** | `1.0.0` |
 | **Status** | Approved for Implementation |
 | **Owner** | Technical Architecture & Development Lead |
@@ -24,7 +24,7 @@ Ontor Event Management uses **PostgreSQL 16** (hosted on Neon or Supabase with P
 
 ### Design Conventions
 
-* **Primary Keys:** CUID2 / UUID strings (`@id @default(cuid())`) — URL-safe, non-enumerable, collision-free across serverless instances.
+* **Primary Keys:** CUID2 / UUID strings (`@id @default(cuid())`), which are URL-safe, non-enumerable, and collision-free across serverless instances.
 * **Monetary Fields:** Whole Bangladeshi Taka (`Int`) suffixed with `Bdt` (e.g., `grandTotalBdt`, `amountBdt`) to avoid floating-point drift.
 * **Bilingual Content:** Explicit `En` / `Bn` paired columns on catalog tables (`titleEn`, `titleBn`, `hookEn`, `hookBn`) so PostgreSQL indexes and full-text search work natively on both scripts.
 * **Soft Deletion vs Immutability:** Financial & compliance records (`Quotation`, `Booking`, `Payment`, `AuditLog`) are never hard-deleted; catalog items use `isActive: Boolean` and `deletedAt: DateTime?`.
@@ -292,6 +292,6 @@ erDiagram
 
 ### 4.2 Seeding & Migration Lifecycle
 
-1. `prisma/seed.ts` imports `OCCASIONS`, `SERVICES`, `VENUES`, and `GALLERY_ITEMS` directly from `src/data/site.ts` using idempotent `upsert` keyed by `slug`, guaranteeing 100% parity with the existing frontend scaffold.
+1. `prisma/seed.ts` imports `OCCASIONS`, `SERVICES`, `VENUES`, and `GALLERY_ITEMS` directly from `src/data/site.ts` using idempotent `upsert` keyed by `slug`, so database records match the existing frontend scaffold.
 2. Schema changes are always generated via `npx prisma migrate dev --name <descriptive_name>` locally and applied in staging/production via `npx prisma migrate deploy` (never `db push` in production).
 3. `AuditLog` growth (> 1M rows in Phase 3) is designed for yearly PostgreSQL range partitioning on `createdAt`.

@@ -1,4 +1,4 @@
-# Software Requirements Specification (SRS) — Ontor Event Management
+# Software Requirements Specification (SRS): Ontor Event Management
 
 | Metadata | Value |
 | --- | --- |
@@ -7,7 +7,7 @@
 | **Status** | `Approved` |
 | **Owner** | Lead Architect & Business Analyst, Ontor Event Management |
 | **Last Updated** | `2026-12-22` |
-| **Phase** | Phase 2 — Requirements Engineering |
+| **Phase** | Phase 2: Requirements Engineering |
 
 ---
 

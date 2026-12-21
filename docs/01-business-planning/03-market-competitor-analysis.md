@@ -1,4 +1,4 @@
-# Market & Competitor Analysis — Ontor Event Management
+# Market & Competitor Analysis: Ontor Event Management
 
 | Metadata | Value |
 | --- | --- |
@@ -7,13 +7,13 @@
 | **Status** | `Approved` |
 | **Owner** | Head of Marketing & Strategy, Ontor Event Management |
 | **Last Updated** | `2026-12-22` |
-| **Phase** | Phase 1 — Business Planning & Discovery |
+| **Phase** | Phase 1: Business Planning & Discovery |
 
 ---
 
 ## 1. Bangladesh Event Management Market Overview
 
-Bangladesh's organized event management sector—heavily concentrated in **Dhaka** (Gulshan, Banani, Baridhara, Uttara, Dhanmondi, Bashundhara, Cantonment) alongside rising winter destination hubs in **Cox's Bazar** and the **Sundarbans**—has matured rapidly into a multi-thousand-crore BDT service economy. Key macro drivers include:
+Bangladesh's organized event management sector, concentrated in **Dhaka** (Gulshan, Banani, Baridhara, Uttara, Dhanmondi, Bashundhara, Cantonment) and winter destination hubs in **Cox's Bazar** and the **Sundarbans**, has grown into a multi-thousand-crore BDT service economy. Key macro drivers include:
 
 * **Multi-Day Wedding Culture:** Urban middle-to-affluent families routinely host 3 to 4 distinct functions (*Gaye Holud*, *Mehndi*, *Akd / Biye*, and *Walima*) averaging 300–1,200+ guests per event, creating high average order values (৳ 4,00,000 – ৳ 35,00,000+ per wedding).
 * **Corporate & Institutional Growth:** Banks, telcos, FMCG conglomerates, NGOs, and tech companies in Dhaka host annual AGMs, dealer meets, product launches, award nights, and exhibitions at venues such as **ICCB (Bashundhara)**, **BCFCC (Purbachal)**, **InterContinental Dhaka**, **Pan Pacific Sonargaon**, and **Radisson Blu Water Garden**.
@@ -34,8 +34,8 @@ A comprehensive public-facing UX/architecture analysis of **MyEventBD** (`https:
 5. **Lightweight Performance:** Clean visual hierarchy using Navy (`#10243a`), Gold (`#d4b475`), Teal (`#176b68`), and Ivory (`#f7f5f0`) with system typography and structured JSON-LD SEO.
 
 ### Identified Gaps & Opportunities to Outperform MyEventBD
-1. **Legacy WordPress / PHP Stack Constraints:** MyEventBD relies on WordPress + a custom plugin and separate PWA shell (`/my/`), creating architectural split between marketing pages and the client portal. Ontor's unified **Next.js 15 App Router + Prisma/PostgreSQL** stack enables seamless shared state, faster navigation, and modern edge caching.
-2. **Absence of Social Proof & Stats:** MyEventBD omits client testimonials, verified event counts, and transparent starting-price guidance—leaving first-time visitors with less trust evidence before submitting contact info.
+1. **Legacy WordPress / PHP Stack Constraints:** MyEventBD relies on WordPress + a custom plugin and separate PWA shell (`/my/`), creating architectural split between marketing pages and the client portal. Ontor's unified **Next.js 15 App Router + Prisma/PostgreSQL** stack shares state directly between storefront and portal, speeds up navigation, and uses edge caching.
+2. **Absence of Social Proof & Stats:** MyEventBD omits client testimonials, verified event counts, and starting-price guidance, giving first-time visitors less proof before they share contact details.
 3. **No Online Payment Roadmap Exposed:** MyEventBD confirms offline-only payments with no integrated local checkout. Ontor launches with clean offline advance tracking in Phase 1 and pre-architected **SSLCommerz / bKash / Nagad** online advance checkout in Phase 2.
 4. **Limited Interactive Quote Transparency:** Static PDF/offline follow-ups slow down approval cycles. Ontor's `/my` portal provides interactive itemised BDT quotation review, one-click digital approval, and integrated guest/RSVP management.
 
@@ -53,7 +53,7 @@ A comprehensive public-facing UX/architecture analysis of **MyEventBD** (`https:
 
 ---
 
-## 4. SWOT Analysis — Ontor Event Management Platform
+## 4. SWOT Analysis: Ontor Event Management Platform
 
 | Strengths (Internal) | Weaknesses (Internal) |
 | --- | --- |
@@ -73,4 +73,4 @@ To win market share in Dhaka and regional destination markets, Ontor Event Manag
 2. **NRB & Corporate Readiness:** Formal itemised BDT quotes, clear cancellation policies, and a persistent `/my` Client Portal allow overseas family members and corporate procurement officers to collaborate asynchronously across time zones.
 3. **End-to-End Accountability:** Combining decor, traditional/corporate catering, AV production, transport, and hotel blocks under one Banani coordinator eliminates multi-vendor friction.
 4. **Mobile-First Dhaka Performance:** Serving SSR/ISR pages from Vercel's Singapore (`sin1`) edge ensures sub-2.5s loads on Grameenphone/Robi/Banglalink 4G connections.
-5. **Local Fintech Roadmap:** Seamless transition from verified bank/office advance receipts (Phase 1) to instant **SSLCommerz, bKash, and Nagad** online advance confirmation (Phase 2).
+5. **Local Fintech Roadmap:** Direct transition from verified bank/office advance receipts (Phase 1) to instant **SSLCommerz, bKash, and Nagad** online advance confirmation (Phase 2).

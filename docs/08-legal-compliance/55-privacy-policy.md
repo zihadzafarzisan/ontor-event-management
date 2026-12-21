@@ -1,9 +1,9 @@
-# Privacy Policy — Ontor Event Management
+# Privacy Policy: Ontor Event Management
 
 | Field | Value |
 | :--- | :--- |
 | **Document ID** | `OEM-LEG-055` |
-| **Phase** | Phase 8 — Legal & Compliance |
+| **Phase** | Phase 8: Legal & Compliance |
 | **Version** | 1.0.0 (Draft for Legal Review) |
 | **Status** | Pending Bangladesh Legal Counsel Sign-Off |
 | **Effective Date** | Upon Production Launch (v1.0.0) |
@@ -60,10 +60,10 @@ When a client enters guest details (names, phone/WhatsApp numbers, dietary requi
 We **do not sell** personal data to third parties. We share data strictly on a need-to-know basis with:
 1. **Event Delivery Partners (Only for Active Enquiries/Bookings):** Hotels, convention halls, caterers, floral/decor fabricators, transport operators, and hotel room-block managers solely to verify availability or execute your approved event.
 2. **Infrastructure & Operational Sub-Processors:**
-   * **Vercel** (Singapore `sin1` region) — web hosting and serverless compute.
-   * **Managed PostgreSQL Provider** — encrypted database storage.
-   * **Cloudflare R2 / Cloudinary** — private file storage (payment slips, moodboards) and public portfolio CDN.
-   * **Resend** — transactional email delivery (enquiry confirmations, quotations, password resets).
+   * **Vercel** (Singapore `sin1` region): web hosting and serverless compute.
+   * **Managed PostgreSQL Provider**: encrypted database storage.
+   * **Cloudflare R2 / Cloudinary**: private file storage (payment slips, moodboards) and public portfolio CDN.
+   * **Resend**: transactional email delivery (enquiry confirmations, quotations, password resets).
    * **Phase 2 Payment Gateways (Future):** SSLCommerz, bKash, and Nagad when online payments are activated (Ontor will never store raw card numbers or mobile wallet PINs).
 3. **Legal & Regulatory Authorities:** Where required by a valid court order or statutory obligation under the laws of Bangladesh.
 
@@ -105,7 +105,7 @@ You (and any guest whose data has been entered on our platform) may request at a
 5. **Cookie/Storage Preferences:** Update non-essential analytics consent at any time using the footer `"Cookie choices"` control.
 
 **How to Contact Our Privacy Desk:**
-* **Email:** `contact@ontorevents.com` (Subject: `Privacy Request — Ontor Event Management`)
+* **Email:** `contact@ontorevents.com` (Subject: `Privacy Request: Ontor Event Management`)
 * **Office:** Ontor Event Management Bangladesh, Banani, Dhaka 1213, Bangladesh
 * **Hours:** Saturday–Thursday, 9:00 AM–6:00 PM BST (Friday closed)
 * **Response Target:** Acknowledgement within **3 business days**; substantive fulfillment within **15 business days**.

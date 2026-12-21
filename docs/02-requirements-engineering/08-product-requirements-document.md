@@ -1,4 +1,4 @@
-# Product Requirements Document (PRD) — Ontor Event Management
+# Product Requirements Document (PRD): Ontor Event Management
 
 | Metadata | Value |
 | --- | --- |
@@ -7,13 +7,13 @@
 | **Status** | `Approved` |
 | **Owner** | Product Owner, Ontor Event Management |
 | **Last Updated** | `2026-12-22` |
-| **Phase** | Phase 2 — Requirements Engineering |
+| **Phase** | Phase 2: Requirements Engineering |
 
 ---
 
 ## 1. Product Vision & Positioning
 
-**Ontor Event Management** is a bilingual (`English` / `বাংলা`) full-service digital event planning platform for **Dhaka, Cox's Bazar, and the Sundarbans**. Guided by the core promise — *"Your Event. We Do It Your Way."* / *"You Design. We Deliver."* — the product eliminates opaque event pricing and chaotic WhatsApp-only coordination by turning online event inspiration into structured, free, itemised Bangladeshi Taka (`BDT`) quotations and end-to-end digital event management.
+**Ontor Event Management** is a bilingual (`English` / `বাংলা`) full-service digital event planning platform for **Dhaka, Cox's Bazar, and the Sundarbans**. Built around the promise *"Your Event. We Do It Your Way."* / *"You Design. We Deliver."*, the product replaces opaque event pricing and WhatsApp-only coordination by turning online event plans into free, itemised Bangladeshi Taka (`BDT`) quotations and end-to-end digital event management.
 
 ---
 
@@ -39,13 +39,13 @@
    * *Social & Milestones (6):* Weddings & Receptions, Engagement Ceremonies, Birthday Parties, Anniversaries, Reunions, Religious & Family Gatherings.
    * *Corporate & Institutional (6):* Corporate Events, Conferences & Seminars, Exhibitions & Trade Fairs, Product Launches, Award Ceremonies, Government & Institutional.
    * *Cultural, Campus & Sports (4):* Cultural Programmes, School/College/University, Sports Events, Bangladeshi Festivals.
-   * *Travel & Bespoke (2):* Destination Events (Cox's Bazar & Sundarbans), Custom Events.
+   * *Travel & Custom (2):* Destination Events (Cox's Bazar & Sundarbans), Custom Events.
    Clicking any card scrolls to `#planner` with that occasion pre-selected.
 5. **How It Works Band:** 4-step narrative (**01 Design → 02 Submit → 03 Confirm → 04 Celebrate**).
 6. **Event Design Studio (`#planner`):** Signature interactive builder:
    * Event type selector (18 occasions).
    * Expected guest count numeric input (`1` to `100,000`, default `300`).
-   * Expandable Preferred Venue selector (default: *"Please recommend a venue"*) with **25 area options** (22 Dhaka neighborhoods + `Cox's Bazar`, `Sundarbans, Khulna`, `My area is not listed`), live search over curated venues (InterContinental Dhaka, Pan Pacific Sonargaon, Le Méridien, Radisson Blu, Westin, Sheraton, Amari, ICCB, BCFCC, Sena Kunja, RAOWA, Gulshan Club, Dhaka Club, Officers' Club, BICC, Midtown Dhanmondi, Sayeman, Sea Pearl, Sundarbans Cruise — scaling to 48+ via Admin), `View on Google Maps` external links, `Choose this venue` action, plus *"Venue or area not listed?"* and *"I have my own venue"* fallbacks.
+   * Expandable Preferred Venue selector (default: *"Please recommend a venue"*) with **25 area options** (22 Dhaka neighborhoods + `Cox's Bazar`, `Sundarbans, Khulna`, `My area is not listed`), live search over curated venues (InterContinental Dhaka, Pan Pacific Sonargaon, Le Méridien, Radisson Blu, Westin, Sheraton, Amari, ICCB, BCFCC, Sena Kunja, RAOWA, Gulshan Club, Dhaka Club, Officers' Club, BICC, Midtown Dhanmondi, Sayeman, Sea Pearl, Sundarbans Cruise, scaling to 48+ via Admin), `View on Google Maps` external links, `Choose this venue` action, plus *"Venue or area not listed?"* and *"I have my own venue"* fallbacks.
    * Optional add-on checkboxes: `Transportation` and `Accommodation`.
    * Primary gold CTA: `Send My Plan & Get a Free Quote` → opens pre-filled Enquiry Modal.
 7. **Why Choose Ontor (`#why`):** 8 benefit cards with gold left accent border (`Personalized for You`, `Transparent Pricing`, `Stress-Free Planning`, `Exceptional Catering`, `Professional Coordination`, `Smart Event Management`, `Everything in One Place`, `Dedicated Support`).
@@ -73,7 +73,7 @@ Protected by Role-Based Access Control (`ADMIN`, `COORDINATOR`, `EDITOR`):
 
 ### Principles
 * **Zero Forced Login Before Value:** Never gate `#planner`, venue search, or enquiry submission behind authentication.
-* **True Bilingual Parity:** Bengali (`bn`) is a first-class experience, not a machine-translated afterthought.
+* **Bilingual Parity:** Every public page, form, and email is authored natively in Bengali (`bn`) alongside English (`en`).
 * **Radical Clarity on Reservations:** Never imply instant venue lock; always communicate human verification + advance payment confirmation.
 
 ### Non-Goals (Phase 1)
