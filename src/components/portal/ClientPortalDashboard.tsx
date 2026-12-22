@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
   AlertCircle, CheckCircle2, ClipboardList, CreditCard, FileText,
-  Loader2, LogOut, RefreshCw, ShieldCheck, Users,
+  Loader2, LogOut, MessageSquare, RefreshCw, ShieldCheck, Users,
 } from "lucide-react";
 import { useLocale } from "@/components/LocaleContext";
 import { useEnquiry } from "@/components/EnquiryContext";
@@ -19,6 +19,7 @@ import { EnquiriesTab } from "@/features/portal/EnquiriesTab";
 import { QuotationsTab } from "@/features/portal/QuotationsTab";
 import { BookingsPaymentsTab } from "@/features/portal/BookingsPaymentsTab";
 import { GuestsRsvpTab } from "@/features/portal/GuestsRsvpTab";
+import { BookingMessagesPanel } from "@/features/messages/BookingMessagesPanel";
 
 export function ClientPortalDashboard() {
   const { locale } = useLocale();
@@ -27,7 +28,7 @@ export function ClientPortalDashboard() {
 
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [user, setUser] = useState<PortalUser | null>(null);
-  const [activeTab, setActiveTab] = useState<PortalTab>("enquiries");
+  const [activeTab, setActiveTab] = useState<PortalTab | "messages">("enquiries");
   const [loadingData, setLoadingData] = useState(false);
   const [enquiries, setEnquiries] = useState<PortalEnquiry[]>([]);
   const [quotations, setQuotations] = useState<PortalQuotation[]>([]);
@@ -109,7 +110,9 @@ export function ClientPortalDashboard() {
     { id: "quotations" as const, icon: FileText, label: isEn ? "Quotations" : "কোটেশনসমূহ", count: quotations.length },
     { id: "bookings" as const, icon: CreditCard, label: isEn ? "Bookings & Payments" : "বুকিং ও পেমেন্ট", count: bookings.length },
     { id: "guests" as const, icon: Users, label: isEn ? "Guest & RSVP Manager" : "অতিথি ও আরএসভিপি", count: guests.length },
+    { id: "messages" as const, icon: MessageSquare, label: isEn ? "Messages" : "বার্তা", count: bookings.length },
   ];
+  const selectedBooking = bookings.find((b) => b.id === selectedBookingId) ?? bookings[0] ?? null;
 
   return (
     <div className="min-h-screen bg-ivory pb-16">
@@ -208,6 +211,62 @@ export function ClientPortalDashboard() {
             bookings={bookings} selectedBookingId={selectedBookingId} onSelectBooking={setSelectedBookingId}
             guests={guests} loadingGuests={loadingGuests} locale={locale} onNotify={showToast} onClearNotice={clearToast} onGuestAdded={fetchGuests}
           />
+        )}
+        {activeTab === "messages" && (
+          <div className="space-y-5">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 className="text-xl font-bold text-navy">
+                  {isEn ? "Coordinator Messages" : "সমন্বয়কারী বার্তা"}
+                </h2>
+                <p className="text-xs text-navy/70">
+                  {isEn
+                    ? "Exchange floor plans, stage approvals, and timing updates for each booking."
+                    : "প্রতিটি বুকিংয়ের ফ্লোর প্ল্যান, স্টেজ অনুমোদন ও সময়সূচী নিয়ে সরাসরি কথা বলুন।"}
+                </p>
+              </div>
+
+              {bookings.length > 0 && (
+                <div className="flex items-center gap-2">
+                  <label className="text-xs font-semibold text-navy">
+                    {isEn ? "Booking:" : "বুকিং:"}
+                  </label>
+                  <select
+                    value={selectedBooking?.id ?? ""}
+                    onChange={(e) => setSelectedBookingId(e.target.value)}
+                    className="rounded-lg border border-card-border bg-white px-3 py-2 text-xs font-semibold text-navy focus:border-teal focus:outline-none"
+                  >
+                    {bookings.map((b) => (
+                      <option key={b.id} value={b.id}>
+                        {b.bookingCode} · {b.eventTitle || b.occasionLabel || "Event"}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+            </div>
+
+            {selectedBooking ? (
+              <BookingMessagesPanel
+                bookingId={selectedBooking.id}
+                bookingCode={selectedBooking.bookingCode}
+              />
+            ) : (
+              <div className="rounded-2xl border border-card-border bg-white p-10 text-center space-y-2">
+                <MessageSquare className="mx-auto h-10 w-10 text-navy/30" />
+                <h3 className="text-base font-bold text-navy">
+                  {isEn
+                    ? "No active booking threads yet"
+                    : "এখনও কোনো বুকিং থ্রেড তৈরি হয়নি"}
+                </h3>
+                <p className="text-xs text-navy/70">
+                  {isEn
+                    ? "Approve a quotation to create a booking and start messaging your event coordinator."
+                    : "কোটেশন অনুমোদনের পর বুকিং তৈরি হলে এখান থেকে সমন্বয়কারীর সাথে কথা বলতে পারবেন।"}
+                </p>
+              </div>
+            )}
+          </div>
         )}
       </div>
     </div>
