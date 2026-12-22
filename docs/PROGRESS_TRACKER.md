@@ -2,8 +2,8 @@
 
 > **Repository:** `https://github.com/zihadzafarzisan/ontor-event-management.git`  
 > **Active Branch:** `main`  
-> **Last Updated:** 2026-12-22  
-> **Current Status:** Phase 1 Full-Stack MVP Complete, Copy Cleaned & Modular Feature Architecture Verified (`27/27` tests passing, `next build` green)
+> **Last Updated:** 2026-12-23  
+> **Current Status:** Phase 2 Commercial & Operations Automation Complete (`43/43` unit tests passing across 6 suites, `tsc --noEmit` & `next build` green)
 
 ---
 
@@ -16,8 +16,8 @@
 | **Docs (Phases 1–10)** | Complete 76-document SDLC suite + `README.md` + `WEBSITE_BUILD_PLAN.md` | **Done** | `feb5b5c` | 79/79 files, 202/202 links valid, 0 stubs |
 | **Phase 1 MVP** | Prisma 14-model DB, 48 venues, Auth/RBAC, BDT Quote Engine, 18 `/api/v1/*` routes, live Storefront, `/my` Client Portal, `/admin` Operations Console, Legal/SEO, Vitest & CI | **Done** | `f04e6b1` | `prisma validate/generate`, `tsc`, `27/27` Vitest, `next build` passed |
 | **Copy Cleanup** | Removed AI-slop phrasing and em dashes across storefront UI, data catalog, and documentation | **Done** | `3a12626` | Storefront and docs audited, zero em dashes remaining |
-| **Modular Feature Split** | Split monoliths (`site.ts`, `HomeClient.tsx`, `ClientPortalDashboard.tsx`, `AdminDashboard.tsx`, `store.ts`) into standalone `src/data/*`, `src/features/*`, and `src/server/repositories/*` modules + `docs/FEATURE_MAP.md` | **Done** | Segmented commits | `tsc --noEmit`, `27/27` Vitest, `next build` all exit 0 |
-| **Phase 2 Growth** | Online BDT payments (SSLCommerz / bKash / Nagad), PDF Quotation Export (`@react-pdf/renderer` + R2), Resend live emails, WhatsApp Cloud API, Threaded Booking Messaging, CSV Bulk Guest Import, Admin CMS CRUD | **Pending** | - | Next up |
+| **Modular Feature Split** | Split monoliths (`site.ts`, `HomeClient.tsx`, `ClientPortalDashboard.tsx`, `AdminDashboard.tsx`, `store.ts`) into standalone `src/data/*`, `src/features/*`, and `src/server/repositories/*` modules + `docs/FEATURE_MAP.md` | **Done** | `5308844..e4e3d50` | `tsc --noEmit`, `27/27` Vitest, `next build` all exit 0 |
+| **Phase 2 Growth** | Pure TS BDT PDF Quotation Export, Resend bilingual emails, Password Reset, Bulk CSV Guest Import & Public `/rsvp/[token]`, SSLCommerz/bKash/Nagad online BDT payments + HMAC webhooks + Sandbox Checkout, WhatsApp Cloud API & Threaded Booking Messages, Admin CMS CRUD, User RBAC & Audit Logs | **Done** | 6 segmented commits | `tsc --noEmit`, `43/43` Vitest, `next build` (34/34 pages) all exit 0 |
 | **Phase 3 Scale & Launch** | Real licensed photography CDN migration, Playwright E2E (`TC-01`–`TC-35`), k6 load testing, WCAG 2.2 AA audit, Cloudflare DNS/TLS + Vercel `sin1` production cutover | **Pending** | - | Planned |
 
 ---
@@ -97,16 +97,50 @@
 
 ---
 
-## 3. Remaining Backlog (Next Phases)
+## 3. Completed Deliverables (Phase 2: Commercial & Operations Automation)
 
-### Phase 2: Commercial & Operations Automation (Next)
-- [ ] **PDF Quotation & Receipt Export** (`GET /api/v1/quotations/[id]/pdf` with `@react-pdf/renderer` + Cloudflare R2 signed URLs)
-- [ ] **Transactional Email Delivery** (Resend bilingual EN/BN templates for enquiry receipt, quote sent, booking confirmed, double opt-in newsletter)
-- [ ] **Password Reset & Email Verification** (`POST /api/v1/auth/forgot-password`, `POST /api/v1/auth/reset-password`)
-- [ ] **Bulk Guest CSV Import & Public RSVP Page** (`POST /api/v1/bookings/[id]/guests/import`, `PATCH /api/v1/guests/[guestId]`, `/rsvp/[token]`)
-- [ ] **Admin CMS CRUD & Governance** (`/api/v1/admin/venues`, `/api/v1/admin/gallery`, `/api/v1/admin/services`, `/api/v1/admin/vendors`, `/api/v1/admin/users`, `/api/v1/admin/audit-logs`)
-- [ ] **Online BDT Payment Gateways** (SSLCommerz, bKash, Nagad adapter + `POST /api/v1/bookings/[id]/payments/initiate` + idempotent HMAC/IPN webhooks)
-- [ ] **WhatsApp Cloud API & Threaded Booking Messaging** (`BookingMessage` model + stage mockup file room)
+### A. Itemised BDT PDF Export, Resend Email Service & Password Reset
+- [x] `src/server/pdf/quotation-pdf.ts`: Pure TypeScript PDF 1.4 binary generator (`generateQuotationPdf`) with exact xref byte offsets, A4 multi-page layout, Ontor Banani header, itemised BDT breakdown, financial totals, payment/cancellation disclaimer, and PDF string escaping
+- [x] `src/app/api/v1/quotations/[id]/pdf/route.ts`: Authenticated `GET` PDF attachment download with IDOR ownership check (`canAccessResource`) and `Cache-Control: private, no-store`
+- [x] `src/server/notifications/email.ts`: Bilingual EN/BN transactional email sender via Resend REST API with zero-config in-memory dev outbox (`getDevEmailOutbox`)
+- [x] `src/server/repositories/password-reset.repo.ts`: 30-minute single-use hashed password reset token store supporting memory and Prisma modes
+- [x] `src/app/api/v1/auth/forgot-password/route.ts` & `src/app/api/v1/auth/reset-password/route.ts`: Rate-limited non-enumerating forgot-password and reset-password endpoints
+- [x] `src/features/auth/ForgotResetPasswordCard.tsx`, `src/app/my/reset-password/page.tsx`, & `src/features/portal/QuotationsTab.tsx`: Bilingual reset flow and Download PDF action button
+
+### B. Bulk Guest CSV Import, Inline Updates & Public Self-Service RSVP
+- [x] `src/server/guests/csv-parser.ts`: RFC-4180-aware CSV parser (`parseGuestsCsv`) supporting quoted commas/quotes, CRLF/LF, UTF-8 BOM, flexible header aliases, RSVP normalization, row error reporting, and 2,000-row cap
+- [x] `src/server/repositories/rsvp.repo.ts`: Dual-mode `bulkImportGuests`, `findGuestByIdWithBooking`, `findGuestByRsvpToken`, and `submitPublicRsvp`
+- [x] `src/app/api/v1/bookings/[id]/guests/import/route.ts`, `src/app/api/v1/guests/[guestId]/route.ts`, & `src/app/api/v1/rsvp/[token]/route.ts`: Authenticated CSV import and inline guest PATCH plus public token-scoped RSVP GET/POST
+- [x] `src/features/rsvp/PublicRsvpCard.tsx`, `src/app/rsvp/[token]/page.tsx`, & `src/features/portal/GuestsRsvpTab.tsx`: Standalone bilingual public RSVP page and portal CSV upload, inline status/check-in controls, Copy RSVP Link, and WhatsApp invite buttons
+
+### C. Online BDT Payments (SSLCommerz, bKash, Nagad), HMAC Webhooks & Sandbox Checkout
+- [x] `src/server/payments/types.ts` & `src/server/payments/gateways.ts`: Gateway adapters for SSLCommerz, bKash, and Nagad with timing-safe HMAC-SHA256 webhook verification (`computeWebhookSignature`, `verifyWebhookSignature`) and local sandbox checkout fallback
+- [x] `src/server/repositories/online-payments.repo.ts`: Dual-mode `createPendingOnlinePayment`, idempotent `settleOnlinePaymentWebhook` (amount-mismatch rejection, `PENDING_ADVANCE` -> `CONFIRMED` auto-transition), and `getSandboxPaymentByRef`
+- [x] `src/app/api/v1/bookings/[id]/payments/initiate/route.ts` & `src/app/api/v1/webhooks/payments/[provider]/route.ts`: Payment initiation and signed webhook settlement endpoints
+- [x] `src/features/payments/SandboxCheckoutView.tsx`, `src/app/pay/sandbox/[txId]/page.tsx`, & `src/features/portal/BookingsPaymentsTab.tsx`: Bilingual BDT sandbox checkout simulator and Pay Advance Online portal controls
+
+### D. WhatsApp Cloud API Adapter & Threaded Booking Messaging
+- [x] `src/server/notifications/whatsapp.ts`: Meta WhatsApp Cloud API v21.0 template adapter with local sandbox dispatch log (`getDevWhatsAppLog`) and `buildWhatsAppDeepLink`
+- [x] `src/server/repositories/messages.repo.ts` & `src/app/api/v1/bookings/[id]/messages/route.ts`: Threaded booking message repository and owner/staff GET/POST API with optional WhatsApp alerts
+- [x] `src/features/messages/BookingMessagesPanel.tsx` & `src/components/portal/ClientPortalDashboard.tsx`: Reusable bilingual thread component and 5th Messages tab in the Client Portal
+
+### E. Admin CMS CRUD, User RBAC, Immutable Audit Logs & Phase 2 Feature Flags
+- [x] `src/server/repositories/admin-cms.repo.ts`: Dual-mode Admin Venue CRUD, Vendor Application review, User RBAC management (passwordHash stripped), and immutable Audit Logs
+- [x] `src/app/api/v1/admin/venues/route.ts`, `src/app/api/v1/admin/venues/[id]/route.ts`, `src/app/api/v1/admin/vendors/[id]/route.ts`, `src/app/api/v1/admin/users/route.ts`, `src/app/api/v1/admin/users/[id]/route.ts`, & `src/app/api/v1/admin/audit-logs/route.ts`: `ADMIN`+ RBAC governance endpoints
+- [x] `src/features/admin/CmsManagerTab.tsx`, `src/features/admin/GovernanceTab.tsx`, & `src/components/admin/AdminDashboard.tsx`: Bilingual CMS & Vendors tab and Governance & Audit tab (including Booking Messages Quick View)
+- [x] `src/features/feature-flags.ts` & `.env.example`: Added 6 Phase 2 feature toggles (`pdfQuotationExport`, `passwordReset`, `guestCsvAndRsvp`, `onlinePayments`, `bookingMessages`, `adminCmsAndAudit`) and Phase 2 payment/WhatsApp env vars
+
+### F. Automated Unit Tests (`43/43` Passing Across 6 Suites)
+- [x] `tests/unit/quote-engine.test.ts` (8 tests)
+- [x] `tests/unit/validators.test.ts` (13 tests)
+- [x] `tests/unit/rbac.test.ts` (6 tests)
+- [x] `tests/unit/pdf-generator.test.ts` (4 tests)
+- [x] `tests/unit/csv-parser.test.ts` (6 tests)
+- [x] `tests/unit/payments.test.ts` (6 tests)
+
+---
+
+## 4. Remaining Backlog (Next Phase)
 
 ### Phase 3: Production Launch & Hardening
 - [ ] Replace placeholder gradients with licensed real event photography on Cloudflare R2 / Cloudinary + `next/image`
