@@ -1,0 +1,43 @@
+export interface FeatureFlags {
+  heroSection: boolean;
+  noticeStrip: boolean;
+  occasionsGrid: boolean;
+  howItWorksBand: boolean;
+  eventPlanner: boolean;
+  benefitsSection: boolean;
+  servicesShowcase: boolean;
+  gallerySection: boolean;
+  finalCtaBand: boolean;
+  stickyPlanTab: boolean;
+  whatsAppFab: boolean;
+  cookieToast: boolean;
+  newsletter: boolean;
+  vendorApplications: boolean;
+  clientPortal: boolean;
+  adminDashboard: boolean;
+}
+
+export type FeatureKey = keyof FeatureFlags;
+
+/**
+ * Central feature toggles for Ontor Event Management.
+ * Set any flag to `false` to disable that feature cleanly in one place.
+ */
+export const FEATURES: FeatureFlags = {
+  heroSection: true,
+  noticeStrip: true,
+  occasionsGrid: true,
+  howItWorksBand: true,
+  eventPlanner: true,
+  benefitsSection: true,
+  servicesShowcase: true,
+  gallerySection: true,
+  finalCtaBand: true,
+  stickyPlanTab: true,
+  whatsAppFab: true,
+  cookieToast: true,
+  newsletter: true,
+  vendorApplications: true,
+  clientPortal: true,
+  adminDashboard: true,
+};
