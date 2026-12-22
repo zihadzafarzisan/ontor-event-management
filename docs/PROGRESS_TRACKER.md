@@ -3,7 +3,7 @@
 > **Repository:** `https://github.com/zihadzafarzisan/ontor-event-management.git`  
 > **Active Branch:** `main`  
 > **Last Updated:** 2026-12-22  
-> **Current Status:** Phase 1 Full-Stack MVP Complete & Verified (`27/27` tests passing, `next build` green)
+> **Current Status:** Phase 1 Full-Stack MVP Complete, Copy Cleaned & Modular Feature Architecture Verified (`27/27` tests passing, `next build` green)
 
 ---
 
@@ -15,6 +15,8 @@
 | **M0: Scaffold** | Next.js 15 + React 19 + TypeScript + Tailwind v4 starter | **Done** | `321f39c` | `tsc --noEmit` + `next build` passed |
 | **Docs (Phases 1–10)** | Complete 76-document SDLC suite + `README.md` + `WEBSITE_BUILD_PLAN.md` | **Done** | `feb5b5c` | 79/79 files, 202/202 links valid, 0 stubs |
 | **Phase 1 MVP** | Prisma 14-model DB, 48 venues, Auth/RBAC, BDT Quote Engine, 18 `/api/v1/*` routes, live Storefront, `/my` Client Portal, `/admin` Operations Console, Legal/SEO, Vitest & CI | **Done** | `f04e6b1` | `prisma validate/generate`, `tsc`, `27/27` Vitest, `next build` passed |
+| **Copy Cleanup** | Removed AI-slop phrasing and em dashes across storefront UI, data catalog, and documentation | **Done** | `3a12626` | Storefront and docs audited, zero em dashes remaining |
+| **Modular Feature Split** | Split monoliths (`site.ts`, `HomeClient.tsx`, `ClientPortalDashboard.tsx`, `AdminDashboard.tsx`, `store.ts`) into standalone `src/data/*`, `src/features/*`, and `src/server/repositories/*` modules + `docs/FEATURE_MAP.md` | **Done** | Segmented commits | `tsc --noEmit`, `27/27` Vitest, `next build` all exit 0 |
 | **Phase 2 Growth** | Online BDT payments (SSLCommerz / bKash / Nagad), PDF Quotation Export (`@react-pdf/renderer` + R2), Resend live emails, WhatsApp Cloud API, Threaded Booking Messaging, CSV Bulk Guest Import, Admin CMS CRUD | **Pending** | - | Next up |
 | **Phase 3 Scale & Launch** | Real licensed photography CDN migration, Playwright E2E (`TC-01`–`TC-35`), k6 load testing, WCAG 2.2 AA audit, Cloudflare DNS/TLS + Vercel `sin1` production cutover | **Pending** | - | Planned |
 
@@ -83,6 +85,15 @@
 - [x] `tests/unit/quote-engine.test.ts` (8 tests)
 - [x] `tests/unit/validators.test.ts` (13 tests)
 - [x] `tests/unit/rbac.test.ts` (6 tests)
+
+### F. Copy Cleanup (`3a12626`) & Modular Feature Architecture
+- [x] `3a12626`: Removed AI-slop copy and em-dash punctuation across storefront components, catalog data, and project docs
+- [x] `src/data/*`: Split `src/data/site.ts` (22 lines barrel) into 8 standalone domain data modules (`types.ts`, `brand.ts`, `occasions.ts`, `services.ts`, `steps-benefits.ts`, `areas.ts`, `gallery.ts`, `faqs.ts`) alongside `venues-catalog.ts`
+- [x] `src/features/feature-flags.ts` & `src/features/home/*`: Added central `FEATURES` toggle registry (16 flags) and extracted 8 standalone homepage sections (`HeroSection`, `NoticeStrip`, `OccasionsGrid`, `HowItWorksBand`, `BenefitsSection`, `ServicesShowcase`, `GallerySection`, `FinalCtaBand`) composed by a 29-line `HomeClient.tsx`
+- [x] `src/features/portal/*`: Split `ClientPortalDashboard.tsx` (2,166 -> 197 lines) into `types.ts`, `helpers.ts`, `PortalAuthGate.tsx`, `EnquiriesTab.tsx`, `QuotationsTab.tsx`, `BookingsPaymentsTab.tsx`, and `GuestsRsvpTab.tsx`
+- [x] `src/features/admin/*`: Split `AdminDashboard.tsx` (2,428 -> 270 lines) into `types.ts`, `helpers.ts`, `AdminAuthGate.tsx`, `AdminKpiStrip.tsx`, `LeadsTriageTab.tsx`, `QuoteBuilderTab.tsx`, `BookingsVerifyTab.tsx`, and `VenuesVendorsTab.tsx`
+- [x] `src/server/repositories/*`: Split `src/server/data/store.ts` (2,346 -> 48 lines barrel) into 10 domain repository modules (`types.ts`, `memory-state.ts`, `health.repo.ts`, `users.repo.ts`, `venues.repo.ts`, `enquiries.repo.ts`, `quotations.repo.ts`, `bookings-payments.repo.ts`, `guests.repo.ts`, `marketing-vendors.repo.ts`)
+- [x] `docs/FEATURE_MAP.md`: Complete lookup table mapping every feature to its toggle flag, UI files, API routes, and server repositories
 
 ---
 
