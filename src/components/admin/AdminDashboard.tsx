@@ -4,9 +4,10 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   AlertCircle, Building2, Calculator, CheckCircle2, ClipboardList,
-  CreditCard, LogOut, RefreshCw, ShieldCheck,
+  CreditCard, FolderCog, LogOut, RefreshCw, ShieldCheck, UserCheck,
 } from "lucide-react";
 import { useLocale } from "@/components/LocaleContext";
+import { FEATURES } from "@/features/feature-flags";
 import type {
   AdminBooking, AdminEnquiry, AdminQuotation, AdminTab, AdminToast,
   AdminVendorApp, AdminVenue, StaffUser,
@@ -21,6 +22,10 @@ import { LeadsTriageTab } from "@/features/admin/LeadsTriageTab";
 import { QuoteBuilderTab } from "@/features/admin/QuoteBuilderTab";
 import { BookingsVerifyTab } from "@/features/admin/BookingsVerifyTab";
 import { VenuesVendorsTab } from "@/features/admin/VenuesVendorsTab";
+import { CmsManagerTab } from "@/features/admin/CmsManagerTab";
+import { GovernanceTab } from "@/features/admin/GovernanceTab";
+
+type DashboardTab = AdminTab | "cms" | "governance";
 
 export function AdminDashboard() {
   const { locale } = useLocale();
@@ -28,7 +33,7 @@ export function AdminDashboard() {
 
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [user, setUser] = useState<StaffUser | null>(null);
-  const [activeTab, setActiveTab] = useState<AdminTab>("leads");
+  const [activeTab, setActiveTab] = useState<DashboardTab>("leads");
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState<AdminToast | null>(null);
 
@@ -138,8 +143,16 @@ export function AdminDashboard() {
     );
   }
 
+  const pendingVendorsCount = useMemo(
+    () =>
+      vendors.filter(
+        (v) => v.status === "SUBMITTED" || v.status === "UNDER_REVIEW"
+      ).length,
+    [vendors]
+  );
+
   const tabs: Array<{
-    id: AdminTab;
+    id: DashboardTab;
     icon: React.ComponentType<{ className?: string }>;
     label: string;
     badge: number;
@@ -154,6 +167,23 @@ export function AdminDashboard() {
       highlight: kpis.pendingPaymentsCount > 0,
     },
     { id: "directory", icon: Building2, label: isEn ? "Venues & Vendors" : "ভেন্যু ও ভেন্ডর", badge: venues.length },
+    ...(FEATURES.adminCmsAndAudit
+      ? [
+          {
+            id: "cms" as const,
+            icon: FolderCog,
+            label: isEn ? "CMS & Vendors" : "সিএমএস ও ভেন্ডর",
+            badge: pendingVendorsCount || venues.length,
+            highlight: pendingVendorsCount > 0,
+          },
+          {
+            id: "governance" as const,
+            icon: UserCheck,
+            label: isEn ? "Governance & Audit" : "গভর্ন্যান্স ও অডিট",
+            badge: bookings.length,
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -263,6 +293,23 @@ export function AdminDashboard() {
         )}
         {activeTab === "directory" && (
           <VenuesVendorsTab venues={venues} vendors={vendors} vendorsForbidden={vendorsForbidden} isEn={isEn} />
+        )}
+        {activeTab === "cms" && FEATURES.adminCmsAndAudit && (
+          <CmsManagerTab
+            userRole={user.role}
+            isEn={isEn}
+            onDataChanged={fetchAllAdminData}
+            onNotify={setToast}
+          />
+        )}
+        {activeTab === "governance" && FEATURES.adminCmsAndAudit && (
+          <GovernanceTab
+            currentUserId={user.id}
+            userRole={user.role}
+            bookings={bookings}
+            isEn={isEn}
+            onNotify={setToast}
+          />
         )}
       </div>
     </div>

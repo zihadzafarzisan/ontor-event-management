@@ -15,6 +15,12 @@ export interface FeatureFlags {
   vendorApplications: boolean;
   clientPortal: boolean;
   adminDashboard: boolean;
+  pdfQuotationExport: boolean;
+  passwordReset: boolean;
+  guestCsvAndRsvp: boolean;
+  onlinePayments: boolean;
+  bookingMessages: boolean;
+  adminCmsAndAudit: boolean;
 }
 
 export type FeatureKey = keyof FeatureFlags;
@@ -40,4 +46,10 @@ export const FEATURES: FeatureFlags = {
   vendorApplications: true,
   clientPortal: true,
   adminDashboard: true,
+  pdfQuotationExport: true,
+  passwordReset: true,
+  guestCsvAndRsvp: true,
+  onlinePayments: true,
+  bookingMessages: true,
+  adminCmsAndAudit: true,
 };
