@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, FileText, Loader2 } from "lucide-react";
+import { CheckCircle2, Download, FileText, Loader2 } from "lucide-react";
 import {
   formatBdt,
   formatDate,
@@ -140,28 +140,40 @@ export function QuotationsTab({
                     </p>
                   </div>
 
-                  {canApprove ? (
-                    <button
-                      type="button"
-                      disabled={approvingQuoteId === q.id}
-                      onClick={() => void handleApproveQuotation(q.id)}
-                      className="btn-gold py-2.5 px-4 text-xs disabled:opacity-60"
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <a
+                      href={`/api/v1/quotations/${q.id}/pdf`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-outline-navy py-2 px-3.5 text-xs"
                     >
-                      {approvingQuoteId === q.id ? (
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                      ) : (
+                      <Download className="h-3.5 w-3.5" />
+                      {isEn ? "Download PDF" : "পিডিএফ ডাউনলোড"}
+                    </a>
+
+                    {canApprove ? (
+                      <button
+                        type="button"
+                        disabled={approvingQuoteId === q.id}
+                        onClick={() => void handleApproveQuotation(q.id)}
+                        className="btn-gold py-2.5 px-4 text-xs disabled:opacity-60"
+                      >
+                        {approvingQuoteId === q.id ? (
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                        ) : (
+                          <CheckCircle2 className="h-4 w-4" />
+                        )}
+                        {isEn
+                          ? "Approve Quotation & Create Booking"
+                          : "কোটেশন অনুমোদন ও বুকিং তৈরি করুন"}
+                      </button>
+                    ) : q.status === "APPROVED" ? (
+                      <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs font-semibold text-emerald-800">
                         <CheckCircle2 className="h-4 w-4" />
-                      )}
-                      {isEn
-                        ? "Approve Quotation & Create Booking"
-                        : "কোটেশন অনুমোদন ও বুকিং তৈরি করুন"}
-                    </button>
-                  ) : q.status === "APPROVED" ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs font-semibold text-emerald-800">
-                      <CheckCircle2 className="h-4 w-4" />
-                      {isEn ? "Approved & Booked" : "অনুমোদিত ও বুকড"}
-                    </span>
-                  ) : null}
+                        {isEn ? "Approved & Booked" : "অনুমোদিত ও বুকড"}
+                      </span>
+                    ) : null}
+                  </div>
                 </div>
 
                 {/* Line Items Table */}
