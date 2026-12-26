@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import {
   AlertCircle,
+  ArrowRight,
   Briefcase,
   Building2,
   CheckCircle2,
@@ -156,107 +157,127 @@ export default function VendorApplyPage() {
     setSuccessData(null);
   };
 
+  const inputClass =
+    "w-full border border-[#27221A]/25 bg-transparent px-3.5 py-3 text-sm text-[#27221A] placeholder:text-[#27221A]/40 focus:border-[#27221A] focus:outline-none";
+
   return (
-    <div className="bg-ivory py-14 md:py-20">
-      <div className="section-container max-w-5xl grid gap-8 lg:grid-cols-12 items-start">
-        {/* Left Partner Pitch Panel */}
-        <div className="lg:col-span-5 space-y-6">
-          <div className="rounded-2xl bg-gradient-to-br from-navy via-navy-light to-teal p-7 md:p-8 text-white shadow-lg space-y-5">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-gold">
-              <Briefcase className="h-3.5 w-3.5" />
-              {isEn ? "Partner Network" : "পার্টনার নেটওয়ার্ক"}
-            </span>
-            <h1 className="heading-lg font-bold text-white">
-              {isEn
-                ? "Partner with Ontor Event Management"
-                : "অন্তর ইভেন্ট ম্যানেজমেন্টের ভেন্ডর পার্টনার হন"}
-            </h1>
-            <p className="text-sm text-white/80 leading-relaxed">
-              {isEn
-                ? "Join our vetted network of caterers, floral studios, AV engineers, photographers, venues, and fleet providers serving weddings, corporate summits, and destination events across Bangladesh."
-                : "ঢাকা, কক্সবাজার ও সুন্দরবনে বিয়ে, কর্পোরেট ইভেন্ট ও ডেস্টিনেশন আয়োজনের জন্য আমাদের যাচাইকৃত ক্যাটারার, ডেকোরেশন, এভি, ফটোগ্রাফি ও ভেন্যু নেটওয়ার্কে যুক্ত হোন।"}
-            </p>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-white/85 pt-1">
-              <li className="flex items-start gap-2">
-                <Sparkles className="h-4 w-4 text-gold shrink-0 mt-0.5" />
-                <span>
-                  {isEn
-                    ? "Qualified, pre-scoped event briefs with clear BDT budgets"
-                    : "সুস্পষ্ট BDT বাজেটসহ যাচাইকৃত ইভেন্ট ব্রিফ"}
+    <div className="bg-[#FCF6EC] text-[#27221A] py-12 md:py-20">
+      <div className="section-container max-w-6xl">
+        <div className="grid lg:grid-cols-12 border border-[#27221A]/20">
+          {/* Left Editorial Partner Pitch Panel */}
+          <div className="lg:col-span-5 bg-[#27221A] text-[#FCF6EC] flex flex-col justify-between">
+            <div className="relative h-56 w-full overflow-hidden">
+              <img
+                src="/ontor-events/catering-feast.jpg"
+                alt="Bangladeshi royal wedding feast and event partner craftsmanship"
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#27221A] via-[#27221A]/45 to-transparent" />
+              <div className="absolute bottom-4 left-6 right-6">
+                <span className="inline-flex items-center gap-2 bg-[#D2942D] px-2.5 py-1 ontor-h6 text-[#27221A]">
+                  <Briefcase className="h-3 w-3" />
+                  {isEn ? "PARTNER NETWORK" : "পার্টনার নেটওয়ার্ক"}
                 </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <Building2 className="h-4 w-4 text-gold shrink-0 mt-0.5" />
-                <span>
+              </div>
+            </div>
+
+            <div className="p-6 sm:p-8 space-y-6 flex-1 flex flex-col justify-between">
+              <div className="space-y-4">
+                <h1 className="ontor-h2 text-[#FCF6EC]">
                   {isEn
-                    ? "Work across 48 vetted venues in Dhaka, Cox's Bazar & Sundarbans"
-                    : "ঢাকা, কক্সবাজার ও সুন্দরবনের ৪৮টি তালিকাভুক্ত ভেন্যুতে কাজের সুযোগ"}
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 text-gold shrink-0 mt-0.5" />
-                <span>
+                    ? "Partner with Ontor Event Management"
+                    : "অন্তর ইভেন্ট ম্যানেজমেন্টের ভেন্ডর পার্টনার হন"}
+                </h1>
+                <p className="ontor-p-sm text-[#FCF6EC]/75 leading-relaxed">
                   {isEn
-                    ? "Dedicated Banani operations desk & transparent payment schedules"
-                    : "বনানী অপারেশনস ডেস্ক ও স্বচ্ছ পেমেন্ট শিডিউল"}
-                </span>
-              </li>
-            </ul>
+                    ? "Join our vetted network of caterers, floral studios, AV engineers, photographers, venues, and fleet providers serving weddings, corporate summits, and destination events across Bangladesh."
+                    : "ঢাকা, কক্সবাজার ও সুন্দরবনে বিয়ে, কর্পোরেট ইভেন্ট ও ডেস্টিনেশন আয়োজনের জন্য আমাদের যাচাইকৃত ক্যাটারার, ডেকোরেশন, এভি, ফটোগ্রাফি ও ভেন্যু নেটওয়ার্কে যুক্ত হোন।"}
+                </p>
+
+                <ul className="space-y-3 text-xs sm:text-sm text-[#FCF6EC]/85 pt-2">
+                  <li className="flex items-start gap-2.5">
+                    <Sparkles className="h-4 w-4 text-[#D2942D] shrink-0 mt-0.5" />
+                    <span>
+                      {isEn
+                        ? "Qualified, pre-scoped event briefs with clear BDT budgets"
+                        : "সুস্পষ্ট BDT বাজেটসহ যাচাইকৃত ইভেন্ট ব্রিফ"}
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Building2 className="h-4 w-4 text-[#D2942D] shrink-0 mt-0.5" />
+                    <span>
+                      {isEn
+                        ? "Work across 48 vetted venues in Dhaka, Cox's Bazar & Sundarbans"
+                        : "ঢাকা, কক্সবাজার ও সুন্দরবনের ৪৮টি তালিকাভুক্ত ভেন্যুতে কাজের সুযোগ"}
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <MapPin className="h-4 w-4 text-[#D2942D] shrink-0 mt-0.5" />
+                    <span>
+                      {isEn
+                        ? "Dedicated Banani operations desk & transparent payment schedules"
+                        : "বনানী অপারেশনস ডেস্ক ও স্বচ্ছ পেমেন্ট শিডিউল"}
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="border-t border-[#FCF6EC]/15 pt-5 space-y-2 text-xs text-[#FCF6EC]/70">
+                <p className="ontor-h6 text-[#D2942D]">
+                  {isEn ? "ONBOARDING REVIEW PROCESS" : "যাচাইকরণ প্রক্রিয়া"}
+                </p>
+                <p>
+                  {isEn
+                    ? "Our Banani procurement team reviews applications within 3–5 business days. Shortlisted partners are invited for a brief portfolio and rate-card alignment call."
+                    : "আমাদের বনানী প্রকিউরমেন্ট টিম ৩–৫ কর্মদিবসের মধ্যে আবেদন পর্যালোচনা করে। নির্বাচিত পার্টনারদের সাথে পোর্টফোলিও ও রেট-কার্ড নিয়ে যোগাযোগ করা হয়।"}
+                </p>
+                <p className="ontor-h6 text-[#FCF6EC]/55 pt-1">
+                  {SITE_BRAND.email} · {SITE_BRAND.phone}
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div className="rounded-xl border border-card-border bg-white p-5 text-xs sm:text-sm text-navy/80 space-y-2">
-            <p className="font-bold text-navy">
-              {isEn ? "Onboarding Review Process" : "যাচাইকরণ প্রক্রিয়া"}
-            </p>
-            <p>
-              {isEn
-                ? "Our Banani procurement team reviews applications within 3–5 business days. Shortlisted partners are invited for a brief portfolio and rate-card alignment call."
-                : "আমাদের বনানী প্রকিউরমেন্ট টিম ৩–৫ কর্মদিবসের মধ্যে আবেদন পর্যালোচনা করে। নির্বাচিত পার্টনারদের সাথে পোর্টফোলিও ও রেট-কার্ড নিয়ে যোগাযোগ করা হয়।"}
-            </p>
-            <p className="text-xs text-navy/60">
-              {SITE_BRAND.email} · {SITE_BRAND.phone}
-            </p>
-          </div>
-        </div>
-
-        {/* Right Application Form */}
-        <div className="lg:col-span-7">
-          <div className="rounded-2xl border border-card-border bg-white p-6 md:p-8 shadow-xl">
+          {/* Right Application Form */}
+          <div className="lg:col-span-7 bg-[#FCF6EC] p-6 sm:p-10">
             {successData ? (
-              <div className="py-8 text-center space-y-5">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-teal/10 text-teal">
-                  <CheckCircle2 className="h-8 w-8" />
+              <div className="py-10 text-center space-y-6">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#27221A] bg-[#F3EDE2] text-[#D2942D]">
+                  <CheckCircle2 className="h-7 w-7" />
                 </div>
                 <div className="space-y-2">
-                  <span className="inline-block rounded-full bg-ivory border border-card-border px-3 py-1 text-xs font-mono font-semibold text-navy">
-                    {isEn ? "Application ID: " : "আবেদন আইডি: "}
+                  <span className="inline-block bg-[#27221A] px-3 py-1 font-mono text-xs font-bold text-[#FCF6EC]">
+                    {isEn ? "APPLICATION ID: " : "আবেদন আইডি: "}
                     {successData.id}
                   </span>
-                  <h2 className="text-2xl font-bold text-navy">
-                    {isEn ? "Vendor Application Received!" : "আপনার ভেন্ডর আবেদন গৃহীত হয়েছে!"}
+                  <h2 className="ontor-h3 text-[#27221A] pt-2">
+                    {isEn ? "Vendor Application Received" : "আপনার ভেন্ডর আবেদন গৃহীত হয়েছে"}
                   </h2>
-                  <p className="text-sm text-navy/75 max-w-md mx-auto leading-relaxed">
+                  <p className="ontor-p-sm text-[#27221A]/75 max-w-md mx-auto">
                     {isEn
                       ? `Thank you for applying with ${successData.businessName}. Our Banani vendor partnerships desk will review your portfolio and reach out within 3–5 business days.`
                       : `${successData.businessName}-এর পক্ষ থেকে আবেদনের জন্য ধন্যবাদ। আমাদের টিম ৩–৫ কর্মদিবসের মধ্যে আপনার সাথে যোগাযোগ করবে।`}
                   </p>
                 </div>
                 <div className="flex flex-wrap justify-center gap-3 pt-2">
-                  <button type="button" onClick={resetForm} className="btn-outline-navy text-xs">
-                    {isEn ? "Submit another application" : "আরেকটি আবেদন করুন"}
+                  <button type="button" onClick={resetForm} className="btn-outline-navy">
+                    {isEn ? "SUBMIT ANOTHER APPLICATION" : "আরেকটি আবেদন করুন"}
                   </button>
-                  <Link href="/" className="btn-gold text-xs">
-                    {isEn ? "Return to Home" : "হোমে ফিরে যান"}
+                  <Link href="/" className="btn-gold">
+                    {isEn ? "RETURN TO HOME" : "হোমে ফিরে যান"}
                   </Link>
                 </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="border-b border-card-border pb-4">
-                  <h2 className="text-xl font-bold text-navy">
-                    {isEn ? "Vendor Partnership Application" : "ভেন্ডর পার্টনারশিপ আবেদন ফর্ম"}
+                <div className="border-b border-[#27221A]/20 pb-5">
+                  <span className="ontor-eyebrow text-[#D2942D] block mb-1.5">
+                    {isEn ? "PARTNERSHIP APPLICATION" : "ভেন্ডর আবেদন"}
+                  </span>
+                  <h2 className="ontor-h3 text-[#27221A]">
+                    {isEn ? "Vendor Partnership Form" : "ভেন্ডর পার্টনারশিপ আবেদন ফর্ম"}
                   </h2>
-                  <p className="text-xs text-navy/65 mt-1">
+                  <p className="ontor-p-sm text-[#27221A]/70 mt-1">
                     {isEn
                       ? "Tell us about your business, service category, and coverage areas."
                       : "আপনার প্রতিষ্ঠান, সেবার ধরন এবং সেবার এলাকা সম্পর্কে তথ্য দিন।"}
@@ -266,7 +287,7 @@ export default function VendorApplyPage() {
                 {errorBanner && (
                   <div
                     role="alert"
-                    className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs sm:text-sm text-red-800 flex items-start gap-2"
+                    className="border border-rose-700/40 bg-rose-50 px-4 py-3 text-xs text-rose-950 flex items-start gap-2"
                   >
                     <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                     <span>{errorBanner}</span>
@@ -275,8 +296,8 @@ export default function VendorApplyPage() {
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-semibold text-navy mb-1">
-                      {isEn ? "Business / Trade Name *" : "প্রতিষ্ঠানের নাম *"}
+                    <label className="block ontor-h6 text-[#27221A]/75 mb-1.5">
+                      {isEn ? "BUSINESS / TRADE NAME *" : "প্রতিষ্ঠানের নাম *"}
                     </label>
                     <input
                       type="text"
@@ -284,16 +305,16 @@ export default function VendorApplyPage() {
                       value={businessName}
                       onChange={(e) => setBusinessName(e.target.value)}
                       placeholder={isEn ? "e.g. Dhaka Royal Florals" : "যেমন: ঢাকা রয়্যাল ফ্লোরালস"}
-                      className="w-full rounded-lg border border-card-border px-3 py-2.5 text-sm text-navy focus:border-teal focus:outline-none"
+                      className={inputClass}
                     />
                     {fieldErrors.businessName && (
-                      <p className="mt-1 text-xs text-red-600">{fieldErrors.businessName}</p>
+                      <p className="mt-1 text-xs text-rose-700">{fieldErrors.businessName}</p>
                     )}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-navy mb-1">
-                      {isEn ? "Primary Contact Person *" : "যোগাযোগকারীর নাম *"}
+                    <label className="block ontor-h6 text-[#27221A]/75 mb-1.5">
+                      {isEn ? "PRIMARY CONTACT PERSON *" : "যোগাযোগকারীর নাম *"}
                     </label>
                     <input
                       type="text"
@@ -301,18 +322,18 @@ export default function VendorApplyPage() {
                       value={contactName}
                       onChange={(e) => setContactName(e.target.value)}
                       placeholder={isEn ? "e.g. Mahmudul Hasan" : "যেমন: মাহমুদুল হাসান"}
-                      className="w-full rounded-lg border border-card-border px-3 py-2.5 text-sm text-navy focus:border-teal focus:outline-none"
+                      className={inputClass}
                     />
                     {fieldErrors.contactName && (
-                      <p className="mt-1 text-xs text-red-600">{fieldErrors.contactName}</p>
+                      <p className="mt-1 text-xs text-rose-700">{fieldErrors.contactName}</p>
                     )}
                   </div>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-semibold text-navy mb-1">
-                      {isEn ? "Bangladesh Phone / WhatsApp *" : "ফোন বা হোয়াটসঅ্যাপ (বাংলাদেশ) *"}
+                    <label className="block ontor-h6 text-[#27221A]/75 mb-1.5">
+                      {isEn ? "BANGLADESH PHONE / WHATSAPP *" : "ফোন বা হোয়াটসঅ্যাপ (বাংলাদেশ) *"}
                     </label>
                     <input
                       type="tel"
@@ -320,16 +341,16 @@ export default function VendorApplyPage() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+8801712345678"
-                      className="w-full rounded-lg border border-card-border px-3 py-2.5 text-sm text-navy focus:border-teal focus:outline-none"
+                      className={inputClass}
                     />
                     {fieldErrors.phone && (
-                      <p className="mt-1 text-xs text-red-600">{fieldErrors.phone}</p>
+                      <p className="mt-1 text-xs text-rose-700">{fieldErrors.phone}</p>
                     )}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-navy mb-1">
-                      {isEn ? "Business Email *" : "ইমেইল ঠিকানা *"}
+                    <label className="block ontor-h6 text-[#27221A]/75 mb-1.5">
+                      {isEn ? "BUSINESS EMAIL *" : "ইমেইল ঠিকানা *"}
                     </label>
                     <input
                       type="email"
@@ -337,23 +358,23 @@ export default function VendorApplyPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="partners@yourstudio.com"
-                      className="w-full rounded-lg border border-card-border px-3 py-2.5 text-sm text-navy focus:border-teal focus:outline-none"
+                      className={inputClass}
                     />
                     {fieldErrors.email && (
-                      <p className="mt-1 text-xs text-red-600">{fieldErrors.email}</p>
+                      <p className="mt-1 text-xs text-rose-700">{fieldErrors.email}</p>
                     )}
                   </div>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-semibold text-navy mb-1">
-                      {isEn ? "Service Category *" : "সেবার ধরন *"}
+                    <label className="block ontor-h6 text-[#27221A]/75 mb-1.5">
+                      {isEn ? "SERVICE CATEGORY *" : "সেবার ধরন *"}
                     </label>
                     <select
                       value={category}
                       onChange={(e) => setCategory(e.target.value)}
-                      className="w-full rounded-lg border border-card-border bg-white px-3 py-2.5 text-sm text-navy focus:border-teal focus:outline-none"
+                      className={`${inputClass} bg-[#FCF6EC]`}
                     >
                       {VENDOR_CATEGORIES.map((item) => (
                         <option key={item.value} value={item.value}>
@@ -362,30 +383,30 @@ export default function VendorApplyPage() {
                       ))}
                     </select>
                     {fieldErrors.category && (
-                      <p className="mt-1 text-xs text-red-600">{fieldErrors.category}</p>
+                      <p className="mt-1 text-xs text-rose-700">{fieldErrors.category}</p>
                     )}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-navy mb-1">
-                      {isEn ? "Portfolio / Website / Facebook Page" : "পোর্টফোলিও বা ওয়েবসাইট লিংক"}
+                    <label className="block ontor-h6 text-[#27221A]/75 mb-1.5">
+                      {isEn ? "PORTFOLIO / WEBSITE / FACEBOOK" : "পোর্টফোলিও বা ওয়েবসাইট লিংক"}
                     </label>
                     <input
                       type="url"
                       value={portfolioUrl}
                       onChange={(e) => setPortfolioUrl(e.target.value)}
                       placeholder="https://..."
-                      className="w-full rounded-lg border border-card-border px-3 py-2.5 text-sm text-navy focus:border-teal focus:outline-none"
+                      className={inputClass}
                     />
                     {fieldErrors.portfolioUrl && (
-                      <p className="mt-1 text-xs text-red-600">{fieldErrors.portfolioUrl}</p>
+                      <p className="mt-1 text-xs text-rose-700">{fieldErrors.portfolioUrl}</p>
                     )}
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-navy mb-2">
-                    {isEn ? "Service Coverage Areas *" : "সেবার এলাকাসমূহ *"}
+                  <label className="block ontor-h6 text-[#27221A]/75 mb-2">
+                    {isEn ? "SERVICE COVERAGE AREAS *" : "সেবার এলাকাসমূহ *"}
                   </label>
                   <div className="flex flex-wrap gap-2">
                     {SERVICE_AREA_OPTIONS.map((area) => {
@@ -395,10 +416,10 @@ export default function VendorApplyPage() {
                           key={area}
                           type="button"
                           onClick={() => toggleArea(area)}
-                          className={`rounded-full px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
+                          className={`border px-3 py-1.5 ontor-h6 transition-colors cursor-pointer ${
                             active
-                              ? "bg-navy text-white border-navy"
-                              : "bg-ivory text-navy border-card-border hover:border-teal"
+                              ? "bg-[#27221A] text-[#FCF6EC] border-[#27221A]"
+                              : "bg-[#F3EDE2] text-[#27221A] border-[#27221A]/20 hover:border-[#27221A]"
                           }`}
                         >
                           {area}
@@ -407,14 +428,14 @@ export default function VendorApplyPage() {
                     })}
                   </div>
                   {fieldErrors.serviceAreas && (
-                    <p className="mt-1 text-xs text-red-600">{fieldErrors.serviceAreas}</p>
+                    <p className="mt-1 text-xs text-rose-700">{fieldErrors.serviceAreas}</p>
                   )}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-navy mb-1">
+                  <label className="block ontor-h6 text-[#27221A]/75 mb-1.5">
                     {isEn
-                      ? "Experience, Capacity & Starting BDT Rates"
+                      ? "EXPERIENCE, CAPACITY & STARTING BDT RATES"
                       : "অভিজ্ঞতা, সক্ষমতা ও প্রাথমিক BDT রেট"}
                   </label>
                   <textarea
@@ -426,28 +447,29 @@ export default function VendorApplyPage() {
                         ? "Share team size, typical event capacity, notable past clients, or BDT pricing notes..."
                         : "আপনার টিমের আকার, পূর্ববর্তী কাজের অভিজ্ঞতা বা প্রাথমিক বাজেট সম্পর্কে লিখুন..."
                     }
-                    className="w-full rounded-lg border border-card-border px-3 py-2.5 text-sm text-navy focus:border-teal focus:outline-none"
+                    className={inputClass}
                   />
                   {fieldErrors.notes && (
-                    <p className="mt-1 text-xs text-red-600">{fieldErrors.notes}</p>
+                    <p className="mt-1 text-xs text-rose-700">{fieldErrors.notes}</p>
                   )}
                 </div>
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="btn-gold w-full py-3.5 text-sm md:text-base disabled:opacity-60"
+                  className="ontor-rect-btn ontor-rect-btn--solid-dark w-full disabled:opacity-60"
                 >
-                  {submitting ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      {isEn ? "Submitting application..." : "আবেদন পাঠানো হচ্ছে..."}
-                    </>
-                  ) : isEn ? (
-                    "Submit Vendor Application"
-                  ) : (
-                    "ভেন্ডর আবেদন জমা দিন"
-                  )}
+                  <span className="inline-flex items-center gap-2">
+                    {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
+                    {submitting
+                      ? isEn
+                        ? "SUBMITTING APPLICATION..."
+                        : "আবেদন পাঠানো হচ্ছে..."
+                      : isEn
+                        ? "SUBMIT VENDOR APPLICATION"
+                        : "ভেন্ডর আবেদন জমা দিন"}
+                  </span>
+                  <ArrowRight className="h-4 w-4" />
                 </button>
               </form>
             )}

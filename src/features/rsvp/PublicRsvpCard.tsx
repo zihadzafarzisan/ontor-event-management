@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
   AlertCircle,
+  ArrowRight,
   Calendar,
   CheckCircle2,
   Clock,
@@ -11,7 +12,6 @@ import {
   HelpCircle,
   Loader2,
   MapPin,
-  Sparkles,
   Users,
   Utensils,
   XCircle,
@@ -196,8 +196,6 @@ export function PublicRsvpCard({ token }: PublicRsvpCardProps) {
     descEn: string;
     descBn: string;
     icon: typeof CheckCircle2;
-    activeClass: string;
-    iconClass: string;
   }> = [
     {
       value: "ATTENDING",
@@ -206,8 +204,6 @@ export function PublicRsvpCard({ token }: PublicRsvpCardProps) {
       descEn: "Count me in for the celebration",
       descBn: "আমি আনন্দের সাথে উপস্থিত থাকব",
       icon: CheckCircle2,
-      activeClass: "border-teal bg-teal/10 ring-2 ring-teal/25",
-      iconClass: "text-teal",
     },
     {
       value: "MAYBE",
@@ -216,8 +212,6 @@ export function PublicRsvpCard({ token }: PublicRsvpCardProps) {
       descEn: "Still finalizing my schedule",
       descBn: "সময়সূচি চূড়ান্ত করে জানাব",
       icon: HelpCircle,
-      activeClass: "border-gold-dark bg-notice-bg/70 ring-2 ring-gold/40",
-      iconClass: "text-gold-dark",
     },
     {
       value: "DECLINED",
@@ -226,8 +220,6 @@ export function PublicRsvpCard({ token }: PublicRsvpCardProps) {
       descEn: "Regretfully unable to attend",
       descBn: "দুঃখিত, উপস্থিত থাকতে পারছি না",
       icon: XCircle,
-      activeClass: "border-rose-400 bg-rose-50 ring-2 ring-rose-200",
-      iconClass: "text-rose-600",
     },
   ];
 
@@ -239,28 +231,35 @@ export function PublicRsvpCard({ token }: PublicRsvpCardProps) {
   };
 
   return (
-    <div className="mx-auto w-full max-w-2xl">
-      <div className="overflow-hidden rounded-3xl border border-card-border bg-white shadow-xl">
-        {/* Top Navy & Gold Banner */}
-        <div className="relative bg-navy px-6 py-7 text-white sm:px-9 sm:py-8">
-          <div className="flex items-start justify-between gap-4">
-            <div className="space-y-2">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>
-                  {isEn ? "Personal Event RSVP" : "ব্যক্তিগত আমন্ত্রণপত্র"}
-                </span>
-              </div>
-              <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+    <div className="mx-auto w-full max-w-2xl text-[#27221A]">
+      <div className="overflow-hidden border border-[#27221A]/25 bg-[#FCF6EC]">
+        {/* Top Photographic Architectural Invitation Banner */}
+        <div className="relative overflow-hidden bg-[#27221A] px-6 py-8 text-[#FCF6EC] sm:px-9 sm:py-10">
+          <img
+            src="/ontor-events/hero-dhaka-wedding.jpg"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover opacity-28 pointer-events-none"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#27221A] via-[#27221A]/65 to-[#27221A]/50 pointer-events-none" />
+
+          <div className="relative z-10 flex items-start justify-between gap-4">
+            <div className="space-y-3">
+              <span className="inline-block bg-[#D2942D] px-2.5 py-1 ontor-h6 text-[#27221A]">
+                {isEn ? "PERSONAL EVENT RSVP" : "ব্যক্তিগত আমন্ত্রণপত্র"}
+              </span>
+              <h1 className="ontor-h2 text-[#FCF6EC]">
                 {rsvpData?.eventTitle ||
                   (isEn
                     ? "Ontor Event Invitation"
                     : "অন্তর ইভেন্ট আমন্ত্রণপত্র")}
               </h1>
               {rsvpData?.bookingCode && (
-                <p className="text-xs font-medium text-gold/90">
-                  {isEn ? "Event Ref:" : "ইভেন্ট রেফারেন্স:"}{" "}
-                  <span className="font-mono">{rsvpData.bookingCode}</span>
+                <p className="ontor-h6 text-[#FCF6EC]/75">
+                  {isEn ? "EVENT REF:" : "ইভেন্ট রেফারেন্স:"}{" "}
+                  <span className="font-mono text-[#D2942D]">
+                    {rsvpData.bookingCode}
+                  </span>
                 </p>
               )}
             </div>
@@ -268,10 +267,10 @@ export function PublicRsvpCard({ token }: PublicRsvpCardProps) {
             <button
               type="button"
               onClick={toggleLocale}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20 cursor-pointer"
+              className="inline-flex shrink-0 items-center gap-1.5 border border-[#FCF6EC]/35 px-3 py-1.5 ontor-h6 text-[#FCF6EC] hover:bg-[#FCF6EC] hover:text-[#27221A] transition-colors cursor-pointer"
               aria-label="Toggle language"
             >
-              <Globe className="h-3.5 w-3.5 text-gold" />
+              <Globe className="h-3.5 w-3.5" />
               <span>{isEn ? "বাংলা" : "EN"}</span>
             </button>
           </div>
@@ -281,40 +280,36 @@ export function PublicRsvpCard({ token }: PublicRsvpCardProps) {
         <div className="p-6 sm:p-9">
           {loading ? (
             <div className="flex flex-col items-center justify-center gap-3 py-14 text-center">
-              <Loader2 className="h-8 w-8 animate-spin text-teal" />
-              <p className="text-sm font-medium text-navy/75">
+              <Loader2 className="h-7 w-7 animate-spin text-[#D2942D]" />
+              <p className="ontor-h6 text-[#27221A]/70">
                 {isEn
-                  ? "Loading your personal invitation..."
+                  ? "LOADING YOUR PERSONAL INVITATION..."
                   : "আপনার আমন্ত্রণপত্র লোড হচ্ছে..."}
               </p>
             </div>
           ) : notFound ? (
             <div className="space-y-4 py-10 text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 text-rose-600">
-                <AlertCircle className="h-6 w-6" />
-              </div>
-              <h2 className="text-lg font-bold text-navy">
+              <AlertCircle className="mx-auto h-9 w-9 text-rose-700" />
+              <h2 className="ontor-h4 text-[#27221A]">
                 {isEn
                   ? "Invitation Link Not Found"
                   : "আমন্ত্রণপত্রের লিংকটি পাওয়া যায়নি"}
               </h2>
-              <p className="mx-auto max-w-md text-sm text-navy/70">
+              <p className="mx-auto max-w-md ontor-p-sm text-[#27221A]/70">
                 {isEn
                   ? "This RSVP link appears to be invalid or expired. Please contact your event host or Ontor coordinator for an updated invitation link."
                   : "এই আরএসভিপি লিংকটি সঠিক নয় অথবা মেয়াদ শেষ হয়ে গেছে। নতুন লিংকের জন্য অনুগ্রহ করে আয়োজক বা অন্তর সমন্বয়কারীর সাথে যোগাযোগ করুন।"}
               </p>
               <div className="pt-2">
-                <Link href="/" className="btn-outline-navy text-xs">
-                  {isEn ? "Visit Ontor Events" : "অন্তর ইভেন্টস হোমপেজ"}
+                <Link href="/" className="btn-outline-navy">
+                  {isEn ? "VISIT ONTOR EVENTS" : "অন্তর ইভেন্টস হোমপেজ"}
                 </Link>
               </div>
             </div>
           ) : loadError || !rsvpData ? (
             <div className="space-y-4 py-10 text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-notice-bg text-notice-text">
-                <AlertCircle className="h-6 w-6" />
-              </div>
-              <p className="text-sm font-medium text-navy">
+              <AlertCircle className="mx-auto h-9 w-9 text-[#D2942D]" />
+              <p className="ontor-p-sm text-[#27221A]">
                 {loadError ||
                   (isEn
                     ? "Could not load invitation."
@@ -323,56 +318,54 @@ export function PublicRsvpCard({ token }: PublicRsvpCardProps) {
               <button
                 type="button"
                 onClick={() => void loadInvitation()}
-                className="btn-gold text-xs"
+                className="btn-gold"
               >
-                {isEn ? "Try Again" : "আবার চেষ্টা করুন"}
+                {isEn ? "TRY AGAIN" : "আবার চেষ্টা করুন"}
               </button>
             </div>
           ) : (
             <div className="space-y-6">
               {/* Guest Greeting & Event Details */}
-              <div className="rounded-2xl border border-card-border bg-ivory/75 p-5 space-y-4">
+              <div className="border border-[#27221A]/20 bg-[#F3EDE2] p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-teal">
-                      {isEn ? "Warmly Invited" : "সাদর আমন্ত্রণ"}
+                    <p className="ontor-h6 text-[#D2942D]">
+                      {isEn ? "WARMLY INVITED" : "সাদর আমন্ত্রণ"}
                     </p>
-                    <h2 className="mt-0.5 text-xl font-bold text-navy">
+                    <h2 className="mt-1 ontor-h3 text-[#27221A]">
                       {rsvpData.guest.fullName}
                     </h2>
                   </div>
                   {rsvpData.guest.tableNo && (
-                    <span className="rounded-full border border-gold/60 bg-notice-bg px-3 py-1 text-xs font-semibold text-notice-text">
-                      {isEn ? "Table" : "টেবিল"}: {rsvpData.guest.tableNo}
+                    <span className="bg-[#27221A] text-[#FCF6EC] px-3 py-1 ontor-h6">
+                      {isEn ? "TABLE" : "টেবিল"}: {rsvpData.guest.tableNo}
                     </span>
                   )}
                 </div>
 
-                <div className="grid gap-2.5 text-xs text-navy/80 sm:grid-cols-2">
+                <div className="grid gap-2.5 text-xs text-[#27221A]/85 sm:grid-cols-2 border-t border-[#27221A]/15 pt-4">
                   {rsvpData.eventDate && (
                     <div className="flex items-center gap-2">
-                      <Calendar className="h-4 w-4 shrink-0 text-teal" />
-                      <span>
-                        {formatEventDate(rsvpData.eventDate, locale)}
-                      </span>
+                      <Calendar className="h-4 w-4 shrink-0 text-[#D2942D]" />
+                      <span>{formatEventDate(rsvpData.eventDate, locale)}</span>
                     </div>
                   )}
                   {rsvpData.eventTimeSlot && (
                     <div className="flex items-center gap-2">
-                      <Clock className="h-4 w-4 shrink-0 text-teal" />
+                      <Clock className="h-4 w-4 shrink-0 text-[#D2942D]" />
                       <span>{rsvpData.eventTimeSlot}</span>
                     </div>
                   )}
                   {rsvpData.venueName && (
                     <div className="flex items-center gap-2 sm:col-span-2">
-                      <MapPin className="h-4 w-4 shrink-0 text-teal" />
-                      <span className="font-medium text-navy">
+                      <MapPin className="h-4 w-4 shrink-0 text-[#D2942D]" />
+                      <span className="font-semibold text-[#27221A]">
                         {rsvpData.venueName}
                       </span>
                     </div>
                   )}
                   <div className="flex items-center gap-2">
-                    <Users className="h-4 w-4 shrink-0 text-teal" />
+                    <Users className="h-4 w-4 shrink-0 text-[#D2942D]" />
                     <span>
                       {isEn
                         ? `Expected Gathering: ${rsvpData.confirmedGuests} guests`
@@ -380,10 +373,10 @@ export function PublicRsvpCard({ token }: PublicRsvpCardProps) {
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-gold-dark" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#D2942D]" />
                     <span>
                       {isEn ? "Current Status:" : "বর্তমান অবস্থা:"}{" "}
-                      <strong className="text-navy">
+                      <strong className="text-[#27221A]">
                         {getStatusLabel(rsvpData.guest.rsvpStatus)}
                       </strong>
                     </span>
@@ -392,17 +385,17 @@ export function PublicRsvpCard({ token }: PublicRsvpCardProps) {
               </div>
 
               {submitted ? (
-                <div className="rounded-2xl border border-teal/30 bg-teal/5 p-6 text-center space-y-4">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-teal text-white">
+                <div className="border border-[#27221A] bg-[#F3EDE2] p-6 text-center space-y-5">
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#27221A] text-[#D2942D]">
                     <CheckCircle2 className="h-6 w-6" />
                   </div>
                   <div className="space-y-1.5">
-                    <h3 className="text-lg font-bold text-navy">
+                    <h3 className="ontor-h4 text-[#27221A]">
                       {isEn
                         ? "Thank you! Your RSVP is recorded."
                         : "ধন্যবাদ! আপনার আরএসভিপি সংরক্ষিত হয়েছে।"}
                     </h3>
-                    <p className="text-sm text-navy/75">
+                    <p className="ontor-p-sm text-[#27221A]/75">
                       {selectedStatus === "ATTENDING"
                         ? isEn
                           ? "We look forward to welcoming you."
@@ -417,21 +410,21 @@ export function PublicRsvpCard({ token }: PublicRsvpCardProps) {
                     </p>
                   </div>
 
-                  <div className="mx-auto max-w-sm rounded-xl border border-card-border bg-white p-3.5 text-left text-xs space-y-1.5">
+                  <div className="mx-auto max-w-sm border border-[#27221A]/20 bg-[#FCF6EC] p-4 text-left text-xs space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-navy/65">
-                        {isEn ? "Response" : "আপনার উত্তর"}
+                      <span className="ontor-h6 text-[#27221A]/60">
+                        {isEn ? "RESPONSE" : "আপনার উত্তর"}
                       </span>
-                      <span className="font-bold text-teal">
+                      <span className="font-bold text-[#27221A]">
                         {getStatusLabel(rsvpData.guest.rsvpStatus)}
                       </span>
                     </div>
                     {rsvpData.guest.dietaryNotes && (
-                      <div className="flex items-start justify-between gap-3 border-t border-card-border pt-1.5">
-                        <span className="text-navy/65">
-                          {isEn ? "Dietary Note" : "খাবারের নোট"}
+                      <div className="flex items-start justify-between gap-3 border-t border-[#27221A]/15 pt-2">
+                        <span className="ontor-h6 text-[#27221A]/60">
+                          {isEn ? "DIETARY NOTE" : "খাবারের নোট"}
                         </span>
-                        <span className="text-right font-medium text-navy">
+                        <span className="text-right font-medium text-[#27221A]">
                           {rsvpData.guest.dietaryNotes}
                         </span>
                       </div>
@@ -441,20 +434,20 @@ export function PublicRsvpCard({ token }: PublicRsvpCardProps) {
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="btn-outline-navy text-xs"
+                    className="btn-outline-navy"
                   >
-                    {isEn ? "Update My Response" : "উত্তর পরিবর্তন করুন"}
+                    {isEn ? "UPDATE MY RESPONSE" : "উত্তর পরিবর্তন করুন"}
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="space-y-2.5">
-                    <label className="block text-sm font-bold text-navy">
+                    <label className="block ontor-h5 text-[#27221A]">
                       {isEn
-                        ? "Will you be joining us?"
+                        ? "WILL YOU BE JOINING US?"
                         : "আপনি কি অনুষ্ঠানে উপস্থিত থাকতে পারবেন?"}
                     </label>
-                    <div className="grid gap-3 sm:grid-cols-3">
+                    <div className="grid sm:grid-cols-3 border-t border-l border-[#27221A]/20">
                       {statusChoices.map((choice) => {
                         const Icon = choice.icon;
                         const active = selectedStatus === choice.value;
@@ -464,17 +457,25 @@ export function PublicRsvpCard({ token }: PublicRsvpCardProps) {
                             type="button"
                             onClick={() => setSelectedStatus(choice.value)}
                             aria-pressed={active}
-                            className={`flex flex-col items-start gap-1.5 rounded-2xl border p-4 text-left transition cursor-pointer ${
+                            className={`flex flex-col items-start gap-2 border-r border-b border-[#27221A]/20 p-4 text-left transition-colors cursor-pointer ${
                               active
-                                ? choice.activeClass
-                                : "border-card-border bg-white hover:border-navy/40"
+                                ? "bg-[#27221A] text-[#FCF6EC]"
+                                : "bg-[#FCF6EC] text-[#27221A] hover:bg-[#F3EDE2]"
                             }`}
                           >
-                            <Icon className={`h-5 w-5 ${choice.iconClass}`} />
-                            <span className="text-sm font-bold text-navy">
+                            <Icon
+                              className={`h-5 w-5 ${
+                                active ? "text-[#D2942D]" : "text-[#27221A]/65"
+                              }`}
+                            />
+                            <span className="text-sm font-bold">
                               {isEn ? choice.titleEn : choice.titleBn}
                             </span>
-                            <span className="text-[11px] leading-snug text-navy/65">
+                            <span
+                              className={`text-[11px] leading-snug ${
+                                active ? "text-[#FCF6EC]/75" : "text-[#27221A]/65"
+                              }`}
+                            >
                               {isEn ? choice.descEn : choice.descBn}
                             </span>
                           </button>
@@ -486,12 +487,12 @@ export function PublicRsvpCard({ token }: PublicRsvpCardProps) {
                   <div className="space-y-2">
                     <label
                       htmlFor="rsvp-dietary-notes"
-                      className="flex items-center gap-1.5 text-sm font-bold text-navy"
+                      className="flex items-center gap-1.5 ontor-h6 text-[#27221A]/75"
                     >
-                      <Utensils className="h-4 w-4 text-teal" />
+                      <Utensils className="h-3.5 w-3.5 text-[#D2942D]" />
                       <span>
                         {isEn
-                          ? "Dietary Preferences or Notes (Optional)"
+                          ? "DIETARY PREFERENCES OR NOTES (OPTIONAL)"
                           : "খাবারের বিশেষ পছন্দ বা নোট (ঐচ্ছিক)"}
                       </span>
                     </label>
@@ -506,15 +507,15 @@ export function PublicRsvpCard({ token }: PublicRsvpCardProps) {
                           ? "e.g. Vegetarian, No Beef, Diabetic-friendly dessert, Allergy notes"
                           : "যেমন: নিরামিষ, চিনিমুক্ত মিষ্টান্ন, খাবারে অ্যালার্জি ইত্যাদি"
                       }
-                      className="w-full rounded-xl border border-card-border bg-white px-3.5 py-2.5 text-sm text-navy placeholder:text-navy/40 focus:border-teal focus:outline-none"
+                      className="w-full border border-[#27221A]/25 bg-transparent px-3.5 py-2.5 text-sm text-[#27221A] placeholder:text-[#27221A]/40 focus:border-[#27221A] focus:outline-none"
                     />
-                    <p className="text-right text-[11px] text-navy/50">
+                    <p className="text-right ontor-h6 text-[#27221A]/50">
                       {dietaryNotes.length}/300
                     </p>
                   </div>
 
                   {submitError && (
-                    <div className="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800">
+                    <div className="flex items-center gap-2 border border-rose-700/40 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-950">
                       <AlertCircle className="h-4 w-4 shrink-0" />
                       <span>{submitError}</span>
                     </div>
@@ -523,20 +524,19 @@ export function PublicRsvpCard({ token }: PublicRsvpCardProps) {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="btn-gold w-full py-3 text-sm disabled:opacity-60"
+                    className="ontor-rect-btn ontor-rect-btn--solid-dark w-full disabled:opacity-60"
                   >
-                    {submitting ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        <span>
-                          {isEn ? "Saving Response..." : "সংরক্ষণ করা হচ্ছে..."}
-                        </span>
-                      </>
-                    ) : (
-                      <span>
-                        {isEn ? "Confirm RSVP" : "আরএসভিপি নিশ্চিত করুন"}
-                      </span>
-                    )}
+                    <span className="inline-flex items-center gap-2">
+                      {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
+                      {submitting
+                        ? isEn
+                          ? "SAVING RESPONSE..."
+                          : "সংরক্ষণ করা হচ্ছে..."
+                        : isEn
+                          ? "CONFIRM RSVP"
+                          : "আরএসভিপি নিশ্চিত করুন"}
+                    </span>
+                    <ArrowRight className="h-4 w-4" />
                   </button>
                 </form>
               )}
@@ -545,9 +545,9 @@ export function PublicRsvpCard({ token }: PublicRsvpCardProps) {
         </div>
       </div>
 
-      <p className="mt-4 text-center text-xs text-navy/55">
+      <p className="mt-5 text-center ontor-h6 text-[#27221A]/55">
         {isEn
-          ? "Managed by Ontor Event Management, Dhaka"
+          ? "MANAGED BY ONTOR EVENT MANAGEMENT, DHAKA"
           : "পরিচালনায়: অন্তর ইভেন্ট ম্যানেজমেন্ট, ঢাকা"}
       </p>
     </div>

@@ -26,22 +26,22 @@ export default async function SandboxCheckoutPage(props: {
 
   if (!summary) {
     return (
-      <div className="min-h-[70vh] bg-ivory py-16">
+      <div className="min-h-[70vh] bg-[#FCF6EC] py-16">
         <div className="section-container max-w-lg">
-          <div className="rounded-2xl border border-card-border bg-white p-8 text-center shadow-sm space-y-4">
-            <AlertCircle className="mx-auto h-10 w-10 text-rose-600" />
-            <h1 className="text-xl font-bold text-navy">
+          <div className="border border-[#27221A]/25 bg-[#F3EDE2] p-8 text-center space-y-4">
+            <AlertCircle className="mx-auto h-9 w-9 text-rose-700" />
+            <h1 className="ontor-h4 text-[#27221A]">
               Sandbox Transaction Not Found
             </h1>
-            <p className="text-xs text-navy/70">
+            <p className="text-xs text-[#27221A]/75">
               No pending online payment was found for reference{" "}
-              <span className="font-mono font-semibold text-navy">
+              <span className="font-mono font-semibold text-[#27221A]">
                 {decodedTxId}
               </span>
               . Start a new checkout from your My Events Portal.
             </p>
             <div className="pt-2">
-              <Link href="/my" className="btn-gold text-xs py-2.5 px-5">
+              <Link href="/my" className="btn-gold py-2.5 px-5">
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Return to /my
               </Link>

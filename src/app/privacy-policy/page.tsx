@@ -76,34 +76,33 @@ export default function PrivacyPolicyPage() {
   ];
 
   return (
-    <div className="bg-ivory py-14 md:py-20">
-      <div className="section-container max-w-4xl space-y-8">
-        <div className="rounded-2xl bg-navy text-white p-8 md:p-10 space-y-4 shadow-lg">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-gold">
+    <div className="bg-[#FCF6EC] text-[#27221A]">
+      <section className="bg-[#27221A] text-[#FCF6EC] border-b border-[#FCF6EC]/15">
+        <div className="section-container max-w-4xl py-14 md:py-20 space-y-4">
+          <span className="inline-flex items-center gap-2 border border-[#D2942D]/50 px-3 py-1 ontor-h6 text-[#D2942D]">
             <Shield className="h-3.5 w-3.5" />
-            {isEn ? "Legal & Compliance · Updated December 2026" : "আইন ও নীতিমালা · সর্বশেষ হালনাগাদ ডিসেম্বর ২০২৬"}
-          </div>
-          <h1 className="heading-lg font-bold text-white">
+            {isEn ? "LEGAL & COMPLIANCE · UPDATED DECEMBER 2026" : "আইন ও নীতিমালা · সর্বশেষ হালনাগাদ ডিসেম্বর ২০২৬"}
+          </span>
+          <h1 className="ontor-h1 text-[#FCF6EC]">
             {isEn ? "Privacy Policy" : "গোপনীয়তা নীতি (Privacy Policy)"}
           </h1>
-          <p className="text-sm md:text-base text-white/80 leading-relaxed max-w-2xl">
+          <p className="ontor-p text-[#FCF6EC]/80 max-w-2xl">
             {isEn
               ? "How Ontor Event Management Bangladesh collects, uses, safeguards, and retains personal data across our website, Event Design Studio, Client Portal, and Vendor Portal."
               : "অন্তর ইভেন্ট ম্যানেজমেন্ট বাংলাদেশ কীভাবে আমাদের ওয়েবসাইট, ইভেন্ট ডিজাইন স্টুডিও, ক্লায়েন্ট পোর্টাল ও ভেন্ডর পোর্টালে আপনার ব্যক্তিগত তথ্য সংগ্রহ ও সুরক্ষিত রাখে।"}
           </p>
         </div>
+      </section>
 
-        <div className="space-y-6">
+      <div className="section-container max-w-4xl py-14 space-y-8">
+        <div className="border-t border-[#27221A]/20 divide-y divide-[#27221A]/20">
           {sections.map((section) => (
-            <section
-              key={section.title}
-              className="rounded-2xl border border-card-border bg-white p-6 md:p-8 shadow-xs space-y-3"
-            >
-              <h2 className="text-lg md:text-xl font-bold text-navy flex items-center gap-2">
-                <Lock className="h-4 w-4 text-teal shrink-0" />
+            <section key={section.title} className="py-8 space-y-4">
+              <h2 className="ontor-h4 text-[#27221A] flex items-center gap-2.5">
+                <Lock className="h-4 w-4 text-[#D2942D] shrink-0" />
                 {section.title}
               </h2>
-              <ul className="space-y-2.5 text-sm text-navy/80 leading-relaxed list-disc pl-5">
+              <ul className="space-y-2.5 text-sm text-[#27221A]/80 leading-relaxed list-disc pl-5">
                 {section.items.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
@@ -112,28 +111,28 @@ export default function PrivacyPolicyPage() {
           ))}
         </div>
 
-        <div className="rounded-2xl border border-card-border bg-white p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <h3 className="text-base font-bold text-navy">
-              {isEn ? "Privacy Desk Contact" : "গোপনীয়তা ডেস্ক যোগাযোগ"}
+        <div className="border border-[#27221A]/20 bg-[#F3EDE2] p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <h3 className="ontor-h5 text-[#27221A]">
+              {isEn ? "PRIVACY DESK CONTACT" : "গোপনীয়তা ডেস্ক যোগাযোগ"}
             </h3>
-            <p className="text-xs sm:text-sm text-navy/75 flex items-center gap-2">
-              <Mail className="h-4 w-4 text-teal shrink-0" />
-              <a href={`mailto:${SITE_BRAND.email}`} className="font-semibold text-teal hover:underline">
+            <p className="text-xs sm:text-sm text-[#27221A]/80 flex items-center gap-2">
+              <Mail className="h-4 w-4 text-[#D2942D] shrink-0" />
+              <a href={`mailto:${SITE_BRAND.email}`} className="font-semibold text-[#27221A] hover:text-[#D2942D]">
                 {SITE_BRAND.email}
               </a>
             </p>
-            <p className="text-xs sm:text-sm text-navy/75 flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-teal shrink-0" />
+            <p className="text-xs sm:text-sm text-[#27221A]/80 flex items-center gap-2">
+              <MapPin className="h-4 w-4 text-[#D2942D] shrink-0" />
               <span>{SITE_BRAND.address[locale]}</span>
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/cookie-policy" className="btn-outline-navy text-xs">
-              {isEn ? "Cookie Policy" : "কুকি নীতি"}
+          <div className="flex flex-wrap gap-2.5">
+            <Link href="/cookie-policy" className="btn-outline-navy">
+              {isEn ? "COOKIE POLICY" : "কুকি নীতি"}
             </Link>
-            <Link href="/terms" className="btn-gold text-xs">
-              {isEn ? "Terms & Conditions" : "শর্তাবলি"}
+            <Link href="/terms" className="btn-gold">
+              {isEn ? "TERMS & CONDITIONS" : "শর্তাবলি"}
             </Link>
           </div>
         </div>

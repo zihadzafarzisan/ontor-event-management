@@ -76,39 +76,38 @@ export default function TermsPage() {
   ];
 
   return (
-    <div className="bg-ivory py-14 md:py-20">
-      <div className="section-container max-w-4xl space-y-8">
-        <div className="rounded-2xl bg-navy text-white p-8 md:p-10 space-y-4 shadow-lg">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-gold">
+    <div className="bg-[#FCF6EC] text-[#27221A]">
+      <section className="bg-[#27221A] text-[#FCF6EC] border-b border-[#FCF6EC]/15">
+        <div className="section-container max-w-4xl py-14 md:py-20 space-y-4">
+          <span className="inline-flex items-center gap-2 border border-[#D2942D]/50 px-3 py-1 ontor-h6 text-[#D2942D]">
             <Scale className="h-3.5 w-3.5" />
-            {isEn ? "Governing Law: Bangladesh · Updated December 2026" : "প্রযোজ্য আইন: বাংলাদেশ · সর্বশেষ হালনাগাদ ডিসেম্বর ২০২৬"}
-          </div>
-          <h1 className="heading-lg font-bold text-white">
+            {isEn ? "GOVERNING LAW: BANGLADESH · UPDATED DECEMBER 2026" : "প্রযোজ্য আইন: বাংলাদেশ · সর্বশেষ হালনাগাদ ডিসেম্বর ২০২৬"}
+          </span>
+          <h1 className="ontor-h1 text-[#FCF6EC]">
             {isEn ? "Terms and Conditions" : "শর্তাবলি (Terms & Conditions)"}
           </h1>
-          <p className="text-sm md:text-base text-white/80 leading-relaxed max-w-2xl">
+          <p className="ontor-p text-[#FCF6EC]/80 max-w-2xl">
             {isEn
               ? "Please read these terms carefully before submitting an event enquiry, approving a BDT quotation, or using the Ontor Event Management Client Portal."
               : "অনুসন্ধান পাঠানোর, BDT কোটেশন অনুমোদনের বা ক্লায়েন্ট পোর্টাল ব্যবহারের আগে অনুগ্রহ করে নিচের শর্তাবলি মনোযোগ দিয়ে পড়ুন।"}
           </p>
         </div>
+      </section>
 
-        <div className="rounded-xl border border-gold/50 bg-notice-bg text-notice-text p-4 flex items-start gap-3 text-sm font-medium">
-          <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5 text-gold-dark" />
+      <div className="section-container max-w-4xl py-14 space-y-8">
+        <div className="border border-[#D2942D]/60 bg-[#F3EDE2] text-[#27221A] p-5 flex items-start gap-3 text-sm font-medium">
+          <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5 text-[#D2942D]" />
           <span>{UI_COPY.noticeBanner[locale]}</span>
         </div>
 
-        <div className="space-y-6">
+        <div className="border-t border-[#27221A]/20 divide-y divide-[#27221A]/20">
           {sections.map((section) => (
-            <section
-              key={section.title}
-              className="rounded-2xl border border-card-border bg-white p-6 md:p-8 shadow-xs space-y-3"
-            >
-              <h2 className="text-lg md:text-xl font-bold text-navy flex items-center gap-2">
-                <FileText className="h-4 w-4 text-teal shrink-0" />
+            <section key={section.title} className="py-8 space-y-3">
+              <h2 className="ontor-h4 text-[#27221A] flex items-center gap-2.5">
+                <FileText className="h-4 w-4 text-[#D2942D] shrink-0" />
                 {section.title}
               </h2>
-              <div className="space-y-2.5 text-sm text-navy/80 leading-relaxed">
+              <div className="space-y-2.5 text-sm text-[#27221A]/80 leading-relaxed">
                 {section.body.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
@@ -117,17 +116,19 @@ export default function TermsPage() {
           ))}
         </div>
 
-        <div className="rounded-2xl border border-card-border bg-white p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="text-sm text-navy/80 space-y-1">
-            <p className="font-bold text-navy">{SITE_BRAND.legalName}</p>
-            <p>{SITE_BRAND.address[locale]} · {SITE_BRAND.email}</p>
+        <div className="border border-[#27221A]/20 bg-[#F3EDE2] p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="text-sm text-[#27221A]/80 space-y-1">
+            <p className="font-bold text-[#27221A]">{SITE_BRAND.legalName}</p>
+            <p>
+              {SITE_BRAND.address[locale]} · {SITE_BRAND.email}
+            </p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/cancellation-policy" className="btn-outline-navy text-xs">
-              {isEn ? "Cancellation & Refund Policy" : "বাতিল ও রিফান্ড নীতি"}
+          <div className="flex flex-wrap gap-2.5">
+            <Link href="/cancellation-policy" className="btn-outline-navy">
+              {isEn ? "CANCELLATION POLICY" : "বাতিল ও রিফান্ড নীতি"}
             </Link>
-            <Link href="/privacy-policy" className="btn-gold text-xs">
-              {isEn ? "Privacy Policy" : "গোপনীয়তা নীতি"}
+            <Link href="/privacy-policy" className="btn-gold">
+              {isEn ? "PRIVACY POLICY" : "গোপনীয়তা নীতি"}
             </Link>
           </div>
         </div>
