@@ -21,6 +21,7 @@ export interface FeatureFlags {
   onlinePayments: boolean;
   bookingMessages: boolean;
   adminCmsAndAudit: boolean;
+  fitosaunaClone: boolean;
 }
 
 export type FeatureKey = keyof FeatureFlags;
@@ -52,4 +53,5 @@ export const FEATURES: FeatureFlags = {
   onlinePayments: true,
   bookingMessages: true,
   adminCmsAndAudit: true,
+  fitosaunaClone: true,
 };

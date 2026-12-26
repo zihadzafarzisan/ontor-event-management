@@ -40,6 +40,7 @@ All 9 homepage sections are composed in `src/components/HomeClient.tsx` and guar
 | **FAQ Page** | Always on | `src/app/faq/page.tsx`, `src/data/faqs.ts` | None | None |
 | **Legal & Policy Pages** | Always on | `src/app/privacy-policy/page.tsx`, `src/app/terms/page.tsx`, `src/app/cookie-policy/page.tsx`, `src/app/cancellation-policy/page.tsx` | None | None |
 | **SEO, Sitemap & Health Check** | Always on | `src/app/layout.tsx`, `src/app/sitemap.ts`, `src/app/robots.ts`, `public/llms.txt` | `GET /api/v1/health` | `src/server/repositories/health.repo.ts` |
+| **Fitosauna Standalone UI/UX Clone (`/fitosauna`)** | `FEATURES.fitosaunaClone` | `src/app/fitosauna/layout.tsx`, `src/app/fitosauna/page.tsx`, `src/features/fitosauna/*`, `public/fitosauna/*` | None (frontend showcase) | None |
 
 ---
 
