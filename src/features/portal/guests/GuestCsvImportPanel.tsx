@@ -148,17 +148,17 @@ export function GuestCsvImportPanel({
   return (
     <form
       onSubmit={handleBulkImport}
-      className="rounded-2xl border-2 border-teal/30 bg-white p-5 shadow-sm space-y-4"
+      className="border border-[#27221A] bg-[#FCF6EC] p-5 space-y-4"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="text-sm font-bold text-navy flex items-center gap-2">
-            <Upload className="h-4 w-4 text-teal" />
+          <h3 className="ontor-h5 text-[#27221A] flex items-center gap-2">
+            <Upload className="h-4 w-4 text-[#D2942D]" />
             {isEn
-              ? "Bulk Import Guests via CSV (Up to 2,000 rows)"
+              ? "BULK IMPORT GUESTS VIA CSV (UP TO 2,000 ROWS)"
               : "সিএসভি দিয়ে একসাথে অতিথি ইমপোর্ট (সর্বোচ্চ ২,০০০ সারি)"}
           </h3>
-          <p className="mt-0.5 text-xs text-navy/65">
+          <p className="mt-1 text-xs text-[#27221A]/70">
             {isEn
               ? "Upload a .csv file or paste CSV rows below. Supported headers: fullName, phone, email, whatsapp, tableNo, dietaryNotes, rsvpStatus."
               : "একটি .csv ফাইল আপলোড করুন অথবা নিচে পেস্ট করুন। কলাম: fullName, phone, email, whatsapp, tableNo, dietaryNotes, rsvpStatus।"}
@@ -169,15 +169,15 @@ export function GuestCsvImportPanel({
           <button
             type="button"
             onClick={handleDownloadSampleCsv}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-card-border bg-ivory px-3 py-1.5 text-xs font-semibold text-navy transition hover:border-teal hover:text-teal cursor-pointer"
+            className="inline-flex items-center gap-1.5 border border-[#27221A]/25 bg-[#F3EDE2] px-3 py-1.5 ontor-h6 text-[#27221A] hover:bg-[#27221A] hover:text-[#FCF6EC] transition-colors cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" />
-            <span>{isEn ? "Sample CSV" : "নমুনা সিএসভি"}</span>
+            <span>{isEn ? "SAMPLE CSV" : "নমুনা সিএসভি"}</span>
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-navy/50 hover:bg-ivory hover:text-navy cursor-pointer"
+            className="border border-[#27221A]/25 p-1.5 text-[#27221A]/70 hover:bg-[#27221A] hover:text-[#FCF6EC] cursor-pointer"
             aria-label={isEn ? "Close import panel" : "বন্ধ করুন"}
           >
             <X className="h-4 w-4" />
@@ -186,9 +186,9 @@ export function GuestCsvImportPanel({
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <label className="inline-flex items-center gap-2 rounded-lg border border-dashed border-teal/50 bg-ivory/70 px-3.5 py-2 text-xs font-semibold text-navy hover:bg-ivory cursor-pointer">
-          <Upload className="h-3.5 w-3.5 text-teal" />
-          <span>{isEn ? "Choose .csv File" : ".csv ফাইল নির্বাচন করুন"}</span>
+        <label className="inline-flex items-center gap-2 border border-dashed border-[#27221A]/40 bg-[#F3EDE2] px-4 py-2 ontor-h6 text-[#27221A] hover:border-[#27221A] cursor-pointer">
+          <Upload className="h-3.5 w-3.5 text-[#D2942D]" />
+          <span>{isEn ? "CHOOSE .CSV FILE" : ".csv ফাইল নির্বাচন করুন"}</span>
           <input
             ref={fileInputRef}
             type="file"
@@ -198,7 +198,7 @@ export function GuestCsvImportPanel({
           />
         </label>
         {csvFileName && (
-          <span className="text-xs font-medium text-teal">{csvFileName}</span>
+          <span className="text-xs font-semibold text-[#D2942D]">{csvFileName}</span>
         )}
       </div>
 
@@ -207,17 +207,17 @@ export function GuestCsvImportPanel({
         value={csvText}
         onChange={(e) => setCsvText(e.target.value)}
         placeholder={SAMPLE_CSV_CONTENT}
-        className="w-full rounded-xl border border-card-border bg-ivory/40 px-3.5 py-2.5 font-mono text-xs text-navy placeholder:text-navy/40 focus:border-teal focus:bg-white focus:outline-none"
+        className="w-full border border-[#27221A]/25 bg-[#F3EDE2]/50 px-3.5 py-2.5 font-mono text-xs text-[#27221A] placeholder:text-[#27221A]/40 focus:border-[#27221A] focus:bg-[#FCF6EC] focus:outline-none"
       />
 
       {importSummary && (
-        <div className="rounded-xl border border-card-border bg-ivory/70 p-3.5 text-xs space-y-2">
-          <p className="font-semibold text-navy">
+        <div className="border border-[#27221A]/20 bg-[#F3EDE2] p-3.5 text-xs space-y-2">
+          <p className="font-semibold text-[#27221A]">
             {isEn
               ? `Imported ${importSummary.importedCount} guest(s).`
               : `${importSummary.importedCount} জন অতিথি ইমপোর্ট হয়েছে।`}
             {importSummary.truncated && (
-              <span className="ml-2 text-amber-800">
+              <span className="ml-2 text-[#B37D23]">
                 {isEn
                   ? "(Input exceeded 2,000 rows and was truncated.)"
                   : "(২,০০০ সারির বেশি হওয়ায় বাকিগুলো বাদ পড়েছে।)"}
@@ -252,14 +252,14 @@ export function GuestCsvImportPanel({
             setImportSummary(null);
             if (fileInputRef.current) fileInputRef.current.value = "";
           }}
-          className="rounded-lg border border-card-border px-3.5 py-2 text-xs font-semibold text-navy/70 hover:text-navy cursor-pointer"
+          className="btn-outline-navy py-2 px-3.5"
         >
-          {isEn ? "Clear" : "মুছুন"}
+          {isEn ? "CLEAR" : "মুছুন"}
         </button>
         <button
           type="submit"
           disabled={importingCsv || !csvText.trim()}
-          className="btn-gold py-2 px-5 text-xs disabled:opacity-60"
+          className="btn-gold py-2 px-5 disabled:opacity-60"
         >
           {importingCsv ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -269,10 +269,10 @@ export function GuestCsvImportPanel({
           <span>
             {importingCsv
               ? isEn
-                ? "Importing..."
+                ? "IMPORTING..."
                 : "ইমপোর্ট হচ্ছে..."
               : isEn
-                ? "Import Guests"
+                ? "IMPORT GUESTS"
                 : "অতিথি ইমপোর্ট করুন"}
           </span>
         </button>

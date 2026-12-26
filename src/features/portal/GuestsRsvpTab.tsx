@@ -35,7 +35,6 @@ export function GuestsRsvpTab({
 }: GuestsRsvpTabProps) {
   const isEn = locale === "en";
   const typedGuests = guests as GuestRowRecord[];
-
   const [showImportDrawer, setShowImportDrawer] = useState(false);
 
   const selectedBooking = useMemo(
@@ -62,13 +61,16 @@ export function GuestsRsvpTab({
   }, [typedGuests]);
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="space-y-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between border-b border-[#27221A]/20 pb-5">
         <div>
-          <h2 className="text-xl font-bold text-navy">
+          <span className="ontor-eyebrow text-[#D2942D] block mb-1.5">
+            {isEn ? "ATTENDANCE & CHECK-IN" : "অতিথি ও আরএসভিপি"}
+          </span>
+          <h2 className="ontor-h3 text-[#27221A]">
             {isEn ? "Guest & RSVP Manager" : "অতিথি ও আরএসভিপি ব্যবস্থাপনা"}
           </h2>
-          <p className="text-xs text-navy/70">
+          <p className="ontor-p-sm text-[#27221A]/70 mt-1">
             {isEn
               ? "Import guests in bulk, share personal RSVP links, track attendance, and check guests in at the door."
               : "একসাথে সিএসভি ইমপোর্ট করুন, ব্যক্তিগত আরএসভিপি লিংক পাঠান এবং অতিথিদের উপস্থিতি ও চেক-ইন পরিচালনা করুন।"}
@@ -76,14 +78,14 @@ export function GuestsRsvpTab({
         </div>
 
         {bookings.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2">
-            <label className="text-xs font-semibold text-navy">
-              {isEn ? "Booking:" : "বুকিং:"}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <label className="ontor-h6 text-[#27221A]/70">
+              {isEn ? "BOOKING:" : "বুকিং:"}
             </label>
             <select
               value={selectedBookingId}
               onChange={(e) => onSelectBooking(e.target.value)}
-              className="rounded-lg border border-card-border bg-white px-3 py-2 text-xs font-semibold text-navy focus:border-teal focus:outline-none"
+              className="border border-[#27221A]/25 bg-[#FCF6EC] px-3 py-2 text-xs font-semibold text-[#27221A] focus:border-[#27221A] focus:outline-none"
             >
               {bookings.map((b) => (
                 <option key={b.id} value={b.id}>
@@ -95,28 +97,28 @@ export function GuestsRsvpTab({
             <button
               type="button"
               onClick={() => setShowImportDrawer((prev) => !prev)}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 border px-3.5 py-2 ontor-h6 transition-colors cursor-pointer ${
                 showImportDrawer
-                  ? "border-navy bg-navy text-white"
-                  : "border-teal bg-teal/10 text-teal hover:bg-teal hover:text-white"
+                  ? "border-[#27221A] bg-[#27221A] text-[#FCF6EC]"
+                  : "border-[#27221A]/30 bg-[#F3EDE2] text-[#27221A] hover:bg-[#27221A] hover:text-[#FCF6EC]"
               }`}
             >
               <FileSpreadsheet className="h-3.5 w-3.5" />
-              <span>{isEn ? "Bulk CSV Import" : "সিএসভি বাল্ক ইমপোর্ট"}</span>
+              <span>{isEn ? "BULK CSV IMPORT" : "সিএসভি বাল্ক ইমপোর্ট"}</span>
             </button>
           </div>
         )}
       </div>
 
       {bookings.length === 0 ? (
-        <div className="rounded-2xl border border-card-border bg-white p-10 text-center space-y-2">
-          <Users className="mx-auto h-10 w-10 text-navy/30" />
-          <h3 className="text-base font-bold text-navy">
+        <div className="border border-[#27221A]/20 bg-[#F3EDE2] p-12 text-center space-y-2.5">
+          <Users className="mx-auto h-9 w-9 text-[#27221A]/30" />
+          <h3 className="ontor-h4 text-[#27221A]">
             {isEn
               ? "Create a booking to manage guests"
               : "অতিথি তালিকা পরিচালনার জন্য একটি বুকিং প্রয়োজন"}
           </h3>
-          <p className="text-xs text-navy/70">
+          <p className="ontor-p-sm text-[#27221A]/70">
             {isEn
               ? "Once a quotation is approved, your booking will appear here for RSVP management."
               : "কোটেশন অনুমোদনের পর বুকিং তৈরি হলে এখান থেকে অতিথি যুক্ত করতে পারবেন।"}
@@ -124,46 +126,46 @@ export function GuestsRsvpTab({
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
-              <p className="text-xs font-semibold text-emerald-800">
-                {isEn ? "Attending" : "উপস্থিত থাকবেন"}
+          <div className="grid grid-cols-2 sm:grid-cols-5 border-t border-l border-[#27221A]/20">
+            <div className="border-r border-b border-[#27221A]/20 bg-[#FCF6EC] p-4">
+              <p className="ontor-h6 text-emerald-800">
+                {isEn ? "ATTENDING" : "উপস্থিত থাকবেন"}
               </p>
-              <p className="mt-1 text-2xl font-bold text-emerald-900">
+              <p className="mt-1.5 font-mono text-2xl font-bold text-[#27221A]">
                 {rsvpCounts.attending}
               </p>
             </div>
-            <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-4">
-              <p className="text-xs font-semibold text-sky-800">
-                {isEn ? "Invited" : "আমন্ত্রিত"}
+            <div className="border-r border-b border-[#27221A]/20 bg-[#FCF6EC] p-4">
+              <p className="ontor-h6 text-[#27221A]/60">
+                {isEn ? "INVITED" : "আমন্ত্রিত"}
               </p>
-              <p className="mt-1 text-2xl font-bold text-sky-900">
+              <p className="mt-1.5 font-mono text-2xl font-bold text-[#27221A]">
                 {rsvpCounts.invited}
               </p>
             </div>
-            <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4">
-              <p className="text-xs font-semibold text-amber-800">
-                {isEn ? "Maybe" : "সম্ভাব্য"}
+            <div className="border-r border-b border-[#27221A]/20 bg-[#FCF6EC] p-4">
+              <p className="ontor-h6 text-[#D2942D]">
+                {isEn ? "MAYBE" : "সম্ভাব্য"}
               </p>
-              <p className="mt-1 text-2xl font-bold text-amber-900">
+              <p className="mt-1.5 font-mono text-2xl font-bold text-[#27221A]">
                 {rsvpCounts.maybe}
               </p>
             </div>
-            <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-4">
-              <p className="text-xs font-semibold text-rose-800">
-                {isEn ? "Declined" : "অপারগ"}
+            <div className="border-r border-b border-[#27221A]/20 bg-[#FCF6EC] p-4">
+              <p className="ontor-h6 text-rose-800">
+                {isEn ? "DECLINED" : "অপারগ"}
               </p>
-              <p className="mt-1 text-2xl font-bold text-rose-900">
+              <p className="mt-1.5 font-mono text-2xl font-bold text-[#27221A]">
                 {rsvpCounts.declined}
               </p>
             </div>
-            <div className="col-span-2 rounded-xl border border-teal/30 bg-teal/10 p-4 sm:col-span-1">
-              <p className="text-xs font-semibold text-teal-dark">
-                {isEn ? "Checked In" : "চেক-ইন সম্পন্ন"}
+            <div className="col-span-2 sm:col-span-1 border-r border-b border-[#27221A]/20 bg-[#F3EDE2] p-4">
+              <p className="ontor-h6 text-[#27221A]">
+                {isEn ? "CHECKED IN" : "চেক-ইন সম্পন্ন"}
               </p>
-              <p className="mt-1 text-2xl font-bold text-navy">
+              <p className="mt-1.5 font-mono text-2xl font-bold text-[#27221A]">
                 {rsvpCounts.checkedIn}
-                <span className="ml-1 text-xs font-medium text-navy/55">
+                <span className="ml-1 text-xs font-medium text-[#27221A]/55">
                   / {typedGuests.length}
                 </span>
               </p>

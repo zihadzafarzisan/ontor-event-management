@@ -222,10 +222,10 @@ export function GuestRosterTable({
   };
 
   return (
-    <div className="rounded-2xl border border-card-border bg-white shadow-sm overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-card-border px-5 py-3.5">
-        <h3 className="text-sm font-bold text-navy">
-          {isEn ? "Guest Roster" : "অতিথি তালিকা"} ({filteredGuests.length})
+    <div className="border border-[#27221A]/25 bg-[#FCF6EC] overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#27221A]/20 bg-[#F3EDE2] px-5 py-4">
+        <h3 className="ontor-h5 text-[#27221A]">
+          {isEn ? "GUEST ROSTER" : "অতিথি তালিকা"} ({filteredGuests.length})
         </h3>
         <div className="flex flex-wrap gap-1.5">
           {["ALL", "ATTENDING", "INVITED", "MAYBE", "DECLINED"].map((st) => (
@@ -233,15 +233,15 @@ export function GuestRosterTable({
               key={st}
               type="button"
               onClick={() => setGuestFilter(st)}
-              className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer ${
+              className={`border px-2.5 py-1 ontor-h6 transition-colors cursor-pointer ${
                 guestFilter === st
-                  ? "bg-navy text-white"
-                  : "bg-ivory text-navy/70 hover:text-navy"
+                  ? "border-[#27221A] bg-[#27221A] text-[#FCF6EC]"
+                  : "border-[#27221A]/20 bg-[#FCF6EC] text-[#27221A]/75 hover:border-[#27221A]"
               }`}
             >
               {st === "ALL"
                 ? isEn
-                  ? "All"
+                  ? "ALL"
                   : "সব"
                 : formatStatusLabel(st)}
             </button>
@@ -250,12 +250,12 @@ export function GuestRosterTable({
       </div>
 
       {loadingGuests ? (
-        <div className="p-8 text-center text-xs text-navy/60 flex items-center justify-center gap-2">
-          <Loader2 className="h-4 w-4 animate-spin text-teal" />
+        <div className="p-8 text-center text-xs text-[#27221A]/65 flex items-center justify-center gap-2">
+          <Loader2 className="h-4 w-4 animate-spin text-[#D2942D]" />
           {isEn ? "Loading guest roster..." : "অতিথি তালিকা লোড হচ্ছে..."}
         </div>
       ) : filteredGuests.length === 0 ? (
-        <div className="p-8 text-center text-xs text-navy/60">
+        <div className="p-8 text-center text-xs text-[#27221A]/65">
           {isEn
             ? "No guests match this filter."
             : "এই ফিল্টারে কোনো অতিথি পাওয়া যায়নি।"}
@@ -263,24 +263,24 @@ export function GuestRosterTable({
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-ivory text-[10px] uppercase tracking-wider text-navy/65">
+            <thead className="border-b border-[#27221A]/20 bg-[#FCF6EC] ontor-h6 text-[#27221A]/60">
               <tr>
-                <th className="px-4 py-3">{isEn ? "Guest Name" : "নাম"}</th>
-                <th className="px-4 py-3">{isEn ? "Contact" : "যোগাযোগ"}</th>
-                <th className="px-4 py-3">{isEn ? "Table" : "টেবিল"}</th>
-                <th className="px-4 py-3">
-                  {isEn ? "Dietary Notes" : "খাবারের নোট"}
+                <th className="px-4 py-3.5">{isEn ? "GUEST NAME" : "নাম"}</th>
+                <th className="px-4 py-3.5">{isEn ? "CONTACT" : "যোগাযোগ"}</th>
+                <th className="px-4 py-3.5">{isEn ? "TABLE" : "টেবিল"}</th>
+                <th className="px-4 py-3.5">
+                  {isEn ? "DIETARY NOTES" : "খাবারের নোট"}
                 </th>
-                <th className="px-4 py-3">
-                  {isEn ? "RSVP Status" : "আরএসভিপি"}
+                <th className="px-4 py-3.5">
+                  {isEn ? "RSVP STATUS" : "আরএসভিপি"}
                 </th>
-                <th className="px-4 py-3">{isEn ? "Check-in" : "চেক-ইন"}</th>
-                <th className="px-4 py-3 text-right">
-                  {isEn ? "Invite & RSVP Link" : "আমন্ত্রণ লিংক"}
+                <th className="px-4 py-3.5">{isEn ? "CHECK-IN" : "চেক-ইন"}</th>
+                <th className="px-4 py-3.5 text-right">
+                  {isEn ? "INVITE & RSVP LINK" : "আমন্ত্রণ লিংক"}
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-card-border">
+            <tbody className="divide-y divide-[#27221A]/15">
               {filteredGuests.map((g) => {
                 const isRowBusy = Boolean(updatingGuestIds[g.id]);
                 const normalizedStatus =
@@ -288,20 +288,22 @@ export function GuestRosterTable({
                 const isCopied = copiedGuestId === g.id;
 
                 return (
-                  <tr key={g.id} className="hover:bg-ivory/40">
-                    <td className="px-4 py-3 font-semibold text-navy">
+                  <tr key={g.id} className="hover:bg-[#F3EDE2]/55">
+                    <td className="px-4 py-3 font-semibold text-[#27221A]">
                       {g.fullName}
                     </td>
-                    <td className="px-4 py-3 text-navy/75">
+                    <td className="px-4 py-3 text-[#27221A]/75">
                       <div>{g.phone || "-"}</div>
                       {g.email && (
-                        <div className="text-[11px] text-navy/55">{g.email}</div>
+                        <div className="text-[11px] text-[#27221A]/55">
+                          {g.email}
+                        </div>
                       )}
                     </td>
-                    <td className="px-4 py-3 font-mono text-navy">
+                    <td className="px-4 py-3 font-mono text-[#27221A]">
                       {g.tableNo || g.tableNumber || "-"}
                     </td>
-                    <td className="px-4 py-3 text-navy/75 max-w-[180px] truncate">
+                    <td className="px-4 py-3 text-[#27221A]/75 max-w-[180px] truncate">
                       {g.dietaryNotes || "-"}
                     </td>
                     <td className="px-4 py-3">
@@ -318,7 +320,7 @@ export function GuestRosterTable({
                               | "MAYBE",
                           })
                         }
-                        className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold focus:outline-none cursor-pointer disabled:opacity-60 ${getStatusBadgeClass(
+                        className={`border px-2.5 py-1 ontor-h6 focus:outline-none cursor-pointer disabled:opacity-60 ${getStatusBadgeClass(
                           normalizedStatus
                         )}`}
                       >
@@ -337,10 +339,10 @@ export function GuestRosterTable({
                             checkedIn: !g.checkedIn,
                           })
                         }
-                        className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer disabled:opacity-60 ${
+                        className={`inline-flex items-center gap-1 border px-2.5 py-1 ontor-h6 transition-colors cursor-pointer disabled:opacity-60 ${
                           g.checkedIn
-                            ? "border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
-                            : "border-card-border bg-white text-navy/75 hover:border-teal hover:text-teal"
+                            ? "border-emerald-700/35 bg-emerald-50 text-emerald-900"
+                            : "border-[#27221A]/25 bg-[#FCF6EC] text-[#27221A]/75 hover:bg-[#27221A] hover:text-[#FCF6EC]"
                         }`}
                       >
                         {isRowBusy ? (
@@ -353,10 +355,10 @@ export function GuestRosterTable({
                         <span>
                           {g.checkedIn
                             ? isEn
-                              ? "Checked In"
+                              ? "CHECKED IN"
                               : "চেক-ইন হয়েছে"
                             : isEn
-                              ? "Check In"
+                              ? "CHECK IN"
                               : "চেক-ইন"}
                         </span>
                       </button>
@@ -370,20 +372,20 @@ export function GuestRosterTable({
                           title={
                             g.rsvpToken ? `/rsvp/${g.rsvpToken}` : undefined
                           }
-                          className="inline-flex items-center gap-1 rounded-lg border border-card-border bg-white px-2.5 py-1 text-[11px] font-semibold text-navy transition hover:border-navy hover:bg-ivory cursor-pointer disabled:opacity-40"
+                          className="inline-flex items-center gap-1 border border-[#27221A]/25 bg-[#FCF6EC] px-2.5 py-1 ontor-h6 text-[#27221A] hover:bg-[#27221A] hover:text-[#FCF6EC] transition-colors cursor-pointer disabled:opacity-40"
                         >
                           {isCopied ? (
                             <Check className="h-3 w-3 text-emerald-700" />
                           ) : (
-                            <Copy className="h-3 w-3 text-teal" />
+                            <Copy className="h-3 w-3 text-[#D2942D]" />
                           )}
                           <span>
                             {isCopied
                               ? isEn
-                                ? "Copied"
+                                ? "COPIED"
                                 : "কপি হয়েছে"
                               : isEn
-                                ? "Copy RSVP Link"
+                                ? "COPY RSVP"
                                 : "লিংক কপি"}
                           </span>
                         </button>
@@ -392,10 +394,10 @@ export function GuestRosterTable({
                           href={buildWhatsAppInviteHref(g)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-800 transition hover:bg-emerald-100"
+                          className="inline-flex items-center gap-1 border border-emerald-700/30 bg-emerald-50 px-2.5 py-1 ontor-h6 text-emerald-900 hover:bg-emerald-100 transition-colors"
                         >
                           <MessageCircle className="h-3 w-3" />
-                          <span>{isEn ? "WhatsApp" : "হোয়াটসঅ্যাপ"}</span>
+                          <span>{isEn ? "WHATSAPP" : "হোয়াটসঅ্যাপ"}</span>
                         </a>
                       </div>
                     </td>

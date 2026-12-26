@@ -92,35 +92,38 @@ export function OfflinePaymentForm({
     }
   };
 
+  const inputClass =
+    "w-full border border-[#27221A]/25 bg-[#FCF6EC] px-3 py-2 text-xs text-[#27221A] focus:border-[#27221A] focus:outline-none";
+
   return (
     <form
       onSubmit={(e) => void handleSubmit(e)}
-      className="rounded-xl border border-teal/30 bg-teal/5 p-4 space-y-4"
+      className="border border-[#27221A] bg-[#F3EDE2] p-5 space-y-4"
     >
-      <div className="flex items-center justify-between">
-        <h4 className="text-sm font-bold text-navy">
+      <div className="flex items-center justify-between gap-2">
+        <h4 className="ontor-h5 text-[#27221A]">
           {isEn
-            ? "Submit Offline Payment Proof (Bank Transfer / Banani Office)"
+            ? "SUBMIT OFFLINE PAYMENT PROOF (BANK TRANSFER / BANANI OFFICE)"
             : "অফলাইন পেমেন্টের প্রমাণ জমা দিন (ব্যাংক / বনানী অফিস)"}
         </h4>
         <button
           type="button"
           onClick={onCancel}
-          className="text-xs text-navy/60 hover:text-navy cursor-pointer"
+          className="ontor-h6 text-[#27221A]/60 hover:text-[#27221A] cursor-pointer"
         >
-          {isEn ? "Cancel" : "বাতিল"}
+          {isEn ? "CANCEL ×" : "বাতিল ×"}
         </button>
       </div>
 
       <div className="grid gap-3 md:grid-cols-3">
         <div>
-          <label className="block text-xs font-semibold text-navy mb-1">
-            {isEn ? "Payment Method" : "পেমেন্ট মাধ্যম"}
+          <label className="block ontor-h6 text-[#27221A]/70 mb-1.5">
+            {isEn ? "PAYMENT METHOD" : "পেমেন্ট মাধ্যম"}
           </label>
           <select
             value={paymentMethod}
             onChange={(e) => setPaymentMethod(e.target.value)}
-            className="w-full rounded-lg border border-card-border bg-white px-3 py-2 text-xs text-navy focus:border-teal focus:outline-none"
+            className={inputClass}
           >
             <option value="BANK_TRANSFER">
               {isEn
@@ -136,8 +139,8 @@ export function OfflinePaymentForm({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-navy mb-1">
-            {isEn ? "Amount Paid (BDT)" : "পরিমাণ (বিডিটি)"} *
+          <label className="block ontor-h6 text-[#27221A]/70 mb-1.5">
+            {isEn ? "AMOUNT PAID (BDT) *" : "পরিমাণ (বিডিটি) *"}
           </label>
           <input
             type="number"
@@ -145,14 +148,13 @@ export function OfflinePaymentForm({
             required
             value={paymentAmount}
             onChange={(e) => setPaymentAmount(e.target.value)}
-            className="w-full rounded-lg border border-card-border bg-white px-3 py-2 text-xs font-mono text-navy focus:border-teal focus:outline-none"
+            className={`${inputClass} font-mono`}
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-navy mb-1">
-            {isEn ? "Bank Slip / Receipt Reference" : "ব্যাংক স্লিপ / রসিদ নম্বর"}{" "}
-            *
+          <label className="block ontor-h6 text-[#27221A]/70 mb-1.5">
+            {isEn ? "BANK SLIP / RECEIPT REFERENCE *" : "ব্যাংক স্লিপ / রসিদ নম্বর *"}
           </label>
           <input
             type="text"
@@ -160,7 +162,7 @@ export function OfflinePaymentForm({
             value={paymentReference}
             onChange={(e) => setPaymentReference(e.target.value)}
             placeholder="e.g. EBL-TXN-2026-9941 or Banani Receipt #108"
-            className="w-full rounded-lg border border-card-border bg-white px-3 py-2 text-xs text-navy focus:border-teal focus:outline-none"
+            className={inputClass}
           />
         </div>
       </div>
@@ -169,14 +171,14 @@ export function OfflinePaymentForm({
         <button
           type="submit"
           disabled={submittingPayment}
-          className="btn-gold py-2 px-5 text-xs disabled:opacity-60"
+          className="btn-gold py-2.5 px-5 disabled:opacity-60"
         >
           {submittingPayment ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
           ) : (
             <CheckCircle2 className="h-3.5 w-3.5" />
           )}
-          {isEn ? "Submit for Verification" : "যাচাইয়ের জন্য জমা দিন"}
+          {isEn ? "SUBMIT FOR VERIFICATION" : "যাচাইয়ের জন্য জমা দিন"}
         </button>
       </div>
     </form>

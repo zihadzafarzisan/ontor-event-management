@@ -83,14 +83,17 @@ export function AddGuestForm({
     }
   };
 
+  const inputClass =
+    "border border-[#27221A]/25 bg-[#FCF6EC] px-3 py-2.5 text-xs text-[#27221A] placeholder:text-[#27221A]/45 focus:border-[#27221A] focus:outline-none";
+
   return (
     <form
       onSubmit={handleAddGuest}
-      className="rounded-2xl border border-card-border bg-white p-5 shadow-sm space-y-4"
+      className="border border-[#27221A]/20 bg-[#F3EDE2] p-5 space-y-4"
     >
-      <h3 className="text-sm font-bold text-navy flex items-center gap-2">
-        <UserPlus className="h-4 w-4 text-teal" />
-        {isEn ? "Add Guest to Roster" : "তালিকায় নতুন অতিথি যুক্ত করুন"}
+      <h3 className="ontor-h5 text-[#27221A] flex items-center gap-2">
+        <UserPlus className="h-4 w-4 text-[#D2942D]" />
+        {isEn ? "ADD GUEST TO ROSTER" : "তালিকায় নতুন অতিথি যুক্ত করুন"}
       </h3>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
         <input
@@ -99,33 +102,33 @@ export function AddGuestForm({
           value={guestName}
           onChange={(e) => setGuestName(e.target.value)}
           placeholder={isEn ? "Full Name *" : "পূর্ণ নাম *"}
-          className="rounded-lg border border-card-border px-3 py-2 text-xs text-navy focus:border-teal focus:outline-none lg:col-span-2"
+          className={`${inputClass} lg:col-span-2`}
         />
         <input
           type="tel"
           value={guestPhone}
           onChange={(e) => setGuestPhone(e.target.value)}
           placeholder={isEn ? "Phone (+8801...)" : "মোবাইল"}
-          className="rounded-lg border border-card-border px-3 py-2 text-xs text-navy focus:border-teal focus:outline-none"
+          className={inputClass}
         />
         <input
           type="email"
           value={guestEmail}
           onChange={(e) => setGuestEmail(e.target.value)}
           placeholder={isEn ? "Email" : "ইমেইল"}
-          className="rounded-lg border border-card-border px-3 py-2 text-xs text-navy focus:border-teal focus:outline-none"
+          className={inputClass}
         />
         <input
           type="text"
           value={guestTable}
           onChange={(e) => setGuestTable(e.target.value)}
           placeholder={isEn ? "Table No. (e.g. VIP-1)" : "টেবিল নং"}
-          className="rounded-lg border border-card-border px-3 py-2 text-xs text-navy focus:border-teal focus:outline-none"
+          className={inputClass}
         />
         <select
           value={guestRsvp}
           onChange={(e) => setGuestRsvp(e.target.value as RsvpStatus)}
-          className="rounded-lg border border-card-border bg-white px-3 py-2 text-xs text-navy focus:border-teal focus:outline-none"
+          className={inputClass}
         >
           <option value="INVITED">Invited</option>
           <option value="ATTENDING">Attending</option>
@@ -143,19 +146,19 @@ export function AddGuestForm({
               ? "Dietary notes (e.g. Vegetarian, No Beef, Diabetic-friendly)"
               : "খাবারের নোট (যেমন: নিরামিষ, চিনিমুক্ত)"
           }
-          className="flex-1 rounded-lg border border-card-border px-3 py-2 text-xs text-navy focus:border-teal focus:outline-none"
+          className={`flex-1 ${inputClass}`}
         />
         <button
           type="submit"
           disabled={addingGuest}
-          className="btn-gold py-2 px-5 text-xs disabled:opacity-60 shrink-0"
+          className="btn-gold py-2.5 px-5 disabled:opacity-60 shrink-0"
         >
           {addingGuest ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
           ) : (
             <Plus className="h-3.5 w-3.5" />
           )}
-          {isEn ? "Add Guest" : "অতিথি যুক্ত করুন"}
+          {isEn ? "ADD GUEST" : "অতিথি যুক্ত করুন"}
         </button>
       </div>
     </form>

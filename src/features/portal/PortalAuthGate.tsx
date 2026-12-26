@@ -5,11 +5,11 @@ import Link from "next/link";
 import {
   AlertCircle,
   ArrowLeft,
+  ArrowRight,
   CheckCircle2,
   KeyRound,
   Loader2,
   Lock,
-  Sparkles,
   UserPlus,
 } from "lucide-react";
 import { SITE_BRAND } from "@/data/site";
@@ -123,31 +123,33 @@ export function PortalAuthGate({
     setAuthFieldErrors([]);
   };
 
+  const inputClass =
+    "w-full border border-[#27221A]/25 bg-transparent px-3.5 py-3 text-sm text-[#27221A] placeholder:text-[#27221A]/40 focus:border-[#27221A] focus:outline-none transition-colors";
+
   return (
-    <div className="bg-ivory py-12 md:py-20">
-      <div className="section-container max-w-5xl">
-        <div className="grid gap-8 lg:grid-cols-12 items-start">
-          {/* Auth Form Card */}
-          <div className="lg:col-span-7 rounded-2xl border border-card-border bg-white p-6 md:p-8 shadow-xl space-y-6">
-            <div className="flex items-center gap-3">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-navy text-gold shadow-sm">
-                <Sparkles className="h-6 w-6" />
-              </span>
-              <div>
-                <h1 className="text-2xl font-bold text-navy">
-                  {isEn ? "My Events Portal" : "আমার ইভেন্ট পোর্টাল"}
-                </h1>
-                <p className="text-xs text-navy/70">
-                  {SITE_BRAND.name} ·{" "}
-                  {isEn
-                    ? "Track enquiries, approve BDT quotations & manage guest RSVPs"
-                    : "অনুসন্ধান, বিডিটি কোটেশন অনুমোদন ও অতিথি আরএসভিপি পরিচালনা"}
-                </p>
+    <div className="bg-[#FCF6EC] text-[#27221A] py-12 md:py-20">
+      <div className="section-container max-w-6xl">
+        <div className="grid lg:grid-cols-12 border border-[#27221A]/20">
+          {/* Left Auth Form Panel */}
+          <div className="lg:col-span-7 bg-[#FCF6EC] p-6 sm:p-10 space-y-7">
+            <div className="space-y-3">
+              <div className="w-[180px] border-t border-[#27221A] pt-2">
+                <span className="ontor-eyebrow text-[#27221A]">
+                  {SITE_BRAND.shortName} · {isEn ? "CLIENT PORTAL" : "ক্লায়েন্ট পোর্টাল"}
+                </span>
               </div>
+              <h1 className="ontor-h2 text-[#27221A]">
+                {isEn ? "My Events Portal" : "আমার ইভেন্ট পোর্টাল"}
+              </h1>
+              <p className="ontor-p-sm text-[#27221A]/70 max-w-lg">
+                {isEn
+                  ? "Track enquiries, approve itemised BDT quotations, verify advance payments, and coordinate guest RSVPs."
+                  : "অনুসন্ধান, বিডিটি কোটেশন অনুমোদন, অগ্রিম পেমেন্ট ও অতিথি আরএসভিপি পরিচালনা করুন।"}
+              </p>
             </div>
 
-            {/* Tabs */}
-            <div className="grid grid-cols-2 rounded-xl bg-ivory p-1 border border-card-border">
+            {/* Sharp Segmented Tabs */}
+            <div className="grid grid-cols-2 border border-[#27221A]/25">
               <button
                 type="button"
                 onClick={() => {
@@ -155,13 +157,13 @@ export function PortalAuthGate({
                   setAuthError(null);
                   setAuthFieldErrors([]);
                 }}
-                className={`rounded-lg py-2.5 text-sm font-semibold transition cursor-pointer ${
+                className={`py-3 ontor-h5 transition-colors cursor-pointer ${
                   authMode === "login"
-                    ? "bg-navy text-white shadow-sm"
-                    : "text-navy/70 hover:text-navy"
+                    ? "bg-[#27221A] text-[#FCF6EC]"
+                    : "bg-transparent text-[#27221A]/70 hover:bg-[#F3EDE2]"
                 }`}
               >
-                {isEn ? "Sign In" : "সাইন ইন"}
+                {isEn ? "SIGN IN" : "সাইন ইন"}
               </button>
               <button
                 type="button"
@@ -170,18 +172,18 @@ export function PortalAuthGate({
                   setAuthError(null);
                   setAuthFieldErrors([]);
                 }}
-                className={`rounded-lg py-2.5 text-sm font-semibold transition cursor-pointer ${
+                className={`py-3 ontor-h5 border-l border-[#27221A]/25 transition-colors cursor-pointer ${
                   authMode === "register"
-                    ? "bg-navy text-white shadow-sm"
-                    : "text-navy/70 hover:text-navy"
+                    ? "bg-[#27221A] text-[#FCF6EC]"
+                    : "bg-transparent text-[#27221A]/70 hover:bg-[#F3EDE2]"
                 }`}
               >
-                {isEn ? "Create Account" : "নতুন অ্যাকাউন্ট"}
+                {isEn ? "CREATE ACCOUNT" : "নতুন অ্যাকাউন্ট"}
               </button>
             </div>
 
             {authError && (
-              <div className="rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-800 space-y-1">
+              <div className="border border-rose-700/40 bg-rose-50 p-4 text-xs text-rose-900 space-y-1">
                 <div className="flex items-center gap-2 font-semibold">
                   <AlertCircle className="h-4 w-4 shrink-0" />
                   <span>{authError}</span>
@@ -197,10 +199,10 @@ export function PortalAuthGate({
             )}
 
             {authMode === "login" ? (
-              <form onSubmit={handleLogin} className="space-y-4">
+              <form onSubmit={handleLogin} className="space-y-5">
                 <div>
-                  <label className="block text-xs font-semibold text-navy mb-1.5">
-                    {isEn ? "Email Address" : "ইমেইল ঠিকানা"}
+                  <label className="block ontor-h6 text-[#27221A]/75 mb-1.5">
+                    {isEn ? "EMAIL ADDRESS" : "ইমেইল ঠিকানা"}
                   </label>
                   <input
                     type="email"
@@ -208,40 +210,51 @@ export function PortalAuthGate({
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
                     placeholder="client@ontorevents.com"
-                    className="w-full rounded-lg border border-card-border bg-white px-3.5 py-2.5 text-sm text-navy focus:border-teal focus:outline-none"
+                    className={inputClass}
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-navy mb-1.5">
-                    {isEn ? "Password" : "পাসওয়ার্ড"}
-                  </label>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="block ontor-h6 text-[#27221A]/75">
+                      {isEn ? "PASSWORD" : "পাসওয়ার্ড"}
+                    </label>
+                    <Link
+                      href="/my/reset-password"
+                      className="ontor-h6 text-[#D2942D] hover:text-[#27221A] transition-colors"
+                    >
+                      {isEn ? "FORGOT PASSWORD?" : "পাসওয়ার্ড ভুলে গেছেন?"}
+                    </Link>
+                  </div>
                   <input
                     type="password"
                     required
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full rounded-lg border border-card-border bg-white px-3.5 py-2.5 text-sm text-navy focus:border-teal focus:outline-none"
+                    className={inputClass}
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={authSubmitting}
-                  className="btn-gold w-full py-3 text-sm disabled:opacity-60"
+                  className="ontor-rect-btn ontor-rect-btn--solid-dark w-full disabled:opacity-60"
                 >
-                  {authSubmitting ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    <Lock className="h-4 w-4" />
-                  )}
-                  {isEn ? "Sign In to My Portal" : "পোর্টালে সাইন ইন করুন"}
+                  <span className="inline-flex items-center gap-2">
+                    {authSubmitting ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <Lock className="h-4 w-4" />
+                    )}
+                    {isEn ? "SIGN IN TO MY PORTAL" : "পোর্টালে সাইন ইন করুন"}
+                  </span>
+                  <ArrowRight className="h-4 w-4" />
                 </button>
               </form>
             ) : (
               <form onSubmit={handleRegister} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-navy mb-1.5">
-                    {isEn ? "Full Name" : "পূর্ণ নাম"} *
+                  <label className="block ontor-h6 text-[#27221A]/75 mb-1.5">
+                    {isEn ? "FULL NAME *" : "পূর্ণ নাম *"}
                   </label>
                   <input
                     type="text"
@@ -251,13 +264,13 @@ export function PortalAuthGate({
                     placeholder={
                       isEn ? "e.g. Nusrat Jahan" : "যেমন: নুসরাত জাহান"
                     }
-                    className="w-full rounded-lg border border-card-border bg-white px-3.5 py-2.5 text-sm text-navy focus:border-teal focus:outline-none"
+                    className={inputClass}
                   />
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-semibold text-navy mb-1.5">
-                      {isEn ? "Email Address" : "ইমেইল"} *
+                    <label className="block ontor-h6 text-[#27221A]/75 mb-1.5">
+                      {isEn ? "EMAIL ADDRESS *" : "ইমেইল *"}
                     </label>
                     <input
                       type="email"
@@ -265,28 +278,27 @@ export function PortalAuthGate({
                       value={regEmail}
                       onChange={(e) => setRegEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full rounded-lg border border-card-border bg-white px-3.5 py-2.5 text-sm text-navy focus:border-teal focus:outline-none"
+                      className={inputClass}
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-navy mb-1.5">
-                      {isEn ? "Bangladesh Phone" : "মোবাইল নম্বর"}
+                    <label className="block ontor-h6 text-[#27221A]/75 mb-1.5">
+                      {isEn ? "BANGLADESH PHONE" : "মোবাইল নম্বর"}
                     </label>
                     <input
                       type="tel"
                       value={regPhone}
                       onChange={(e) => setRegPhone(e.target.value)}
                       placeholder="+8801712345678"
-                      className="w-full rounded-lg border border-card-border bg-white px-3.5 py-2.5 text-sm text-navy focus:border-teal focus:outline-none"
+                      className={inputClass}
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-navy mb-1.5">
+                  <label className="block ontor-h6 text-[#27221A]/75 mb-1.5">
                     {isEn
-                      ? "Password (min 8 characters)"
-                      : "পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)"}{" "}
-                    *
+                      ? "PASSWORD (MIN 8 CHARACTERS) *"
+                      : "পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর) *"}
                   </label>
                   <input
                     type="password"
@@ -295,139 +307,150 @@ export function PortalAuthGate({
                     value={regPassword}
                     onChange={(e) => setRegPassword(e.target.value)}
                     placeholder="Create a secure password"
-                    className="w-full rounded-lg border border-card-border bg-white px-3.5 py-2.5 text-sm text-navy focus:border-teal focus:outline-none"
+                    className={inputClass}
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={authSubmitting}
-                  className="btn-gold w-full py-3 text-sm disabled:opacity-60"
+                  className="ontor-rect-btn ontor-rect-btn--solid-dark w-full disabled:opacity-60"
                 >
-                  {authSubmitting ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    <UserPlus className="h-4 w-4" />
-                  )}
-                  {isEn ? "Create Client Account" : "ক্লায়েন্ট অ্যাকাউন্ট তৈরি করুন"}
+                  <span className="inline-flex items-center gap-2">
+                    {authSubmitting ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <UserPlus className="h-4 w-4" />
+                    )}
+                    {isEn ? "CREATE CLIENT ACCOUNT" : "ক্লায়েন্ট অ্যাকাউন্ট তৈরি করুন"}
+                  </span>
+                  <ArrowRight className="h-4 w-4" />
                 </button>
               </form>
             )}
 
-            <div className="flex items-center justify-between border-t border-card-border pt-4 text-xs text-navy/70">
+            <div className="flex items-center justify-between border-t border-[#27221A]/15 pt-5 ontor-h6 text-[#27221A]/70">
               <Link
                 href="/"
-                className="inline-flex items-center gap-1 hover:text-teal"
+                className="inline-flex items-center gap-1.5 hover:text-[#D2942D] transition-colors"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
-                {isEn ? "Back to website" : "ওয়েবসাইটে ফিরুন"}
+                {isEn ? "BACK TO WEBSITE" : "ওয়েবসাইটে ফিরুন"}
               </Link>
               <Link
                 href="/admin"
-                className="font-semibold text-teal hover:underline"
+                className="text-[#27221A] hover:text-[#D2942D] transition-colors"
               >
-                {isEn ? "Staff Console →" : "স্টাফ কনসোল →"}
+                {isEn ? "STAFF CONSOLE →" : "স্টাফ কনসোল →"}
               </Link>
             </div>
           </div>
 
-          {/* Demo Preview & Quick-Fill Card */}
-          <div className="lg:col-span-5 space-y-5">
-            <div className="rounded-2xl bg-navy p-6 text-white shadow-xl space-y-5 border border-navy-light">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gold/20 text-gold">
-                  <KeyRound className="h-5 w-5" />
+          {/* Right Editorial Espresso & Demo Panel */}
+          <div className="lg:col-span-5 bg-[#27221A] text-[#FCF6EC] flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-[#27221A]/20">
+            <div className="relative h-44 w-full overflow-hidden">
+              <img
+                src="/ontor-events/hero-dhaka-wedding.jpg"
+                alt="Dhaka wedding reception arranged by Ontor Event Management"
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#27221A] via-[#27221A]/35 to-transparent" />
+              <div className="absolute bottom-4 left-6 right-6 flex items-center gap-2.5">
+                <span className="flex h-8 w-8 items-center justify-center border border-[#D2942D]/50 text-[#D2942D]">
+                  <KeyRound className="h-4 w-4" />
                 </span>
                 <div>
-                  <h2 className="text-base font-bold text-white">
-                    {isEn
-                      ? "Interactive Demo Accounts"
-                      : "ডেমো অ্যাকাউন্ট প্রিভিউ"}
+                  <h2 className="ontor-h5 text-[#FCF6EC]">
+                    {isEn ? "INTERACTIVE DEMO ACCOUNTS" : "ডেমো অ্যাকাউন্ট প্রিভিউ"}
                   </h2>
-                  <p className="text-xs text-white/70">
+                  <p className="text-[11px] text-[#FCF6EC]/70">
                     {isEn
-                      ? "One-click fill to test the complete booking workflow"
+                      ? "One-click fill to test the booking workflow"
                       : "এক ক্লিকেই সম্পূর্ণ পোর্টাল যাচাই করুন"}
                   </p>
                 </div>
               </div>
+            </div>
 
-              {/* Client Demo */}
-              <div className="rounded-xl bg-white/10 p-4 space-y-2.5 border border-white/10">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-gold">
-                    {isEn ? "Client Demo" : "ক্লায়েন্ট ডেমো"}
-                  </span>
-                  <span className="rounded-full bg-teal/80 px-2 py-0.5 text-[10px] font-semibold text-white">
-                    CLIENT
-                  </span>
+            <div className="p-6 sm:p-8 space-y-5 flex-1 flex flex-col justify-between">
+              <div className="space-y-4">
+                {/* Client Demo */}
+                <div className="border border-[#FCF6EC]/20 bg-[#FCF6EC]/[0.04] p-4 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="ontor-h6 text-[#D2942D]">
+                      {isEn ? "CLIENT DEMO" : "ক্লায়েন্ট ডেমো"}
+                    </span>
+                    <span className="border border-[#FCF6EC]/25 px-2 py-0.5 ontor-h6 text-[#FCF6EC]/85">
+                      CLIENT
+                    </span>
+                  </div>
+                  <div className="text-xs font-mono text-[#FCF6EC]/85 space-y-0.5">
+                    <p>Email: client@ontorevents.com</p>
+                    <p>Pass: OntorClient123!</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      fillDemo("client@ontorevents.com", "OntorClient123!")
+                    }
+                    className="w-full bg-[#D2942D] px-3 py-2.5 ontor-h6 text-[#27221A] hover:bg-[#FCF6EC] transition-colors cursor-pointer"
+                  >
+                    {isEn
+                      ? "FILL CLIENT DEMO CREDENTIALS"
+                      : "ক্লায়েন্ট ডেমো তথ্য পূরণ করুন"}
+                  </button>
                 </div>
-                <div className="text-xs font-mono text-white/90 space-y-0.5">
-                  <p>Email: client@ontorevents.com</p>
-                  <p>Pass: OntorClient123!</p>
+
+                {/* Admin Demo */}
+                <div className="border border-[#FCF6EC]/20 bg-[#FCF6EC]/[0.04] p-4 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="ontor-h6 text-[#D2942D]">
+                      {isEn ? "OPERATIONS ADMIN DEMO" : "অ্যাডমিন ডেমো"}
+                    </span>
+                    <span className="border border-[#D2942D]/50 px-2 py-0.5 ontor-h6 text-[#D2942D]">
+                      ADMIN
+                    </span>
+                  </div>
+                  <div className="text-xs font-mono text-[#FCF6EC]/85 space-y-0.5">
+                    <p>Email: admin@ontorevents.com</p>
+                    <p>Pass: OntorAdmin123!</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      fillDemo("admin@ontorevents.com", "OntorAdmin123!")
+                    }
+                    className="w-full border border-[#FCF6EC]/35 px-3 py-2.5 ontor-h6 text-[#FCF6EC] hover:bg-[#FCF6EC] hover:text-[#27221A] transition-colors cursor-pointer"
+                  >
+                    {isEn
+                      ? "FILL ADMIN DEMO CREDENTIALS"
+                      : "অ্যাডমিন ডেমো তথ্য পূরণ করুন"}
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() =>
-                    fillDemo("client@ontorevents.com", "OntorClient123!")
-                  }
-                  className="w-full rounded-lg bg-gold px-3 py-2 text-xs font-semibold text-navy hover:bg-[#c8a45f] transition cursor-pointer"
-                >
-                  {isEn
-                    ? "Fill Client Demo Credentials"
-                    : "ক্লায়েন্ট ডেমো তথ্য পূরণ করুন"}
-                </button>
               </div>
 
-              {/* Admin Demo */}
-              <div className="rounded-xl bg-white/10 p-4 space-y-2.5 border border-white/10">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-gold">
-                    {isEn ? "Operations Admin Demo" : "অ্যাডমিন ডেমো"}
-                  </span>
-                  <span className="rounded-full bg-gold/20 border border-gold/40 px-2 py-0.5 text-[10px] font-semibold text-gold">
-                    ADMIN
-                  </span>
-                </div>
-                <div className="text-xs font-mono text-white/90 space-y-0.5">
-                  <p>Email: admin@ontorevents.com</p>
-                  <p>Pass: OntorAdmin123!</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() =>
-                    fillDemo("admin@ontorevents.com", "OntorAdmin123!")
-                  }
-                  className="w-full rounded-lg border border-white/30 bg-white/10 px-3 py-2 text-xs font-semibold text-white hover:bg-white/20 transition cursor-pointer"
-                >
-                  {isEn
-                    ? "Fill Admin Demo Credentials"
-                    : "অ্যাডমিন ডেমো তথ্য পূরণ করুন"}
-                </button>
-              </div>
-
-              <ul className="space-y-2 text-xs text-white/80 pt-1">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-gold mt-0.5" />
+              <ul className="space-y-2.5 text-xs text-[#FCF6EC]/75 border-t border-[#FCF6EC]/15 pt-5">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#D2942D] mt-0.5" />
                   <span>
                     {isEn
                       ? "Review itemised BDT quotations and approve to generate a booking code."
                       : "বিস্তারিত বিডিটি কোটেশন দেখুন ও অনুমোদন করে বুকিং তৈরি করুন।"}
                   </span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-gold mt-0.5" />
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#D2942D] mt-0.5" />
                   <span>
                     {isEn
-                      ? "Upload bank transfer or Banani office receipt proof for advance verification."
-                      : "ব্যাংক ট্রান্সফার বা বনানী অফিসের রসিদের তথ্য জমা দিন।"}
+                      ? "Pay via bKash/Nagad/SSLCommerz or submit Banani office receipt proof."
+                      : "বিকাশ/নগদ/এসএসএলকমার্জ অথবা বনানী অফিসের রসিদের তথ্য জমা দিন।"}
                   </span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-gold mt-0.5" />
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#D2942D] mt-0.5" />
                   <span>
                     {isEn
-                      ? "Track guest RSVPs, table numbers, and dietary notes in one roster."
-                      : "অতিথিদের আরএসভিপি, টেবিল নম্বর ও খাবারের নোট পরিচালনা করুন।"}
+                      ? "Track guest RSVPs, CSV imports, table assignments, and coordinator messages."
+                      : "অতিথিদের আরএসভিপি, সিএসভি ইমপোর্ট, টেবিল নম্বর ও বার্তা পরিচালনা করুন।"}
                   </span>
                 </li>
               </ul>

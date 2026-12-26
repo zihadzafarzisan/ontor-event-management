@@ -143,9 +143,7 @@ export function BookingMessagesPanel({
         setErrorMsg(
           res.error?.details?.[0]?.message ||
             res.error?.message ||
-            (isEn
-              ? "Failed to send message."
-              : "বার্তা পাঠানো যায়নি।")
+            (isEn ? "Failed to send message." : "বার্তা পাঠানো যায়নি।")
         );
         return;
       }
@@ -177,23 +175,23 @@ export function BookingMessagesPanel({
   };
 
   return (
-    <div className="rounded-2xl border border-card-border bg-white shadow-sm overflow-hidden">
+    <div className="border border-[#27221A]/25 bg-[#FCF6EC] overflow-hidden">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-card-border bg-navy px-5 py-4 text-white">
-        <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-teal/25 text-gold">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#27221A]/20 bg-[#27221A] px-5 py-4 text-[#FCF6EC]">
+        <div className="flex items-center gap-3">
+          <span className="inline-flex h-9 w-9 items-center justify-center border border-[#D2942D]/45 text-[#D2942D]">
             <MessageSquare className="h-4 w-4" />
           </span>
           <div>
-            <h3 className="text-sm font-bold text-white">
-              {isEn ? "Event Planning Thread" : "ইভেন্ট পরিকল্পনা বার্তা"}
+            <h3 className="ontor-h5 text-[#FCF6EC] flex flex-wrap items-center gap-2">
+              <span>{isEn ? "EVENT PLANNING THREAD" : "ইভেন্ট পরিকল্পনা বার্তা"}</span>
               {bookingCode ? (
-                <span className="ml-2 rounded-full border border-gold/40 bg-gold/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-gold">
+                <span className="border border-[#D2942D]/50 bg-[#D2942D]/15 px-2 py-0.5 font-mono text-[10px] text-[#D2942D]">
                   {bookingCode}
                 </span>
               ) : null}
             </h3>
-            <p className="text-[11px] text-white/75">
+            <p className="text-[11px] text-[#FCF6EC]/70 mt-0.5">
               {isEn
                 ? "Direct updates, floor plans, and stage approvals with your coordinator."
                 : "আপনার সমন্বয়কারীর সাথে সরাসরি আপডেট, ফ্লোর প্ল্যান ও স্টেজ অনুমোদন।"}
@@ -205,23 +203,22 @@ export function BookingMessagesPanel({
           type="button"
           onClick={() => void loadMessages()}
           disabled={loading}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/20 transition cursor-pointer disabled:opacity-60"
+          className="btn-outline-light py-1.5 px-3 disabled:opacity-60"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
-          {isEn ? "Refresh" : "রিফ্রেশ"}
+          {isEn ? "REFRESH" : "রিফ্রেশ"}
         </button>
       </div>
 
-      {/* Alerts */}
       {errorMsg && (
-        <div className="mx-5 mt-4 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-900">
+        <div className="mx-5 mt-4 flex items-center gap-2 border border-rose-700/40 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-950">
           <AlertCircle className="h-4 w-4 shrink-0 text-rose-700" />
           <span>{errorMsg}</span>
         </div>
       )}
 
       {statusNotice && (
-        <div className="mx-5 mt-4 flex items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-900">
+        <div className="mx-5 mt-4 flex items-center justify-between gap-2 border border-emerald-700/35 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-950">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" />
             <span>{statusNotice}</span>
@@ -229,29 +226,29 @@ export function BookingMessagesPanel({
           <button
             type="button"
             onClick={() => setStatusNotice(null)}
-            className="text-[11px] font-semibold opacity-70 hover:opacity-100 cursor-pointer"
+            className="ontor-h6 opacity-70 hover:opacity-100 cursor-pointer"
           >
-            {isEn ? "Dismiss" : "বন্ধ"}
+            {isEn ? "DISMISS" : "বন্ধ"}
           </button>
         </div>
       )}
 
       {/* Message Feed */}
-      <div className="bg-ivory/60 px-5 py-5 space-y-4 max-h-[460px] overflow-y-auto">
+      <div className="bg-[#F3EDE2]/70 px-5 py-5 space-y-4 max-h-[460px] overflow-y-auto">
         {loading ? (
-          <div className="flex items-center justify-center gap-2 py-12 text-xs text-navy/70">
-            <Loader2 className="h-4 w-4 animate-spin text-teal" />
+          <div className="flex items-center justify-center gap-2 py-12 text-xs text-[#27221A]/70">
+            <Loader2 className="h-4 w-4 animate-spin text-[#D2942D]" />
             <span>
               {isEn ? "Loading booking conversation..." : "বার্তা লোড হচ্ছে..."}
             </span>
           </div>
         ) : messages.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-card-border bg-white/80 py-10 px-4 text-center space-y-1.5">
-            <MessageSquare className="mx-auto h-7 w-7 text-navy/30" />
-            <p className="text-sm font-semibold text-navy">
+          <div className="border border-dashed border-[#27221A]/25 bg-[#FCF6EC] py-10 px-4 text-center space-y-1.5">
+            <MessageSquare className="mx-auto h-7 w-7 text-[#27221A]/30" />
+            <p className="text-sm font-semibold text-[#27221A]">
               {isEn ? "No messages yet" : "এখনও কোনো বার্তা নেই"}
             </p>
-            <p className="text-xs text-navy/65">
+            <p className="text-xs text-[#27221A]/65">
               {isEn
                 ? "Start the thread below to share decor notes, menu tweaks, or floor plans."
                 : "সাজসজ্জা, মেনু বা ফ্লোর প্ল্যান নিয়ে নিচে আপনার প্রথম বার্তা লিখুন।"}
@@ -266,19 +263,19 @@ export function BookingMessagesPanel({
                 className={`flex ${staff ? "justify-start" : "justify-end"}`}
               >
                 <div
-                  className={`w-full max-w-[85%] rounded-2xl border p-4 shadow-xs space-y-2.5 ${
+                  className={`w-full max-w-[85%] border p-4 space-y-2.5 ${
                     staff
-                      ? "rounded-tl-sm border-navy/15 bg-navy text-white"
-                      : "rounded-tr-sm border-teal/30 bg-white text-navy"
+                      ? "border-[#27221A] bg-[#27221A] text-[#FCF6EC]"
+                      : "border-[#27221A]/25 bg-[#FCF6EC] text-[#27221A]"
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <span
-                        className={`inline-flex h-6 w-6 items-center justify-center rounded-full ${
+                        className={`inline-flex h-6 w-6 items-center justify-center border ${
                           staff
-                            ? "bg-gold/20 text-gold"
-                            : "bg-teal/15 text-teal"
+                            ? "border-[#D2942D]/50 text-[#D2942D]"
+                            : "border-[#27221A]/25 text-[#27221A]"
                         }`}
                       >
                         {staff ? (
@@ -287,18 +284,12 @@ export function BookingMessagesPanel({
                           <User className="h-3.5 w-3.5" />
                         )}
                       </span>
+                      <span className="text-xs font-bold">{msg.senderName}</span>
                       <span
-                        className={`text-xs font-bold ${
-                          staff ? "text-white" : "text-navy"
-                        }`}
-                      >
-                        {msg.senderName}
-                      </span>
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
+                        className={`px-2 py-0.5 ontor-h6 ${
                           staff
-                            ? "bg-white/15 text-gold"
-                            : "bg-teal/10 text-teal"
+                            ? "bg-[#FCF6EC]/10 text-[#D2942D]"
+                            : "bg-[#F3EDE2] text-[#27221A]/75"
                         }`}
                       >
                         {getRoleBadgeLabel(msg.senderRole, isEn)}
@@ -306,7 +297,7 @@ export function BookingMessagesPanel({
                     </div>
                     <span
                       className={`text-[11px] ${
-                        staff ? "text-white/65" : "text-navy/55"
+                        staff ? "text-[#FCF6EC]/60" : "text-[#27221A]/55"
                       }`}
                     >
                       {formatMessageTime(msg.createdAt, locale)}
@@ -315,7 +306,7 @@ export function BookingMessagesPanel({
 
                   <p
                     className={`text-sm leading-relaxed whitespace-pre-wrap ${
-                      staff ? "text-white/95" : "text-navy/90"
+                      staff ? "text-[#FCF6EC]/90" : "text-[#27221A]/90"
                     }`}
                   >
                     {msg.body}
@@ -329,10 +320,10 @@ export function BookingMessagesPanel({
                             href={msg.attachmentUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
+                            className={`inline-flex items-center gap-1.5 border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                               staff
-                                ? "border-gold/40 bg-white/10 text-gold hover:bg-white/20"
-                                : "border-teal/35 bg-ivory text-teal hover:bg-teal/10"
+                                ? "border-[#D2942D]/45 text-[#D2942D] hover:bg-[#FCF6EC]/10"
+                                : "border-[#27221A]/25 bg-[#F3EDE2] text-[#27221A] hover:bg-[#27221A] hover:text-[#FCF6EC]"
                             }`}
                           >
                             <Paperclip className="h-3 w-3 shrink-0" />
@@ -344,10 +335,10 @@ export function BookingMessagesPanel({
                           </a>
                         ) : (
                           <span
-                            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold ${
+                            className={`inline-flex items-center gap-1.5 border px-2.5 py-1 text-[11px] font-semibold ${
                               staff
-                                ? "border-white/20 bg-white/10 text-white/90"
-                                : "border-card-border bg-ivory text-navy/80"
+                                ? "border-[#FCF6EC]/25 text-[#FCF6EC]/90"
+                                : "border-[#27221A]/20 bg-[#F3EDE2] text-[#27221A]/80"
                             }`}
                           >
                             <Paperclip className="h-3 w-3 shrink-0" />
@@ -357,13 +348,13 @@ export function BookingMessagesPanel({
 
                       {msg.notifyWhatsApp && (
                         <span
-                          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                          className={`inline-flex items-center gap-1 border px-2 py-0.5 ontor-h6 ${
                             staff
-                              ? "bg-emerald-500/20 text-emerald-200 border border-emerald-400/30"
-                              : "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                              ? "bg-emerald-500/15 text-emerald-200 border-emerald-400/35"
+                              : "bg-emerald-50 text-emerald-900 border-emerald-700/30"
                           }`}
                         >
-                          {isEn ? "WhatsApp Alert" : "হোয়াটসঅ্যাপ সতর্কতা"}
+                          {isEn ? "WHATSAPP ALERT" : "হোয়াটসঅ্যাপ সতর্কতা"}
                         </span>
                       )}
                     </div>
@@ -378,10 +369,10 @@ export function BookingMessagesPanel({
       {/* Composer */}
       <form
         onSubmit={handleSend}
-        className="border-t border-card-border bg-white p-5 space-y-3"
+        className="border-t border-[#27221A]/20 bg-[#FCF6EC] p-5 space-y-3"
       >
-        <label className="block text-xs font-semibold text-navy">
-          {isEn ? "Write a reply" : "নতুন বার্তা লিখুন"}
+        <label className="block ontor-h6 text-[#27221A]/75">
+          {isEn ? "WRITE A REPLY" : "নতুন বার্তা লিখুন"}
         </label>
         <textarea
           rows={3}
@@ -398,16 +389,16 @@ export function BookingMessagesPanel({
               ? "Share seating notes, stage mockup feedback, or schedule questions..."
               : "আসন বিন্যাস, স্টেজ ডিজাইন বা সময়সূচী সম্পর্কে বার্তা লিখুন..."
           }
-          className="w-full rounded-xl border border-card-border bg-ivory/40 px-3.5 py-2.5 text-sm text-navy placeholder:text-navy/45 focus:border-teal focus:bg-white focus:outline-none"
+          className="w-full border border-[#27221A]/25 bg-transparent px-3.5 py-2.5 text-sm text-[#27221A] placeholder:text-[#27221A]/40 focus:border-[#27221A] focus:outline-none"
           required
         />
 
         {showAttachmentFields && (
-          <div className="grid gap-3 rounded-xl border border-card-border bg-ivory/60 p-3 sm:grid-cols-2">
+          <div className="grid gap-3 border border-[#27221A]/20 bg-[#F3EDE2] p-3.5 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-[11px] font-semibold text-navy/80">
+              <label className="mb-1 block ontor-h6 text-[#27221A]/75">
                 {isEn
-                  ? "Attachment Label (e.g. Stage Mockup)"
+                  ? "ATTACHMENT LABEL (E.G. STAGE MOCKUP)"
                   : "সংযুক্তির শিরোনাম (যেমন: স্টেজ মকআপ)"}
               </label>
               <input
@@ -419,19 +410,19 @@ export function BookingMessagesPanel({
                     ? "Ballroom Floor Plan PDF"
                     : "বলরুম ফ্লোর প্ল্যান পিডিএফ"
                 }
-                className="w-full rounded-lg border border-card-border bg-white px-3 py-1.5 text-xs text-navy focus:border-teal focus:outline-none"
+                className="w-full border border-[#27221A]/25 bg-[#FCF6EC] px-3 py-2 text-xs text-[#27221A] focus:border-[#27221A] focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-[11px] font-semibold text-navy/80">
-                {isEn ? "Attachment Link (https:// or /...)" : "সংযুক্তির লিংক"}
+              <label className="mb-1 block ontor-h6 text-[#27221A]/75">
+                {isEn ? "ATTACHMENT LINK (HTTPS:// OR /...)" : "সংযুক্তির লিংক"}
               </label>
               <input
                 type="text"
                 value={attachmentUrl}
                 onChange={(e) => setAttachmentUrl(e.target.value)}
                 placeholder="https://example.com/floor-plan.pdf"
-                className="w-full rounded-lg border border-card-border bg-white px-3 py-1.5 text-xs text-navy focus:border-teal focus:outline-none"
+                className="w-full border border-[#27221A]/25 bg-[#FCF6EC] px-3 py-2 text-xs text-[#27221A] focus:border-[#27221A] focus:outline-none"
               />
             </div>
           </div>
@@ -442,24 +433,24 @@ export function BookingMessagesPanel({
             <button
               type="button"
               onClick={() => setShowAttachmentFields((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-card-border bg-ivory px-3 py-1.5 text-xs font-semibold text-navy hover:border-teal hover:text-teal transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 border border-[#27221A]/25 bg-[#F3EDE2] px-3 py-2 ontor-h6 text-[#27221A] hover:bg-[#27221A] hover:text-[#FCF6EC] transition-colors cursor-pointer"
             >
               <Paperclip className="h-3.5 w-3.5" />
               {showAttachmentFields
                 ? isEn
-                  ? "Hide Attachment"
+                  ? "HIDE ATTACHMENT"
                   : "সংযুক্তি লুকান"
                 : isEn
-                  ? "Attach Link"
+                  ? "ATTACH LINK"
                   : "লিংক সংযুক্ত করুন"}
             </button>
 
-            <label className="inline-flex items-center gap-2 text-xs font-medium text-navy/85 cursor-pointer select-none">
+            <label className="inline-flex items-center gap-2 text-xs font-medium text-[#27221A]/85 cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={notifyWhatsApp}
                 onChange={(e) => setNotifyWhatsApp(e.target.checked)}
-                className="h-4 w-4 rounded border-card-border accent-teal cursor-pointer"
+                className="h-4 w-4 accent-[#27221A] cursor-pointer"
               />
               <span>
                 {isEn ? "Notify via WhatsApp" : "হোয়াটসঅ্যাপে জানান"}
@@ -470,14 +461,14 @@ export function BookingMessagesPanel({
           <button
             type="submit"
             disabled={sending || !body.trim()}
-            className="inline-flex items-center gap-2 rounded-xl bg-teal px-5 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-navy transition cursor-pointer disabled:opacity-50"
+            className="btn-gold py-2.5 px-5 disabled:opacity-50"
           >
             {sending ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
             ) : (
               <Send className="h-3.5 w-3.5" />
             )}
-            <span>{isEn ? "Send Message" : "বার্তা পাঠান"}</span>
+            <span>{isEn ? "SEND MESSAGE" : "বার্তা পাঠান"}</span>
           </button>
         </div>
       </form>
