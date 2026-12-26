@@ -3,19 +3,41 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  Building2,
+  Calendar,
   Check,
   ChevronDown,
   ExternalLink,
   Loader2,
   MapPin,
   Search,
-  Sparkles,
   Users,
 } from "lucide-react";
 import { AREAS, OCCASIONS, VENUES, type VenueItem } from "@/data/site";
 import { useLocale } from "@/components/LocaleContext";
 import { useEnquiry, type VenueMode } from "@/components/EnquiryContext";
+
+function ArrowRightIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinecap="square"
+      />
+    </svg>
+  );
+}
+
+const VENUE_MODE_TABS: {
+  mode: VenueMode;
+  label: { en: string; bn: string };
+}[] = [
+  { mode: "RECOMMEND", label: { en: "Recommend", bn: "সুপারিশ করুন" } },
+  { mode: "CURATED", label: { en: "Listed Venues", bn: "তালিকাভুক্ত ভেন্যু" } },
+  { mode: "OWN_VENUE", label: { en: "Own Venue", bn: "নিজস্ব ভেন্যু" } },
+  { mode: "UNLISTED", label: { en: "Other Area", bn: "অন্য এলাকা" } },
+];
 
 export function EventPlanner() {
   const { locale } = useLocale();
@@ -23,6 +45,7 @@ export function EventPlanner() {
 
   const [occasionSlug, setOccasionSlug] = useState<string>(OCCASIONS[0].id);
   const [guests, setGuests] = useState<number>(300);
+  const [eventDate, setEventDate] = useState<string>("");
   const [venueAccordionOpen, setVenueAccordionOpen] = useState<boolean>(false);
   const [selectedArea, setSelectedArea] = useState<string>("All areas");
   const [venueQuery, setVenueQuery] = useState<string>("");
@@ -114,6 +137,29 @@ export function EventPlanner() {
     }
   };
 
+  const handleVenueModeSelect = (mode: VenueMode) => {
+    setVenueMode(mode);
+    if (mode === "RECOMMEND") {
+      setSelectedVenueId(undefined);
+      setSelectedVenueLabel("Please recommend a venue");
+      if (selectedArea === "My area is not listed") setSelectedArea("All areas");
+      setVenueAccordionOpen(false);
+    } else if (mode === "OWN_VENUE") {
+      setSelectedVenueId(undefined);
+      setSelectedVenueLabel("I have my own venue");
+      if (selectedArea === "My area is not listed") setSelectedArea("All areas");
+      setVenueAccordionOpen(false);
+    } else if (mode === "UNLISTED") {
+      setSelectedVenueId(undefined);
+      setSelectedVenueLabel("My area is not listed");
+      setSelectedArea("My area is not listed");
+      setVenueAccordionOpen(false);
+    } else if (mode === "CURATED") {
+      if (selectedArea === "My area is not listed") setSelectedArea("All areas");
+      setVenueAccordionOpen(true);
+    }
+  };
+
   const displayVenueSummary = () => {
     if (venueMode === "RECOMMEND") {
       return locale === "en" ? "Please recommend a venue" : "ভেন্যু সুপারিশ করুন";
@@ -124,7 +170,12 @@ export function EventPlanner() {
     if (venueMode === "UNLISTED") {
       return locale === "en" ? "My area is not listed" : "আমার এলাকা তালিকায় নেই";
     }
-    return selectedVenueLabel;
+    if (selectedVenueId) {
+      return selectedVenueLabel;
+    }
+    return locale === "en"
+      ? "Browse listed venues below"
+      : "নিচ থেকে তালিকাভুক্ত ভেন্যু বেছে নিন";
   };
 
   const handlePlanSubmit = (e: React.FormEvent) => {
@@ -134,6 +185,7 @@ export function EventPlanner() {
     if (accommodation) extras.push("Accommodation");
 
     const messageParts = [`Venue preference: ${selectedVenueLabel}`];
+    if (eventDate) messageParts.push(`Preferred date: ${eventDate}`);
     if (selectedArea !== "All areas") messageParts.push(`Preferred area: ${selectedArea}`);
     if (extras.length > 0) messageParts.push(`Add-ons: ${extras.join(", ")}`);
 
@@ -148,7 +200,8 @@ export function EventPlanner() {
           ? selectedArea
           : undefined,
       preferredVenueId: venueMode === "CURATED" ? selectedVenueId : undefined,
-      preferredVenueName: venueMode === "CURATED" ? selectedVenueLabel : undefined,
+      preferredVenueName:
+        venueMode === "CURATED" && selectedVenueId ? selectedVenueLabel : undefined,
       needsTransport: transport,
       needsAccommodation: accommodation,
       message: messageParts.join(" | "),
@@ -156,80 +209,140 @@ export function EventPlanner() {
   };
 
   return (
-    <section id="planner" className="bg-white py-16 md:py-20 border-y border-card-border">
-      <div className="section-container grid gap-10 lg:grid-cols-12 items-start">
-        {/* Left intro panel */}
-        <div className="lg:col-span-5 space-y-6">
-          <div className="space-y-3">
-            <span className="text-xs font-bold uppercase tracking-widest text-teal">
-              {locale === "en" ? "Event Design Studio" : "ইভেন্ট ডিজাইন স্টুডিও"}
-            </span>
-            <h2 className="heading-lg font-bold text-navy">
+    <section
+      id="planner"
+      data-header="dark"
+      className="relative bg-[#FCF6EC] text-[#27221A] py-20 md:py-28 px-6 border-t border-[#27221A]/20"
+    >
+      <div className="mx-auto max-w-[1380px] grid gap-12 lg:grid-cols-12 items-start">
+        {/* Left Editorial Brief & Venue Ledger */}
+        <div className="lg:col-span-5 flex flex-col justify-between gap-10">
+          <div className="space-y-5">
+            <div className="w-[220px] border-t border-[#27221A] pt-2.5">
+              <span className="ontor-eyebrow text-[#27221A]">
+                {locale === "en" ? "EVENT DESIGN STUDIO" : "ইভেন্ট ডিজাইন স্টুডিও"}
+              </span>
+            </div>
+
+            <h2 className="ontor-h2 text-[#27221A]">
               {locale === "en"
-                ? "Configure Your Event Plan"
+                ? "Configure your event plan"
                 : "আপনার ইভেন্ট পরিকল্পনা সাজান"}
             </h2>
-            <p className="text-sm md:text-base text-navy/75 leading-relaxed">
+
+            <p className="ontor-p-sm text-[#27221A]/75 max-w-[440px] leading-[1.5]">
               {locale === "en"
-                ? "Choose your occasion, expected guest count, preferred neighborhood or venue, and optional travel add-ons. We will prepare a free itemised BDT quotation for your brief."
-                : "আপনার ইভেন্ট, অতিথি সংখ্যা, পছন্দের এলাকা বা ভেন্যু এবং প্রয়োজনীয় অতিরিক্ত সেবা বেছে নিন। আমরা বিনামূল্যে বিস্তারিত বাজেট তৈরি করে দেব।"}
+                ? "Choose your occasion, expected guest count, preferred date, neighborhood or listed venue, and travel add-ons. Our Dhaka team replies with a free itemised BDT quotation."
+                : "আপনার ইভেন্ট, অতিথি সংখ্যা, সম্ভাব্য তারিখ, পছন্দের এলাকা বা ভেন্যু এবং প্রয়োজনীয় অতিরিক্ত সেবা বেছে নিন। আমাদের ঢাকা টিম বিনামূল্যে বিস্তারিত BDT কোটেশন পাঠাবে।"}
             </p>
           </div>
 
-          <div className="rounded-2xl bg-gradient-to-br from-navy via-[#1a3552] to-teal p-6 text-white shadow-lg space-y-4">
-            <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-gold">
-              <Building2 className="h-5 w-5" />
-            </div>
-            <h3 className="text-lg font-bold">
-              {locale === "en"
-                ? "Pick a Listed Venue or Bring Your Own"
-                : "তালিকাভুক্ত ভেন্যু বাছাই করুন বা নিজস্ব ভেন্যু ব্যবহার করুন"}
-            </h3>
-            <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
-              {locale === "en"
-                ? `Browse ${VENUES.length} vetted 5-star hotels, convention halls, private clubs, Cox's Bazar beach resorts, and Sundarbans river vessels, or tell us if you already have your own space.`
-                : `৫-তারকা হোটেল, কনভেনশন হল, প্রাইভেট ক্লাব, কক্সবাজার রিসোর্ট ও সুন্দরবন ক্রুজসহ ${VENUES.length}টি তালিকাভুক্ত ভেন্যু খুঁজুন, অথবা আপনার নিজস্ব ভেন্যুর কথা জানান।`}
-            </p>
-            <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-medium text-gold">
-              <span className="rounded-full bg-white/10 px-3 py-1">
-                {VENUES.length} {locale === "en" ? "Listed Venues" : "তালিকাভুক্ত ভেন্যু"}
+          {/* Stone Venue Coverage Card */}
+          <div className="bg-[#F3EDE2] border border-[#27221A]/20 p-6 md:p-7 space-y-6">
+            <div className="flex items-center justify-between gap-3">
+              <span className="inline-block bg-[#27221A] text-[#FCF6EC] px-2 py-0.5 ontor-h6">
+                {locale === "en"
+                  ? `${VENUES.length} LISTED VENUES`
+                  : `${VENUES.length}টি তালিকাভুক্ত ভেন্যু`}
               </span>
-              <span className="rounded-full bg-white/10 px-3 py-1">Dhaka · 22+ Areas</span>
-              <span className="rounded-full bg-white/10 px-3 py-1">Cox&apos;s Bazar</span>
-              <span className="rounded-full bg-white/10 px-3 py-1">Sundarbans</span>
+              <span className="ontor-h6 text-[#27221A]/55">
+                {locale === "en" ? "BDT · NO HIDDEN FEES" : "BDT · স্বচ্ছ বাজেট"}
+              </span>
             </div>
+
+            <h3 className="ontor-h4 text-[#27221A]">
+              {locale === "en"
+                ? "Pick a listed venue or bring your own space"
+                : "তালিকাভুক্ত ভেন্যু বেছে নিন বা নিজস্ব ভেন্যু ব্যবহার করুন"}
+            </h3>
+
+            <p className="ontor-p-sm text-[#27221A]/70 leading-[1.45]">
+              {locale === "en"
+                ? `Filter ${VENUES.length} vetted 5-star hotels, convention halls, private clubs, Cox's Bazar beach resorts, and Sundarbans river vessels, or host at your own home or rooftop.`
+                : `৫-তারকা হোটেল, কনভেনশন হল, প্রাইভেট ক্লাব, কক্সবাজার বিচ রিসোর্ট ও সুন্দরবন রিভার ক্রুজসহ ${VENUES.length}টি ভেন্যু খুঁজুন, অথবা নিজস্ব বাসা বা রুফটপে আয়োজন করুন।`}
+            </p>
+
+            <div className="border-t border-[#27221A]/20">
+              <div className="py-3 border-b border-[#27221A]/20 flex items-center justify-between gap-4">
+                <span className="ontor-h6 text-[#27221A]/55">
+                  {locale === "en" ? "DHAKA NETWORK" : "ঢাকা নেটওয়ার্ক"}
+                </span>
+                <span className="ontor-h6 text-[#27221A]">
+                  {locale === "en" ? "22+ NEIGHBORHOODS" : "২২+ এলাকা"}
+                </span>
+              </div>
+              <div className="py-3 border-b border-[#27221A]/20 flex items-center justify-between gap-4">
+                <span className="ontor-h6 text-[#27221A]/55">
+                  {locale === "en" ? "DESTINATIONS" : "ডেস্টিনেশন"}
+                </span>
+                <span className="ontor-h6 text-[#27221A]">
+                  {locale === "en"
+                    ? "COX'S BAZAR & SUNDARBANS"
+                    : "কক্সবাজার ও সুন্দরবন"}
+                </span>
+              </div>
+              <div className="py-3 flex items-center justify-between gap-4">
+                <span className="ontor-h6 text-[#27221A]/55">
+                  {locale === "en" ? "QUOTE TURNAROUND" : "কোটেশন সময়"}
+                </span>
+                <span className="ontor-h6 text-[#27221A]">
+                  {locale === "en" ? "UNDER 24 HOURS" : "২৪ ঘণ্টার মধ্যে"}
+                </span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => openEnquiry()}
+              className="ontor-circle-btn ontor-circle-btn--dark"
+            >
+              <span className="ontor-circle-btn__box">
+                {locale === "en" ? "TALK TO A PLANNER" : "প্ল্যানারের সাথে কথা বলুন"}
+              </span>
+              <span className="ontor-circle-btn__circle">
+                <ArrowRightIcon className="h-3.5 w-3.5" />
+              </span>
+            </button>
           </div>
         </div>
 
-        {/* Right planner card */}
+        {/* Right Interactive Architectural Configurator */}
         <div className="lg:col-span-7">
           <form
             onSubmit={handlePlanSubmit}
-            className="rounded-2xl border border-card-border bg-white p-6 md:p-8 shadow-xl space-y-5"
+            className="border border-[#27221A]/20 bg-[#FCF6EC] p-6 md:p-8 space-y-6"
           >
-            <div className="flex items-center justify-between border-b border-card-border pb-4">
-              <div>
-                <h3 className="text-xl font-bold text-navy">
-                  {locale === "en" ? "Design Your Event" : "আপনার ইভেন্ট সাজান"}
+            {/* Header Bar */}
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#27221A]/20 pb-5">
+              <div className="space-y-1.5">
+                <span className="inline-block bg-[#27221A] text-[#FCF6EC] px-2 py-0.5 ontor-h6">
+                  {locale === "en" ? "STEP 01 / 02" : "ধাপ ০১ / ০২"}
+                </span>
+                <h3 className="ontor-h3 text-[#27221A]">
+                  {locale === "en" ? "Design your event" : "আপনার ইভেন্ট সাজান"}
                 </h3>
-                <p className="text-xs text-navy/65">
-                  {locale === "en"
-                    ? "Step 1 of 2 · Select your preferences for a free BDT quote"
-                    : "ধাপ ১ / ২ · ফ্রি কোটেশনের জন্য পছন্দগুলো নির্বাচন করুন"}
-                </p>
               </div>
-              <Sparkles className="h-6 w-6 text-gold shrink-0" />
+              <span className="ontor-h6 text-[#27221A]/55 pt-1">
+                {locale === "en"
+                  ? "FREE ITEMISED BDT QUOTE"
+                  : "ফ্রি বিস্তারিত BDT কোটেশন"}
+              </span>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label className="block text-xs font-semibold text-navy mb-1.5">
-                  {locale === "en" ? "Event type" : "ইভেন্টের ধরন"}
+            {/* Occasion + Guests + Date */}
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div className="sm:col-span-3 md:col-span-1">
+                <label
+                  htmlFor="planner-occasion"
+                  className="block ontor-h6 text-[#27221A]/75 mb-2"
+                >
+                  {locale === "en" ? "EVENT TYPE" : "ইভেন্টের ধরন"}
                 </label>
                 <select
+                  id="planner-occasion"
                   value={occasionSlug}
                   onChange={(e) => setOccasionSlug(e.target.value)}
-                  className="w-full rounded-lg border border-card-border bg-white px-3.5 py-2.5 text-sm text-navy focus:border-teal focus:outline-none"
+                  className="w-full rounded-none border border-[#27221A]/25 bg-[#FCF6EC] px-3.5 py-3 text-sm font-medium text-[#27221A] focus:border-[#27221A] focus:outline-none transition-colors"
                 >
                   {OCCASIONS.map((item) => (
                     <option key={item.id} value={item.id}>
@@ -240,59 +353,118 @@ export function EventPlanner() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-navy mb-1.5">
-                  {locale === "en" ? "Expected guests" : "আনুমানিক অতিথি"}
+                <label
+                  htmlFor="planner-guests"
+                  className="block ontor-h6 text-[#27221A]/75 mb-2"
+                >
+                  {locale === "en" ? "EXPECTED GUESTS" : "আনুমানিক অতিথি"}
                 </label>
                 <div className="relative">
-                  <Users className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-navy/45" />
+                  <Users className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#27221A]/45" />
                   <input
+                    id="planner-guests"
                     type="number"
                     min={1}
                     max={100000}
                     value={guests}
                     onChange={(e) => setGuests(Math.max(1, Number(e.target.value) || 1))}
-                    className="w-full rounded-lg border border-card-border bg-white pl-9 pr-3.5 py-2.5 text-sm text-navy focus:border-teal focus:outline-none"
+                    className="w-full rounded-none border border-[#27221A]/25 bg-[#FCF6EC] pl-9 pr-3.5 py-3 text-sm font-medium text-[#27221A] focus:border-[#27221A] focus:outline-none transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="planner-date"
+                  className="block ontor-h6 text-[#27221A]/75 mb-2"
+                >
+                  {locale === "en" ? "PREFERRED DATE (OPTIONAL)" : "সম্ভাব্য তারিখ (ঐচ্ছিক)"}
+                </label>
+                <div className="relative">
+                  <Calendar className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#27221A]/45" />
+                  <input
+                    id="planner-date"
+                    type="date"
+                    value={eventDate}
+                    onChange={(e) => setEventDate(e.target.value)}
+                    className="w-full rounded-none border border-[#27221A]/25 bg-[#FCF6EC] pl-9 pr-3 py-3 text-sm font-medium text-[#27221A] focus:border-[#27221A] focus:outline-none transition-colors"
                   />
                 </div>
               </div>
             </div>
 
+            {/* Venue Mode Tabs */}
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="ontor-h6 text-[#27221A]/75">
+                  {locale === "en" ? "VENUE PREFERENCE MODE" : "ভেন্যু নির্বাচনের ধরন"}
+                </span>
+                <span className="ontor-h6 text-[#D2942D]">{venueMode}</span>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 border border-[#27221A]/25 divide-x divide-y sm:divide-y-0 divide-[#27221A]/20">
+                {VENUE_MODE_TABS.map((tab) => {
+                  const isActive = venueMode === tab.mode;
+                  return (
+                    <button
+                      key={tab.mode}
+                      type="button"
+                      onClick={() => handleVenueModeSelect(tab.mode)}
+                      className={`px-3 py-2.5 ontor-h6 text-center transition-colors cursor-pointer ${
+                        isActive
+                          ? "bg-[#27221A] text-[#FCF6EC]"
+                          : "bg-[#F3EDE2]/60 text-[#27221A] hover:bg-[#F3EDE2]"
+                      }`}
+                    >
+                      {tab.label[locale]}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             {/* Expandable Live Venue Finder */}
-            <div className="rounded-xl border border-card-border bg-ivory/60 overflow-hidden">
+            <div className="border border-[#27221A]/20 bg-[#F3EDE2]/55">
               <button
                 type="button"
                 onClick={() => setVenueAccordionOpen((prev) => !prev)}
-                className="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left hover:bg-ivory transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between gap-3 px-4 py-4 text-left hover:bg-[#F3EDE2] transition-colors cursor-pointer"
                 aria-expanded={venueAccordionOpen}
               >
-                <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-teal">
+                <div className="space-y-1 min-w-0">
+                  <div className="ontor-h6 text-[#27221A]/60">
                     {locale === "en"
-                      ? `Preferred venue (${VENUES.length} listed venues)`
-                      : `পছন্দের ভেন্যু (${VENUES.length}টি তালিকাভুক্ত ভেন্যু)`}
+                      ? `LIVE VENUE DIRECTORY (${VENUES.length} LISTED)`
+                      : `লাইভ ভেন্যু ডিরেক্টরি (${VENUES.length}টি তালিকাভুক্ত)`}
                   </div>
-                  <div className="text-sm font-semibold text-navy">
+                  <div className="text-sm font-semibold text-[#27221A] truncate">
                     {displayVenueSummary()}
                   </div>
                 </div>
-                <ChevronDown
-                  className={`h-5 w-5 text-navy/60 transition-transform ${
-                    venueAccordionOpen ? "rotate-180" : ""
-                  }`}
-                />
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center border border-[#27221A]/25 text-[#27221A]">
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform duration-300 ${
+                      venueAccordionOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </span>
               </button>
 
               {venueAccordionOpen && (
-                <div className="border-t border-card-border bg-white p-4 space-y-4">
+                <div className="border-t border-[#27221A]/20 bg-[#FCF6EC] p-4 md:p-5 space-y-4">
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
-                      <label className="block text-[11px] font-semibold text-navy/80 mb-1">
-                        {locale === "en" ? "Preferred area" : "পছন্দের এলাকা"}
+                      <label
+                        htmlFor="planner-area"
+                        className="block ontor-h6 text-[#27221A]/70 mb-1.5"
+                      >
+                        {locale === "en" ? "PREFERRED AREA" : "পছন্দের এলাকা"}
                       </label>
                       <select
+                        id="planner-area"
                         value={selectedArea}
                         onChange={(e) => handleAreaChange(e.target.value)}
-                        className="w-full rounded-lg border border-card-border bg-white px-3 py-2 text-xs text-navy focus:border-teal focus:outline-none"
+                        className="w-full rounded-none border border-[#27221A]/25 bg-[#FCF6EC] px-3 py-2.5 text-xs font-medium text-[#27221A] focus:border-[#27221A] focus:outline-none"
                       >
                         <option value="All areas">
                           {locale === "en" ? "All areas" : "সকল এলাকা"}
@@ -306,12 +478,16 @@ export function EventPlanner() {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-semibold text-navy/80 mb-1">
-                        {locale === "en" ? "Search venues" : "ভেন্যু খুঁজুন"}
+                      <label
+                        htmlFor="planner-search"
+                        className="block ontor-h6 text-[#27221A]/70 mb-1.5"
+                      >
+                        {locale === "en" ? "SEARCH VENUES" : "ভেন্যু খুঁজুন"}
                       </label>
                       <div className="relative">
-                        <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-navy/45" />
+                        <Search className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#27221A]/45" />
                         <input
+                          id="planner-search"
                           type="text"
                           value={venueQuery}
                           onChange={(e) => setVenueQuery(e.target.value)}
@@ -320,72 +496,36 @@ export function EventPlanner() {
                               ? "e.g. Sheraton, ICCB, Resort"
                               : "যেমন: শেরাটন, আইসিসিবি"
                           }
-                          className="w-full rounded-lg border border-card-border pl-8 pr-3 py-2 text-xs text-navy focus:border-teal focus:outline-none"
+                          className="w-full rounded-none border border-[#27221A]/25 bg-[#FCF6EC] pl-8 pr-3 py-2.5 text-xs font-medium text-[#27221A] placeholder:text-[#27221A]/40 focus:border-[#27221A] focus:outline-none"
                         />
                       </div>
                     </div>
                   </div>
 
-                  {/* Quick fallback choices */}
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setVenueMode("RECOMMEND");
-                        setSelectedVenueId(undefined);
-                        setSelectedVenueLabel("Please recommend a venue");
-                        setVenueAccordionOpen(false);
-                      }}
-                      className={`rounded-full px-3 py-1 text-xs font-medium border cursor-pointer transition-colors ${
-                        venueMode === "RECOMMEND"
-                          ? "bg-navy text-white border-navy"
-                          : "bg-ivory text-navy border-card-border hover:border-teal"
-                      }`}
-                    >
-                      {locale === "en" ? "Please recommend a venue" : "ভেন্যু সুপারিশ করুন"}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setVenueMode("OWN_VENUE");
-                        setSelectedVenueId(undefined);
-                        setSelectedVenueLabel("I have my own venue");
-                        setVenueAccordionOpen(false);
-                      }}
-                      className={`rounded-full px-3 py-1 text-xs font-medium border cursor-pointer transition-colors ${
-                        venueMode === "OWN_VENUE"
-                          ? "bg-navy text-white border-navy"
-                          : "bg-ivory text-navy border-card-border hover:border-teal"
-                      }`}
-                    >
-                      {locale === "en" ? "I have my own venue" : "আমার নিজস্ব ভেন্যু আছে"}
-                    </button>
-                  </div>
-
-                  <div className="flex items-center justify-between text-[11px] font-medium text-navy/65">
+                  <div className="flex items-center justify-between ontor-h6 text-[#27221A]/65">
                     <span>
                       {locale === "en"
-                        ? `Matching venues: ${liveVenues.length} of ${VENUES.length} listed venues`
-                        : `পাওয়া ভেন্যু: ${liveVenues.length}টি (মোট ${VENUES.length}টি তালিকাভুক্ত ভেন্যু)`}
+                        ? `MATCHING VENUES: ${liveVenues.length} OF ${VENUES.length}`
+                        : `পাওয়া ভেন্যু: ${liveVenues.length}টি (মোট ${VENUES.length}টি)`}
                     </span>
                     {loadingVenues && (
-                      <span className="inline-flex items-center gap-1 text-teal">
+                      <span className="inline-flex items-center gap-1.5 text-[#D2942D]">
                         <Loader2 className="h-3 w-3 animate-spin" />
-                        {locale === "en" ? "Updating..." : "হালনাগাদ হচ্ছে..."}
+                        {locale === "en" ? "UPDATING" : "হালনাগাদ হচ্ছে"}
                       </span>
                     )}
                   </div>
 
-                  <div className="max-h-56 overflow-y-auto divide-y divide-card-border rounded-lg border border-card-border">
+                  <div className="max-h-60 overflow-y-auto divide-y divide-[#27221A]/15 border border-[#27221A]/20 bg-[#FCF6EC]">
                     {liveVenues.length === 0 ? (
-                      <div className="p-4 text-xs text-navy/65 text-center">
+                      <div className="p-5 text-xs text-[#27221A]/70 text-center">
                         {selectedArea === "My area is not listed"
                           ? locale === "en"
-                            ? "No problem. Describe your neighborhood or venue in the next step and we will scout options for you."
-                            : "কোনো সমস্যা নেই। পরবর্তী ধাপে আপনার এলাকার নাম লিখুন, আমরা ভেন্যু খুঁজে দেব।"
+                            ? "No problem. Describe your neighborhood or venue in the next step and our Dhaka team will scout options for you."
+                            : "কোনো সমস্যা নেই। পরবর্তী ধাপে আপনার এলাকার নাম লিখুন, আমাদের ঢাকা টিম ভেন্যু খুঁজে দেবে।"
                           : locale === "en"
-                          ? 'No venues match that filter. Select "I have my own venue" or "Please recommend a venue" above.'
-                          : "এই ফিল্টারে কোনো ভেন্যু পাওয়া যায়নি।"}
+                          ? 'No venues match that filter. Select "Own Venue" or "Recommend" above.'
+                          : "এই ফিল্টারে কোনো ভেন্যু পাওয়া যায়নি। উপরে নিজস্ব ভেন্যু বা সুপারিশ নির্বাচন করুন।"}
                       </div>
                     ) : (
                       liveVenues.map((venue) => {
@@ -395,29 +535,30 @@ export function EventPlanner() {
                         return (
                           <div
                             key={venue.id}
-                            className={`flex flex-wrap items-center justify-between gap-2 p-3 text-xs transition-colors ${
-                              active ? "bg-teal/10" : "hover:bg-ivory/70"
+                            className={`flex flex-wrap items-center justify-between gap-3 p-3.5 text-xs transition-colors ${
+                              active ? "bg-[#F3EDE2]" : "hover:bg-[#F3EDE2]/50"
                             }`}
                           >
-                            <div className="space-y-0.5 min-w-0">
-                              <div className="font-semibold text-navy truncate">
+                            <div className="space-y-1 min-w-0">
+                              <div className="font-semibold text-[#27221A] truncate">
                                 {venue.name}
                               </div>
-                              <div className="flex flex-wrap items-center gap-x-2 text-[11px] text-navy/65">
-                                <span className="inline-flex items-center gap-0.5">
-                                  <MapPin className="h-3 w-3 text-teal" />
+                              <div className="flex flex-wrap items-center gap-x-2 text-[11px] text-[#27221A]/65">
+                                <span className="inline-flex items-center gap-1">
+                                  <MapPin className="h-3 w-3 text-[#D2942D]" />
                                   {venue.area}
                                 </span>
                                 <span>· {venue.type}</span>
                                 <span>· {venue.capacity} guests</span>
                               </div>
                             </div>
+
                             <div className="flex items-center gap-2 shrink-0">
                               <a
                                 href={venue.mapUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 rounded border border-card-border px-2 py-1 text-[11px] text-navy hover:border-teal hover:text-teal"
+                                className="inline-flex items-center gap-1 border border-[#27221A]/25 px-2.5 py-1.5 ontor-h6 text-[#27221A] hover:border-[#27221A] hover:bg-[#27221A] hover:text-[#FCF6EC] transition-colors"
                               >
                                 <ExternalLink className="h-3 w-3" />
                                 Maps
@@ -433,15 +574,19 @@ export function EventPlanner() {
                                   }
                                   setVenueAccordionOpen(false);
                                 }}
-                                className="inline-flex items-center gap-1 rounded bg-navy px-2.5 py-1 text-[11px] font-medium text-white hover:bg-teal cursor-pointer"
+                                className={`inline-flex items-center gap-1 border px-3 py-1.5 ontor-h6 cursor-pointer transition-colors ${
+                                  active
+                                    ? "bg-[#D2942D] border-[#D2942D] text-[#27221A]"
+                                    : "bg-[#27221A] border-[#27221A] text-[#FCF6EC] hover:bg-[#D2942D] hover:border-[#D2942D] hover:text-[#27221A]"
+                                }`}
                               >
                                 {active && <Check className="h-3 w-3" />}
                                 {active
                                   ? locale === "en"
-                                    ? "Selected"
+                                    ? "SELECTED"
                                     : "নির্বাচিত"
                                   : locale === "en"
-                                  ? "Choose"
+                                  ? "CHOOSE"
                                   : "বেছে নিন"}
                               </button>
                             </div>
@@ -454,50 +599,89 @@ export function EventPlanner() {
               )}
             </div>
 
-            {/* Optional Add-ons */}
-            <div className="grid gap-3 sm:grid-cols-2">
-              <label className="flex items-center gap-2.5 rounded-xl border border-card-border bg-white p-3.5 text-sm font-medium text-navy cursor-pointer hover:border-teal transition-colors">
-                <input
-                  type="checkbox"
-                  checked={transport}
-                  onChange={(e) => setTransport(e.target.checked)}
-                  className="h-4 w-4 rounded border-card-border text-teal focus:ring-teal"
-                />
-                <span>{locale === "en" ? "Transportation" : "পরিবহন ব্যবস্থা"}</span>
-              </label>
-              <label className="flex items-center gap-2.5 rounded-xl border border-card-border bg-white p-3.5 text-sm font-medium text-navy cursor-pointer hover:border-teal transition-colors">
-                <input
-                  type="checkbox"
-                  checked={accommodation}
-                  onChange={(e) => setAccommodation(e.target.checked)}
-                  className="h-4 w-4 rounded border-card-border text-teal focus:ring-teal"
-                />
-                <span>{locale === "en" ? "Accommodation" : "আবাসন ব্যবস্থা"}</span>
-              </label>
+            {/* Optional Travel Add-ons */}
+            <div className="space-y-2.5">
+              <span className="block ontor-h6 text-[#27221A]/75">
+                {locale === "en" ? "OPTIONAL TRAVEL ADD-ONS" : "ঐচ্ছিক ভ্রমণ ও আবাসন"}
+              </span>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label
+                  className={`flex items-center justify-between gap-3 border p-4 cursor-pointer transition-colors ${
+                    transport
+                      ? "border-[#27221A] bg-[#F3EDE2]"
+                      : "border-[#27221A]/20 bg-[#FCF6EC] hover:border-[#27221A]/50"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <input
+                      type="checkbox"
+                      checked={transport}
+                      onChange={(e) => setTransport(e.target.checked)}
+                      className="h-4 w-4 accent-[#27221A]"
+                    />
+                    <span className="text-sm font-medium text-[#27221A]">
+                      {locale === "en" ? "Transportation" : "পরিবহন ব্যবস্থা"}
+                    </span>
+                  </div>
+                  <span className="ontor-h6 text-[#27221A]/50">
+                    {locale === "en" ? "CARS / COACH" : "গাড়ি / বাস"}
+                  </span>
+                </label>
+
+                <label
+                  className={`flex items-center justify-between gap-3 border p-4 cursor-pointer transition-colors ${
+                    accommodation
+                      ? "border-[#27221A] bg-[#F3EDE2]"
+                      : "border-[#27221A]/20 bg-[#FCF6EC] hover:border-[#27221A]/50"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <input
+                      type="checkbox"
+                      checked={accommodation}
+                      onChange={(e) => setAccommodation(e.target.checked)}
+                      className="h-4 w-4 accent-[#27221A]"
+                    />
+                    <span className="text-sm font-medium text-[#27221A]">
+                      {locale === "en" ? "Accommodation" : "আবাসন ব্যবস্থা"}
+                    </span>
+                  </div>
+                  <span className="ontor-h6 text-[#27221A]/50">
+                    {locale === "en" ? "HOTEL BLOCKS" : "হোটেল রুম"}
+                  </span>
+                </label>
+              </div>
             </div>
 
-            <button type="submit" className="btn-gold w-full py-3.5 text-sm md:text-base">
-              {locale === "en"
-                ? "Send My Plan & Get a Free Quote"
-                : "আমার পরিকল্পনা পাঠিয়ে ফ্রি কোটেশন নিন"}
+            {/* Primary Architectural Submit CTA */}
+            <button
+              type="submit"
+              className="ontor-rect-btn ontor-rect-btn--solid-dark w-full"
+            >
+              <span>
+                {locale === "en"
+                  ? "SEND MY PLAN & GET A FREE QUOTE"
+                  : "আমার পরিকল্পনা পাঠিয়ে ফ্রি কোটেশন নিন"}
+              </span>
+              <ArrowRightIcon className="h-4 w-4" />
             </button>
 
             {hasSubmittedOnce && (
               <div className="text-center pt-1">
                 <Link
                   href="/my"
-                  className="text-xs font-semibold text-teal hover:underline"
+                  className="ontor-h6 text-[#27221A] underline underline-offset-4 hover:text-[#D2942D] transition-colors"
                 >
                   {locale === "en"
-                    ? "Continue in my account →"
+                    ? "CONTINUE IN MY ACCOUNT →"
                     : "আমার অ্যাকাউন্টে এগিয়ে যান →"}
                 </Link>
               </div>
             )}
 
-            <p className="text-[11px] text-center text-navy/60">
+            <p className="text-[11px] text-center text-[#27221A]/60 leading-relaxed">
               {locale === "en"
-                ? "Venue preferences are not reservations; bookings require review and an approved advance payment."
+                ? "Venue preferences are not reservations; bookings require team review and an approved advance payment."
                 : "ভেন্যু পছন্দ কোনো চূড়ান্ত বুকিং নয়; রিভিউ ও অগ্রিম পেমেন্টের পর বুকিং নিশ্চিত হয়।"}
             </p>
           </form>

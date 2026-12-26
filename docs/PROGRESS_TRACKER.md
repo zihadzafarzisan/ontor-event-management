@@ -2,8 +2,8 @@
 
 > **Repository:** `https://github.com/zihadzafarzisan/ontor-event-management.git`  
 > **Active Branch:** `main`  
-> **Last Updated:** 2026-12-23  
-> **Current Status:** Phase 2 Commercial & Operations Automation Complete (`43/43` unit tests passing across 6 suites, `tsc --noEmit` & `next build` green)
+> **Last Updated:** 2026-12-27  
+> **Current Status:** Ontor Editorial Homepage & Global Chrome Redesign Complete (`43/43` unit tests passing across 6 suites, `tsc --noEmit` & `next build` green, 1440x900 live visual QA passed)
 
 ---
 
@@ -18,6 +18,8 @@
 | **Copy Cleanup** | Removed AI-slop phrasing and em dashes across storefront UI, data catalog, and documentation | **Done** | `3a12626` | Storefront and docs audited, zero em dashes remaining |
 | **Modular Feature Split** | Split monoliths (`site.ts`, `HomeClient.tsx`, `ClientPortalDashboard.tsx`, `AdminDashboard.tsx`, `store.ts`) into standalone `src/data/*`, `src/features/*`, and `src/server/repositories/*` modules + `docs/FEATURE_MAP.md` | **Done** | `5308844..e4e3d50` | `tsc --noEmit`, `27/27` Vitest, `next build` all exit 0 |
 | **Phase 2 Growth** | Pure TS BDT PDF Quotation Export, Resend bilingual emails, Password Reset, Bulk CSV Guest Import & Public `/rsvp/[token]`, SSLCommerz/bKash/Nagad online BDT payments + HMAC webhooks + Sandbox Checkout, WhatsApp Cloud API & Threaded Booking Messages, Admin CMS CRUD, User RBAC & Audit Logs | **Done** | 6 segmented commits | `tsc --noEmit`, `43/43` Vitest, `next build` (34/34 pages) all exit 0 |
+| **Fitosauna UI/UX Clone (`/fitosauna`)** | Reverse-engineered `fitosauna.com` standalone frontend clone with Lenis smooth scrolling, GSAP ScrollTrigger pinned sections, volumetric steam `<canvas>`, SplitText masked reveals, interactive accordion, comparison table, cert hover track, vertical-rail testimonials, split-word CTA, and dark-veil footer | **Done** | Pending commit | `tsc --noEmit`, `43/43` Vitest, `next build` + live browser inspection |
+| **Ontor Editorial Redesign (`/`)** | Applied Fitosauna architectural design language (`Archivo` / `Archivo Narrow`, `#FCF6EC` linen, `#27221A` espresso, `#F3EDE2` stone, `#D2942D` amber) across `layout.tsx`, `globals.css`, `SiteHeader`, `SiteFooter`, `FloatingUI`, `HomeClient` (Lenis + GSAP ScrollTrigger), `EventPlanner`, all 8 homepage sections, and 10 high-resolution Bangladeshi event photographs in `public/ontor-events/` + `src/data/gallery.ts` | **Done** | Pending commit | `tsc --noEmit`, `43/43` Vitest, `next build` (35/35 pages), 1440x900 live QA (`/` & `/fitosauna`) |
 | **Phase 3 Scale & Launch** | Real licensed photography CDN migration, Playwright E2E (`TC-01`–`TC-35`), k6 load testing, WCAG 2.2 AA audit, Cloudflare DNS/TLS + Vercel `sin1` production cutover | **Pending** | - | Planned |
 
 ---

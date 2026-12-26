@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
+  /* Backward-compatible palette for /my, /admin, /services, /faq, and legal routes */
   --color-navy: #10243a;
   --color-navy-light: #1a3552;
   --color-gold: #d4b475;
@@ -11,7 +12,32 @@
   --color-notice-bg: #fff4d9;
   --color-notice-text: #563b0e;
   --color-card-border: #e0ded8;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Ontor editorial palette */
+  --color-linen: #fcf6ec;
+  --color-espresso: #27221a;
+  --color-stone: #f3ede2;
+  --color-amber: #d2942d;
+  --color-ochre: #b37d23;
+
+  --font-sans: var(--font-archivo), system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-narrow: var(--font-archivo-narrow), "Archivo Narrow", sans-serif;
+}
+
+:root {
+  --ontor-linen: #FCF6EC;
+  --ontor-espresso: #27221A;
+  --ontor-stone: #F3EDE2;
+  --ontor-amber: #D2942D;
+  --ontor-ochre: #B37D23;
+  --ontor-hairline: rgba(39, 34, 26, 0.2);
+  --ontor-hairline-light: rgba(252, 246, 236, 0.22);
+
+  --ontor-heading: var(--font-archivo-narrow), "Archivo Narrow", sans-serif;
+  --ontor-body: var(--font-archivo), "Archivo", system-ui, sans-serif;
+
+  --ontor-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ontor-ease-wipe: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 html {
@@ -19,11 +45,18 @@ html {
 }
 
 body {
-  background-color: #f7f5f0;
-  color: #10243a;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  line-height: 1.6;
+  background-color: var(--ontor-linen);
+  color: var(--ontor-espresso);
+  font-family: var(--font-archivo), system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+/* ==========================================================================
+   BACKWARD-COMPATIBLE LAYOUT & UTILITY CLASSES (Portal, Admin, Sub-pages)
+   ========================================================================== */
 
 .section-container {
   max-width: 1320px;
@@ -111,4 +144,450 @@ body {
 .btn-outline-navy:hover {
   background-color: #10243a;
   color: #ffffff;
+}
+
+/* ==========================================================================
+   ONTOR EDITORIAL TYPOGRAPHY SCALE
+   ========================================================================== */
+
+.ontor-h1 {
+  font-family: var(--ontor-body);
+  font-size: clamp(2.8rem, 6.11vw, 5.8rem);
+  line-height: 0.88;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.ontor-h2 {
+  font-family: var(--ontor-body);
+  font-size: clamp(2rem, 3.889vw, 3.7rem);
+  line-height: 0.96;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.ontor-h3 {
+  font-family: var(--ontor-body);
+  font-size: clamp(1.5rem, 2.5vw, 2.3rem);
+  line-height: 1.06;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.ontor-h4 {
+  font-family: var(--ontor-body);
+  font-size: clamp(1.2rem, 1.667vw, 1.55rem);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.ontor-h5,
+.ontor-eyebrow,
+.ontor-label {
+  font-family: var(--ontor-heading);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ontor-h6 {
+  font-family: var(--ontor-heading);
+  font-size: 0.625rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ontor-p {
+  font-family: var(--ontor-body);
+  font-size: 1rem;
+  line-height: 1.38;
+  font-weight: 500;
+}
+
+.ontor-p-sm {
+  font-family: var(--ontor-body);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.ontor-watermark {
+  font-family: var(--ontor-body);
+  font-size: clamp(4rem, 20vw, 19rem);
+  line-height: 0.82;
+  font-weight: 500;
+  letter-spacing: -0.08em;
+  color: var(--ontor-linen);
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* ---- Split-Line Masked Text Reveal ---- */
+.ontor-split-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.ontor-split-line > span {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   HEADER CHROME & DYNAMIC CONTRAST SWITCHING
+   ========================================================================== */
+
+.ontor-header {
+  height: 88px;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 90;
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, backdrop-filter 0.35s ease;
+}
+
+@media (min-width: 768px) {
+  .ontor-header {
+    padding: 0 1.5rem;
+  }
+}
+
+.ontor-header.is-light {
+  color: var(--ontor-linen);
+  border-bottom: 1px solid var(--ontor-hairline-light);
+  background-color: rgba(39, 34, 26, 0.12);
+}
+
+.ontor-header.is-light.is-sticky {
+  background-color: rgba(39, 34, 26, 0.28);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+}
+
+.ontor-header.is-dark {
+  color: var(--ontor-espresso);
+  border-bottom: 1px solid var(--ontor-hairline);
+  background-color: rgba(252, 246, 236, 0.9);
+}
+
+.ontor-header.is-dark.is-sticky {
+  background-color: rgba(252, 246, 236, 0.84);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+}
+
+/* ==========================================================================
+   INTERACTIVE CURTAIN CELLS, BUTTONS, WIPES & CERTIFICATE REVEALS
+   ========================================================================== */
+
+.ontor-curtain-cell {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.ontor-curtain-cell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--ontor-espresso);
+  transform: translateY(102%);
+  transition: transform 0.36s var(--ontor-ease-expo);
+}
+
+.ontor-curtain-cell:hover,
+.ontor-curtain-cell.is-active {
+  color: var(--ontor-linen);
+}
+
+.ontor-curtain-cell:hover::before,
+.ontor-curtain-cell.is-active::before {
+  transform: translateY(0%);
+}
+
+.ontor-header.is-light .ontor-curtain-cell::before {
+  background-color: var(--ontor-linen);
+}
+
+.ontor-header.is-light .ontor-curtain-cell:hover,
+.ontor-header.is-light .ontor-curtain-cell.is-active {
+  color: var(--ontor-espresso);
+}
+
+.ontor-header.is-dark .ontor-curtain-cell::before {
+  background-color: var(--ontor-espresso);
+}
+
+.ontor-header.is-dark .ontor-curtain-cell:hover,
+.ontor-header.is-dark .ontor-curtain-cell.is-active {
+  color: var(--ontor-linen);
+}
+
+/* ---- Signature Circle-Arrow CTA Button ---- */
+.ontor-circle-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-decoration: none;
+  font-family: var(--ontor-heading);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ontor-circle-btn__box {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 2rem;
+  border: 1px solid currentColor;
+  z-index: 1;
+  transition: transform 0.38s var(--ontor-ease-expo), color 0.3s ease;
+}
+
+.ontor-circle-btn__box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(102%);
+  transition: transform 0.38s var(--ontor-ease-expo);
+}
+
+.ontor-circle-btn__circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 4px;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  flex-shrink: 0;
+  transition: transform 0.38s var(--ontor-ease-expo), color 0.3s ease, background-color 0.3s ease;
+}
+
+.ontor-circle-btn__circle svg {
+  transition: transform 0.38s var(--ontor-ease-expo);
+}
+
+.ontor-circle-btn--light {
+  color: var(--ontor-linen);
+}
+
+.ontor-circle-btn--light .ontor-circle-btn__box::before {
+  background-color: var(--ontor-linen);
+}
+
+.ontor-circle-btn--light:hover .ontor-circle-btn__box {
+  color: var(--ontor-espresso);
+}
+
+.ontor-circle-btn--light:hover .ontor-circle-btn__box::before {
+  transform: translateY(0%);
+}
+
+.ontor-circle-btn--light:hover .ontor-circle-btn__circle {
+  background-color: var(--ontor-linen);
+  color: var(--ontor-espresso);
+  transform: translateX(4px);
+}
+
+.ontor-circle-btn--light:hover .ontor-circle-btn__circle svg {
+  transform: rotate(-45deg);
+}
+
+.ontor-circle-btn--dark {
+  color: var(--ontor-espresso);
+}
+
+.ontor-circle-btn--dark .ontor-circle-btn__box::before {
+  background-color: var(--ontor-espresso);
+}
+
+.ontor-circle-btn--dark:hover .ontor-circle-btn__box {
+  color: var(--ontor-linen);
+}
+
+.ontor-circle-btn--dark:hover .ontor-circle-btn__box::before {
+  transform: translateY(0%);
+}
+
+.ontor-circle-btn--dark:hover .ontor-circle-btn__circle {
+  background-color: var(--ontor-espresso);
+  color: var(--ontor-linen);
+  transform: translateX(4px);
+}
+
+.ontor-circle-btn--dark:hover .ontor-circle-btn__circle svg {
+  transform: rotate(-45deg);
+}
+
+/* ---- Rectangular Curtain Arrow Button ---- */
+.ontor-rect-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 0.9rem 1rem 1rem;
+  font-family: var(--ontor-heading);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  z-index: 1;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.ontor-rect-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(102%);
+  transition: transform 0.36s var(--ontor-ease-expo);
+}
+
+.ontor-rect-btn svg {
+  transition: transform 0.32s var(--ontor-ease-expo);
+}
+
+.ontor-rect-btn:hover::before {
+  transform: translateY(0%);
+}
+
+.ontor-rect-btn:hover svg {
+  transform: translateX(4px);
+}
+
+.ontor-rect-btn--solid-dark {
+  background-color: var(--ontor-espresso);
+  color: var(--ontor-linen);
+  border: 1px solid var(--ontor-espresso);
+}
+
+.ontor-rect-btn--solid-dark::before {
+  background-color: var(--ontor-amber);
+}
+
+.ontor-rect-btn--solid-dark:hover {
+  color: var(--ontor-espresso);
+  border-color: var(--ontor-amber);
+}
+
+.ontor-rect-btn--outline-dark {
+  background-color: transparent;
+  color: var(--ontor-espresso);
+  border: 1px solid var(--ontor-espresso);
+}
+
+.ontor-rect-btn--outline-dark::before {
+  background-color: var(--ontor-espresso);
+}
+
+.ontor-rect-btn--outline-dark:hover {
+  color: var(--ontor-linen);
+}
+
+/* ---- Accordion & Showcase Image Curtain Wipe ---- */
+.ontor-wipe-img {
+  transition: clip-path 0.95s var(--ontor-ease-wipe), transform 1.05s var(--ontor-ease-wipe), opacity 0.45s ease;
+}
+
+/* ---- Standards / Guarantee Card Center-Out Scale Reveal ---- */
+.ontor-cert-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 18.5rem;
+}
+
+.ontor-cert-card__veil {
+  position: absolute;
+  inset: 0.75rem;
+  background-color: var(--ontor-stone);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  transform: scale(0.001);
+  opacity: 0;
+  transition: transform 0.6s var(--ontor-ease-expo), opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.ontor-cert-card:hover .ontor-cert-card__veil,
+.ontor-cert-card:focus-within .ontor-cert-card__veil,
+.ontor-cert-card.is-open .ontor-cert-card__veil {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.ontor-cert-card__logo {
+  transition: transform 0.55s var(--ontor-ease-expo), opacity 0.4s ease;
+}
+
+.ontor-cert-card:hover .ontor-cert-card__logo,
+.ontor-cert-card:focus-within .ontor-cert-card__logo,
+.ontor-cert-card.is-open .ontor-cert-card__logo {
+  transform: scale(0.86);
+  opacity: 0;
+}
+
+/* ---- Dropdown Reveal Animation ---- */
+@keyframes ontorCoRevealIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ontor-dropdown-enter {
+  animation: ontorCoRevealIn 0.24s var(--ontor-ease-expo) forwards;
+}
+
+/* ---- Reduced Motion Guard ---- */
+@media (prefers-reduced-motion: reduce) {
+  .ontor-dropdown-enter {
+    animation: none;
+  }
+  .ontor-curtain-cell::before,
+  .ontor-circle-btn__box::before,
+  .ontor-rect-btn::before,
+  .ontor-cert-card__veil,
+  .ontor-wipe-img {
+    transition-duration: 0.01ms !important;
+  }
 }
