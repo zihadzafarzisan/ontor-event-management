@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
   AlertCircle,
   ArrowLeft,
+  ArrowRight,
   KeyRound,
   Loader2,
   Lock,
@@ -35,12 +36,12 @@ export function AdminAuthGate({
 
   if (checkingAuth) {
     return (
-      <div className="min-h-[65vh] bg-ivory py-20">
-        <div className="section-container flex flex-col items-center justify-center gap-3 text-navy/70">
-          <Loader2 className="h-8 w-8 animate-spin text-teal" />
-          <p className="text-sm font-medium">
+      <div className="min-h-[65vh] bg-[#FCF6EC] py-24">
+        <div className="section-container flex flex-col items-center justify-center gap-3 text-[#27221A]/70">
+          <Loader2 className="h-7 w-7 animate-spin text-[#D2942D]" />
+          <p className="ontor-h6">
             {isEn
-              ? "Verifying staff session..."
+              ? "VERIFYING STAFF SESSION..."
               : "স্টাফ সেশন যাচাই করা হচ্ছে..."}
           </p>
         </div>
@@ -93,139 +94,147 @@ export function AdminAuthGate({
     }
   };
 
+  const inputClass =
+    "w-full border border-[#27221A]/25 bg-transparent px-3.5 py-3 text-sm text-[#27221A] placeholder:text-[#27221A]/40 focus:border-[#27221A] focus:outline-none";
+
   return (
-    <div className="bg-ivory py-12 md:py-20">
+    <div className="bg-[#FCF6EC] text-[#27221A] py-12 md:py-20">
       <div className="section-container max-w-xl">
-        <div className="rounded-2xl border border-card-border bg-white p-6 md:p-8 shadow-xl space-y-6">
-          <div className="flex items-start gap-3.5">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-navy text-gold">
-              <ShieldAlert className="h-6 w-6" />
+        <div className="border border-[#27221A]/25 bg-[#FCF6EC] overflow-hidden">
+          <div className="bg-[#27221A] text-[#FCF6EC] p-6 sm:p-8 flex items-start gap-4">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#D2942D] text-[#D2942D]">
+              <ShieldAlert className="h-5 w-5" />
             </span>
-            <div>
-              <h1 className="text-2xl font-bold text-navy">
+            <div className="space-y-1">
+              <span className="ontor-h6 text-[#D2942D] block">
+                {isEn ? "RESTRICTED STAFF ACCESS" : "সংরক্ষিত স্টাফ প্রবেশাধিকার"}
+              </span>
+              <h1 className="ontor-h3 text-[#FCF6EC]">
                 {isEn
                   ? "Operations Admin Console"
                   : "অপারেশনস অ্যাডমিন কনসোল"}
               </h1>
-              <p className="text-xs text-navy/70">
+              <p className="text-xs text-[#FCF6EC]/70">
                 {isEn
-                  ? "Restricted to Ontor Event Management Coordinators & Admins"
-                  : "শুধুমাত্র অন্তর ইভেন্ট ম্যানেজমেন্টের সমন্বয়কারী ও অ্যাডমিনদের জন্য"}
+                  ? "Ontor Event Management Coordinators & Admins · Banani HQ"
+                  : "অন্তর ইভেন্ট ম্যানেজমেন্টের সমন্বয়কারী ও অ্যাডমিনদের জন্য"}
               </p>
             </div>
           </div>
 
-          {user && !isStaffRole(user.role) && (
-            <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900 space-y-2">
-              <p className="font-semibold">
-                {isEn
-                  ? `Signed in as ${user.fullName} (${user.role})`
-                  : `${user.fullName} (${user.role}) হিসেবে সাইন ইন আছেন`}
-              </p>
-              <p>
-                {isEn
-                  ? "Client accounts cannot access internal operations. Sign in with a staff account below or return to your Client Portal."
-                  : "ক্লায়েন্ট অ্যাকাউন্ট থেকে অ্যাডমিন প্যানেলে প্রবেশ করা যাবে না। নিচে স্টাফ অ্যাকাউন্ট দিয়ে লগইন করুন।"}
-              </p>
-              <Link
-                href="/my"
-                className="inline-flex items-center gap-1 font-semibold text-teal underline"
+          <div className="p-6 sm:p-8 space-y-6">
+            {user && !isStaffRole(user.role) && (
+              <div className="border border-[#D2942D]/60 bg-[#F3EDE2] p-4 text-xs text-[#27221A] space-y-2">
+                <p className="font-semibold">
+                  {isEn
+                    ? `Signed in as ${user.fullName} (${user.role})`
+                    : `${user.fullName} (${user.role}) হিসেবে সাইন ইন আছেন`}
+                </p>
+                <p className="text-[#27221A]/75">
+                  {isEn
+                    ? "Client accounts cannot access internal operations. Sign in with a staff account below or return to your Client Portal."
+                    : "ক্লায়েন্ট অ্যাকাউন্ট থেকে অ্যাডমিন প্যানেলে প্রবেশ করা যাবে না। নিচে স্টাফ অ্যাকাউন্ট দিয়ে লগইন করুন।"}
+                </p>
+                <Link
+                  href="/my"
+                  className="inline-flex items-center gap-1 ontor-h6 text-[#D2942D] underline"
+                >
+                  {isEn
+                    ? "GO TO MY EVENTS PORTAL →"
+                    : "আমার ইভেন্ট পোর্টালে যান →"}
+                </Link>
+              </div>
+            )}
+
+            {/* Demo Staff Credential Helper */}
+            <div className="border border-[#27221A]/20 bg-[#F3EDE2] p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="space-y-1 text-xs">
+                <p className="ontor-h6 text-[#D2942D] flex items-center gap-1.5">
+                  <KeyRound className="h-3.5 w-3.5" />
+                  {isEn ? "DEMO STAFF CREDENTIALS" : "ডেমো স্টাফ তথ্য"}
+                </p>
+                <p className="font-mono text-[#27221A]">
+                  admin@ontorevents.com / OntorAdmin123!
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setEmail("admin@ontorevents.com");
+                  setPassword("OntorAdmin123!");
+                  setAuthError(null);
+                }}
+                className="btn-gold py-2 px-3.5 shrink-0"
               >
-                {isEn
-                  ? "Go to My Events Portal →"
-                  : "আমার ইভেন্ট পোর্টালে যান →"}
+                {isEn ? "FILL STAFF DEMO" : "স্টাফ ডেমো পূরণ করুন"}
+              </button>
+            </div>
+
+            {authError && (
+              <div className="border border-rose-700/40 bg-rose-50 p-3.5 text-xs text-rose-950 flex items-center gap-2">
+                <AlertCircle className="h-4 w-4 shrink-0" />
+                <span>{authError}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleStaffLogin} className="space-y-4">
+              <div>
+                <label className="block ontor-h6 text-[#27221A]/75 mb-1.5">
+                  {isEn ? "STAFF EMAIL" : "স্টাফ ইমেইল"}
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="admin@ontorevents.com"
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="block ontor-h6 text-[#27221A]/75 mb-1.5">
+                  {isEn ? "PASSWORD" : "পাসওয়ার্ড"}
+                </label>
+                <input
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className={inputClass}
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={authSubmitting}
+                className="ontor-rect-btn ontor-rect-btn--solid-dark w-full disabled:opacity-60"
+              >
+                <span className="inline-flex items-center gap-2">
+                  {authSubmitting ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Lock className="h-4 w-4" />
+                  )}
+                  {isEn
+                    ? "SIGN IN TO OPERATIONS CONSOLE"
+                    : "অ্যাডমিন কনসোলে প্রবেশ করুন"}
+                </span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </form>
+
+            <div className="flex items-center justify-between border-t border-[#27221A]/15 pt-4 ontor-h6 text-[#27221A]/70">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1.5 hover:text-[#D2942D]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                {isEn ? "BACK TO WEBSITE" : "ওয়েবসাইটে ফিরুন"}
+              </Link>
+              <Link href="/my" className="text-[#27221A] hover:text-[#D2942D]">
+                {isEn ? "CLIENT PORTAL (/MY)" : "ক্লায়েন্ট পোর্টাল (/my)"}
               </Link>
             </div>
-          )}
-
-          {/* Demo Staff Credential Helper */}
-          <div className="rounded-xl bg-navy p-4 text-white flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="space-y-0.5 text-xs">
-              <p className="font-semibold text-gold flex items-center gap-1.5">
-                <KeyRound className="h-3.5 w-3.5" />
-                {isEn ? "Demo Staff Credentials" : "ডেমো স্টাফ তথ্য"}
-              </p>
-              <p className="font-mono text-white/90">
-                admin@ontorevents.com / OntorAdmin123!
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                setEmail("admin@ontorevents.com");
-                setPassword("OntorAdmin123!");
-                setAuthError(null);
-              }}
-              className="rounded-lg bg-gold px-3 py-2 text-xs font-semibold text-navy hover:bg-[#c8a45f] transition shrink-0 cursor-pointer"
-            >
-              {isEn ? "Fill Staff Demo" : "স্টাফ ডেমো পূরণ করুন"}
-            </button>
-          </div>
-
-          {authError && (
-            <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800 flex items-center gap-2">
-              <AlertCircle className="h-4 w-4 shrink-0" />
-              <span>{authError}</span>
-            </div>
-          )}
-
-          <form onSubmit={handleStaffLogin} className="space-y-4">
-            <div>
-              <label className="block text-xs font-semibold text-navy mb-1.5">
-                {isEn ? "Staff Email" : "স্টাফ ইমেইল"}
-              </label>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@ontorevents.com"
-                className="w-full rounded-lg border border-card-border px-3.5 py-2.5 text-sm text-navy focus:border-teal focus:outline-none"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-navy mb-1.5">
-                {isEn ? "Password" : "পাসওয়ার্ড"}
-              </label>
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full rounded-lg border border-card-border px-3.5 py-2.5 text-sm text-navy focus:border-teal focus:outline-none"
-              />
-            </div>
-            <button
-              type="submit"
-              disabled={authSubmitting}
-              className="btn-gold w-full py-3 text-sm disabled:opacity-60"
-            >
-              {authSubmitting ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Lock className="h-4 w-4" />
-              )}
-              {isEn
-                ? "Sign In to Operations Console"
-                : "অ্যাডমিন কনসোলে প্রবেশ করুন"}
-            </button>
-          </form>
-
-          <div className="flex items-center justify-between border-t border-card-border pt-4 text-xs text-navy/70">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1 hover:text-teal"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              {isEn ? "Back to website" : "ওয়েবসাইটে ফিরুন"}
-            </Link>
-            <Link
-              href="/my"
-              className="font-semibold text-teal hover:underline"
-            >
-              {isEn ? "Client Portal (/my)" : "ক্লায়েন্ট পোর্টাল (/my)"}
-            </Link>
           </div>
         </div>
       </div>

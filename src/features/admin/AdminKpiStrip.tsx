@@ -11,64 +11,62 @@ interface AdminKpiStripProps {
 
 export function AdminKpiStrip({ kpis, isEn }: AdminKpiStripProps) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <div className="rounded-2xl border border-card-border bg-white p-5 shadow-sm">
-        <p className="text-xs font-semibold text-navy/65">
-          {isEn ? "Total Enquiries" : "মোট অনুসন্ধান"}
+    <div className="grid sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[#27221A]/20">
+      <div className="border-r border-b border-[#27221A]/20 bg-[#FCF6EC] p-5">
+        <p className="ontor-h6 text-[#27221A]/60">
+          {isEn ? "TOTAL ENQUIRIES" : "মোট অনুসন্ধান"}
         </p>
-        <div className="mt-2 flex items-baseline justify-between">
-          <span className="text-3xl font-bold text-navy">
+        <div className="mt-3 flex items-baseline justify-between gap-2">
+          <span className="font-mono text-3xl font-bold text-[#27221A]">
             {kpis.totalEnquiries}
           </span>
-          <span className="rounded-full bg-sky-50 border border-sky-200 px-2 py-0.5 text-[11px] font-semibold text-sky-800">
-            {kpis.newLeads} {isEn ? "New" : "নতুন"}
+          <span className="border border-[#27221A]/25 bg-[#F3EDE2] px-2 py-0.5 ontor-h6 text-[#27221A]">
+            {kpis.newLeads} {isEn ? "NEW" : "নতুন"}
           </span>
         </div>
       </div>
 
-      <div className="rounded-2xl border border-card-border bg-white p-5 shadow-sm">
-        <p className="text-xs font-semibold text-navy/65">
-          {isEn ? "Active Quotations" : "সক্রিয় কোটেশন"}
+      <div className="border-r border-b border-[#27221A]/20 bg-[#FCF6EC] p-5">
+        <p className="ontor-h6 text-[#27221A]/60">
+          {isEn ? "ACTIVE QUOTATIONS" : "সক্রিয় কোটেশন"}
         </p>
-        <div className="mt-2 flex items-baseline justify-between">
-          <span className="text-3xl font-bold text-navy">
+        <div className="mt-3 flex items-baseline justify-between gap-2">
+          <span className="font-mono text-3xl font-bold text-[#27221A]">
             {kpis.activeQuotes}
           </span>
-          <span className="text-xs font-semibold text-teal">
-            {kpis.totalQuotations} {isEn ? "Total" : "মোট"}
+          <span className="ontor-h6 text-[#D2942D]">
+            {kpis.totalQuotations} {isEn ? "TOTAL" : "মোট"}
           </span>
         </div>
       </div>
 
-      <div className="rounded-2xl border border-card-border bg-white p-5 shadow-sm">
-        <p className="text-xs font-semibold text-navy/65">
-          {isEn ? "Confirmed Bookings" : "নিশ্চিত বুকিং"}
+      <div className="border-r border-b border-[#27221A]/20 bg-[#FCF6EC] p-5">
+        <p className="ontor-h6 text-[#27221A]/60">
+          {isEn ? "CONFIRMED BOOKINGS" : "নিশ্চিত বুকিং"}
         </p>
-        <div className="mt-2 flex items-baseline justify-between">
-          <span className="text-3xl font-bold text-teal">
+        <div className="mt-3 flex items-baseline justify-between gap-2">
+          <span className="font-mono text-3xl font-bold text-emerald-800">
             {kpis.confirmedBookings}
           </span>
-          <span className="text-xs text-navy/60">
-            / {kpis.totalBookings} {isEn ? "bookings" : "বুকিং"}
+          <span className="ontor-h6 text-[#27221A]/55">
+            / {kpis.totalBookings} {isEn ? "BOOKINGS" : "বুকিং"}
           </span>
         </div>
       </div>
 
       <div
-        className={`rounded-2xl border p-5 shadow-sm ${
-          kpis.pendingPaymentsCount > 0
-            ? "border-gold bg-notice-bg"
-            : "border-card-border bg-white"
+        className={`border-r border-b border-[#27221A]/20 p-5 ${
+          kpis.pendingPaymentsCount > 0 ? "bg-[#F3EDE2]" : "bg-[#FCF6EC]"
         }`}
       >
-        <p className="text-xs font-semibold text-navy/70">
-          {isEn ? "Pending Offline Payments" : "যাচাইয়ের অপেক্ষায় পেমেন্ট"}
+        <p className="ontor-h6 text-[#27221A]/65">
+          {isEn ? "PENDING OFFLINE PAYMENTS" : "যাচাইয়ের অপেক্ষায় পেমেন্ট"}
         </p>
-        <div className="mt-2 flex items-baseline justify-between">
-          <span className="text-3xl font-bold text-navy">
+        <div className="mt-3 flex items-baseline justify-between gap-2">
+          <span className="font-mono text-3xl font-bold text-[#27221A]">
             {kpis.pendingPaymentsCount}
           </span>
-          <span className="font-mono text-xs font-bold text-gold-dark">
+          <span className="font-mono text-xs font-bold text-[#B37D23]">
             {formatBdt(kpis.pendingPayBdt)}
           </span>
         </div>
