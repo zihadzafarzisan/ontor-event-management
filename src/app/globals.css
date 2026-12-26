@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Backward-compatible palette for /my, /admin, /services, /faq, and legal routes */
-  --color-navy: #10243a;
-  --color-navy-light: #1a3552;
-  --color-gold: #d4b475;
-  --color-gold-dark: #b47c21;
-  --color-teal: #176b68;
-  --color-teal-dark: #115350;
-  --color-ivory: #f7f5f0;
-  --color-notice-bg: #fff4d9;
-  --color-notice-text: #563b0e;
-  --color-card-border: #e0ded8;
+  /* Unified editorial palette aliases across all portal, admin, and sub-pages */
+  --color-navy: #27221a;
+  --color-navy-light: #3b3327;
+  --color-gold: #d2942d;
+  --color-gold-dark: #b37d23;
+  --color-teal: #b37d23;
+  --color-teal-dark: #8c6018;
+  --color-ivory: #fcf6ec;
+  --color-notice-bg: #f3ede2;
+  --color-notice-text: #27221a;
+  --color-card-border: rgba(39, 34, 26, 0.2);
 
   /* Ontor editorial palette */
   --color-linen: #fcf6ec;
@@ -90,21 +90,28 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: #d4b475;
-  color: #10243a;
+  background-color: #27221a;
+  color: #fcf6ec;
+  border: 1px solid #27221a;
+  font-family: var(--ontor-heading);
+  font-size: 0.75rem;
   font-weight: 600;
-  border-radius: 6px;
-  padding: 0.7rem 1.35rem;
-  transition: background-color 150ms ease, transform 150ms ease;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 0px;
+  padding: 0.75rem 1.35rem;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
   cursor: pointer;
 }
 
 .btn-gold:hover {
-  background-color: #c8a45f;
+  background-color: #d2942d;
+  border-color: #d2942d;
+  color: #27221a;
 }
 
 .btn-gold:focus-visible {
-  outline: 2px solid #b47c21;
+  outline: 2px solid #d2942d;
   outline-offset: 2px;
 }
 
@@ -113,18 +120,23 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  color: #ffffff;
-  font-weight: 500;
-  border-radius: 6px;
-  padding: 0.7rem 1.35rem;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  border: 1px solid rgba(252, 246, 236, 0.45);
+  color: #fcf6ec;
+  font-family: var(--ontor-heading);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 0px;
+  padding: 0.7rem 1.25rem;
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
   cursor: pointer;
 }
 
 .btn-outline-light:hover {
-  background-color: rgba(255, 255, 255, 0.12);
-  border-color: #ffffff;
+  background-color: #fcf6ec;
+  border-color: #fcf6ec;
+  color: #27221a;
 }
 
 .btn-outline-navy {
@@ -132,18 +144,22 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border: 1px solid #10243a;
-  color: #10243a;
+  border: 1px solid #27221a;
+  color: #27221a;
+  font-family: var(--ontor-heading);
+  font-size: 0.75rem;
   font-weight: 600;
-  border-radius: 6px;
-  padding: 0.65rem 1.25rem;
-  transition: background-color 150ms ease, color 150ms ease;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 0px;
+  padding: 0.7rem 1.25rem;
+  transition: background-color 220ms ease, color 220ms ease;
   cursor: pointer;
 }
 
 .btn-outline-navy:hover {
-  background-color: #10243a;
-  color: #ffffff;
+  background-color: #27221a;
+  color: #fcf6ec;
 }
 
 /* ==========================================================================
