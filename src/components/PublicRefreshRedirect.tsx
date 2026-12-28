@@ -5,11 +5,9 @@ import { FEATURES } from "@/features/feature-flags";
 
 const PUBLIC_EXACT_ROUTES = new Set([
   "/events",
-  "/planner",
   "/services",
   "/gallery",
   "/faq",
-  "/vendors/apply",
   "/privacy-policy",
   "/terms",
   "/cookie-policy",
@@ -46,7 +44,8 @@ function isBrowserReload(): boolean {
 
 /**
  * Redirects browser refresh (reload) on public storefront sub-pages back to `/`,
- * while keeping protected/transactional routes (`/my`, `/admin`, `/rsvp`, `/pay`)
+ * while keeping interactive form pages (`/planner`, `/vendors/apply`),
+ * protected/transactional routes (`/my`, `/admin`, `/rsvp`, `/pay`),
  * and direct external links untouched.
  */
 export function PublicRefreshRedirect() {
