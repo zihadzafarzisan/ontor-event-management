@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { SITE_BRAND } from "@/data/site";
-import { useEnquiry } from "@/components/EnquiryContext";
 import { useLocale } from "@/components/LocaleContext";
 
 function WhatsAppOutlineIcon({ className = "h-5 w-5" }: { className?: string }) {
@@ -25,7 +24,6 @@ function WhatsAppOutlineIcon({ className = "h-5 w-5" }: { className?: string }) 
 
 export function FloatingUI() {
   const pathname = usePathname();
-  const { openEnquiry } = useEnquiry();
   const { locale } = useLocale();
   const [showCookie, setShowCookie] = useState(false);
 
@@ -45,16 +43,6 @@ export function FloatingUI() {
 
   return (
     <>
-      {/* Left-edge sticky vertical tab */}
-      <button
-        type="button"
-        onClick={() => openEnquiry()}
-        className="hidden md:flex fixed left-0 top-1/2 -translate-y-1/2 z-30 items-center justify-center bg-[#27221A] text-[#FCF6EC] px-2.5 py-4 ontor-h6 border border-l-0 border-[#FCF6EC]/25 shadow-lg hover:bg-[#D2942D] hover:text-[#27221A] hover:border-[#D2942D] transition-colors cursor-pointer"
-        style={{ writingMode: "vertical-rl" }}
-      >
-        {locale === "en" ? "PLAN YOUR EVENT" : "ইভেন্ট পরিকল্পনা"}
-      </button>
-
       {/* Bottom-right architectural WhatsApp action button */}
       <a
         href={SITE_BRAND.whatsappHref}

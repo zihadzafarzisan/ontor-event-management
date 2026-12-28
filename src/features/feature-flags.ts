@@ -42,7 +42,7 @@ export const FEATURES: FeatureFlags = {
   gallerySection: true,
   galleryPage: true,
   finalCtaBand: true,
-  stickyPlanTab: true,
+  stickyPlanTab: false,
   whatsAppFab: true,
   cookieToast: true,
   newsletter: true,
