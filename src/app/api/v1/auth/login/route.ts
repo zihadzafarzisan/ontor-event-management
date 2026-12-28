@@ -42,6 +42,14 @@ export async function POST(req: Request) {
     return fail("UNAUTHORIZED", "Invalid email or password.", 401);
   }
 
+  if (!user.isActive) {
+    return fail(
+      "ACCOUNT_DISABLED",
+      "This account has been deactivated. Contact an administrator.",
+      403
+    );
+  }
+
   await createSessionCookie({
     id: user.id,
     email: user.email,

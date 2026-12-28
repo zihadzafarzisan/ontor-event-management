@@ -78,6 +78,10 @@ export async function updateUserAdmin(
   patch: { role?: UserRole; isActive?: boolean },
   actor: AuditActor
 ): Promise<AdminUserView | null> {
+  if (patch.role === "SUPER_ADMIN" && actor.role !== "SUPER_ADMIN") {
+    throw new Error("SUPER_ADMIN_REQUIRED");
+  }
+
   const result = await tryDb<{
     previous: { role: UserRole; isActive: boolean; email: string };
     updated: AdminUserView;
