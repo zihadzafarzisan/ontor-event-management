@@ -88,7 +88,7 @@ export function SiteFooter() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#FCF6EC] text-[#27221A] border-t border-[#27221A]/15">
+    <footer className="relative z-30 bg-[#FCF6EC] text-[#27221A] border-t border-[#27221A]/15">
       {/* Tier 1: Upper Editorial Directory */}
       <div data-header="dark" className="px-6 pt-16 pb-10">
         <div className="grid grid-cols-1 lg:grid-cols-[29%_1fr] gap-10 pb-12 border-b border-[#27221A]/15">

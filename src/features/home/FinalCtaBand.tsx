@@ -119,8 +119,8 @@ export function FinalCtaBand() {
       if (cardRef.current) {
         tl.fromTo(
           cardRef.current,
-          { yPercent: 135, opacity: 0.2 },
-          { yPercent: 0, opacity: 1, ease: "power3.out", duration: 0.74 },
+          { yPercent: 110, opacity: 0 },
+          { yPercent: 0, opacity: 1, ease: "power3.out", duration: 0.72 },
           0.14
         );
       }
@@ -134,7 +134,7 @@ export function FinalCtaBand() {
       id="contact"
       ref={sectionRef}
       data-header="light"
-      className="relative h-screen min-h-[700px] w-full overflow-hidden bg-[#27221A] text-[#FCF6EC] flex items-center justify-center"
+      className="relative z-10 h-screen min-h-[640px] w-full overflow-hidden bg-[#27221A] text-[#FCF6EC] flex items-center justify-center"
     >
       {/* Parallax Cox's Bazar Sunset Wedding Backdrop */}
       <img
@@ -166,32 +166,34 @@ export function FinalCtaBand() {
       </div>
 
       {/* Rising Centered Free Quotation Guarantee Card */}
-      <div
-        ref={cardRef}
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-[calc(100%-2rem)] max-w-[420px] bg-[#FCF6EC] text-[#27221A] p-5 md:p-6 shadow-2xl border border-[#27221A]/15 will-change-transform"
-      >
-        <span className="inline-block bg-[#27221A] text-[#FCF6EC] px-2 py-0.5 ontor-h6 mb-3">
-          {locale === "en" ? "FREE BDT QUOTATION" : "ফ্রি BDT কোটেশন"}
-        </span>
+      <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-4 pt-20 pb-6">
+        <div
+          ref={cardRef}
+          className="pointer-events-auto w-full max-w-[420px] bg-[#FCF6EC] text-[#27221A] p-5 md:p-6 shadow-2xl border border-[#27221A]/15 will-change-transform"
+        >
+          <span className="inline-block bg-[#27221A] text-[#FCF6EC] px-2 py-0.5 ontor-h6 mb-3">
+            {locale === "en" ? "FREE BDT QUOTATION" : "ফ্রি BDT কোটেশন"}
+          </span>
 
-        <h3 className="ontor-h3 text-[#27221A] mb-5">
-          {locale === "en" ? "Plan risk-free today" : "আজই শুরু করুন"}
-        </h3>
+          <h3 className="ontor-h3 text-[#27221A] mb-5">
+            {locale === "en" ? "Plan risk-free today" : "আজই শুরু করুন"}
+          </h3>
 
-        <div className="flex items-center justify-center py-5">
-          <OntorGeometricEmblem className="h-[124px] w-[124px]" />
-        </div>
+          <div className="flex items-center justify-center py-4">
+            <OntorGeometricEmblem className="h-[112px] w-[112px]" />
+          </div>
 
-        <div className="mt-3">
-          {GUARANTEE_POINTS.map((point) => (
-            <div
-              key={point.en}
-              className="py-2.5 border-t border-[#27221A]/20 last:border-b flex items-center gap-2.5 ontor-h6 text-[#27221A]"
-            >
-              <CheckCircleIcon className="h-4 w-4 text-[#27221A] shrink-0" />
-              <span>{point[locale]}</span>
-            </div>
-          ))}
+          <div className="mt-3">
+            {GUARANTEE_POINTS.map((point) => (
+              <div
+                key={point.en}
+                className="py-2.5 border-t border-[#27221A]/20 last:border-b flex items-center gap-2.5 ontor-h6 text-[#27221A]"
+              >
+                <CheckCircleIcon className="h-4 w-4 text-[#27221A] shrink-0" />
+                <span>{point[locale]}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
