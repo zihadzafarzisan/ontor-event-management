@@ -49,7 +49,7 @@ export function EnquiriesTab({
             <Plus className="h-3.5 w-3.5" />
             {isEn ? "SUBMIT NEW ENQUIRY" : "নতুন অনুসন্ধান জমা দিন"}
           </button>
-          <Link href="/#planner" className="btn-outline-navy py-2.5 px-4">
+          <Link href="/planner" className="btn-outline-navy py-2.5 px-4">
             {isEn ? "OPEN EVENT DESIGNER" : "ইভেন্ট ডিজাইনার খুলুন"}
           </Link>
         </div>

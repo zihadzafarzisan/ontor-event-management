@@ -1,10 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { OCCASIONS, SERVICES, SITE_BRAND, UI_COPY } from "@/data/site";
 import { useLocale } from "@/components/LocaleContext";
@@ -31,66 +29,6 @@ export function SiteFooter() {
   const [submitting, setSubmitting] = useState(false);
   const [subscribedMessage, setSubscribedMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  const bottomStageRef = useRef<HTMLDivElement>(null);
-  const veilRef = useRef<HTMLDivElement>(null);
-  const imgRef = useRef<HTMLImageElement>(null);
-
-  useEffect(() => {
-    if (pathname?.startsWith("/fitosauna")) return;
-
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReduced) {
-      if (veilRef.current) veilRef.current.style.opacity = "0.42";
-      return;
-    }
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    const ctx = gsap.context(() => {
-      if (!bottomStageRef.current) return;
-
-      if (veilRef.current) {
-        gsap.fromTo(
-          veilRef.current,
-          { opacity: 0.86 },
-          {
-            opacity: 0.18,
-            ease: "none",
-            scrollTrigger: {
-              trigger: bottomStageRef.current,
-              start: "top bottom",
-              end: "bottom bottom",
-              scrub: true,
-            },
-          }
-        );
-      }
-
-      if (imgRef.current) {
-        gsap.fromTo(
-          imgRef.current,
-          { scale: 1.12, yPercent: -6 },
-          {
-            scale: 1.0,
-            yPercent: 4,
-            ease: "none",
-            scrollTrigger: {
-              trigger: bottomStageRef.current,
-              start: "top bottom",
-              end: "bottom bottom",
-              scrub: true,
-            },
-          }
-        );
-      }
-    }, bottomStageRef);
-
-    return () => ctx.revert();
-  }, [pathname]);
 
   if (pathname?.startsWith("/fitosauna")) {
     return null;
@@ -395,35 +333,8 @@ export function SiteFooter() {
             </Link>
           </nav>
         </div>
-      </div>
-
-      {/* Tier 2: Panoramic Celebration Stage with Scrubbed Dark Veil & Giant Watermark */}
-      <div
-        ref={bottomStageRef}
-        data-header="light"
-        className="relative min-h-[58vh] md:min-h-[66vh] w-full overflow-hidden bg-[#27221A] flex flex-col justify-end"
-      >
-        <img
-          ref={imgRef}
-          src="/ontor-events/footer-celebration.jpg"
-          alt="Evening garden event celebration pavilion in Dhaka with candlelit linen tables"
-          className="absolute inset-0 h-full w-full object-cover will-change-transform"
-        />
-
-        {/* Scrubbed Espresso Veil (0.86 -> 0.18) */}
-        <div
-          ref={veilRef}
-          className="absolute inset-0 bg-[#27221A] pointer-events-none"
-          style={{ opacity: 0.86 }}
-        />
-
-        {/* Giant ONTOR Watermark */}
-        <div className="relative z-10 w-full overflow-hidden px-3 text-center">
-          <div className="ontor-watermark">ONTOR</div>
-        </div>
-
-        {/* Bottom Utility Strip */}
-        <div className="relative z-10 flex items-center justify-between gap-4 px-6 py-4 text-[#FCF6EC] ontor-h6 border-t border-[#FCF6EC]/20">
+        {/* Bottom Copyright & Back to Top Strip */}
+        <div className="mt-6 pt-5 border-t border-[#27221A]/15 flex flex-wrap items-center justify-between gap-4 text-[#27221A]/75 ontor-h6">
           <span>
             © {currentYear} {SITE_BRAND.name.toUpperCase()}.{" "}
             {locale === "en" ? "ALL RIGHTS RESERVED" : "সর্বস্বত্ব সংরক্ষিত"}

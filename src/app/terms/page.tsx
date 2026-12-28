@@ -15,7 +15,7 @@ export default function TermsPage() {
       title: isEn ? "1. Scope & Non-Binding Enquiries" : "১. পরিধি ও বাধ্যতামূলক নয় এমন অনুসন্ধান",
       body: isEn
         ? [
-            "Submitting an event plan via our Event Design Studio (#planner), Enquiry Modal, phone, WhatsApp, or email is 100% free and non-binding for both you and Ontor Event Management Bangladesh.",
+            "Submitting an event plan via our Event Planner (/planner), Enquiry Modal, phone, WhatsApp, or email is 100% free and non-binding for both you and Ontor Event Management Bangladesh.",
             "Receiving an automated enquiry reference code (e.g., OEM-2026-NNNN) does not create a service contract, freeze pricing, or hold a third-party venue date.",
           ]
         : [
