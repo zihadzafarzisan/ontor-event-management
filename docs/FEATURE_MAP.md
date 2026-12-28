@@ -40,7 +40,6 @@ All 9 homepage sections are composed in `src/components/HomeClient.tsx` and guar
 | **FAQ Page** | Always on | `src/app/faq/page.tsx`, `src/data/faqs.ts` | None | None |
 | **Legal & Policy Pages** | Always on | `src/app/privacy-policy/page.tsx`, `src/app/terms/page.tsx`, `src/app/cookie-policy/page.tsx`, `src/app/cancellation-policy/page.tsx` | None | None |
 | **SEO, Sitemap & Health Check** | Always on | `src/app/layout.tsx`, `src/app/sitemap.ts`, `src/app/robots.ts`, `public/llms.txt` | `GET /api/v1/health` | `src/server/repositories/health.repo.ts` |
-| **Fitosauna Standalone UI/UX Clone (`/fitosauna`)** | `FEATURES.fitosaunaClone` | `src/app/fitosauna/layout.tsx`, `src/app/fitosauna/page.tsx`, `src/features/fitosauna/*`, `public/fitosauna/*` | None (frontend showcase) | None |
 
 ---
 
@@ -82,7 +81,7 @@ The Admin Console shell lives at `src/components/admin/AdminDashboard.tsx` (moun
 | Layer | File(s) | Responsibility |
 | :--- | :--- | :--- |
 | **Repository Types & Fallback State** | `src/server/repositories/types.ts`, `src/server/repositories/memory-state.ts`, `src/server/data/store.ts` | Shared record interfaces, pre-seeded zero-config in-memory fallback store, and unified re-export barrel |
-| **Database Client** | `src/server/db/prisma.ts`, `prisma/schema.prisma`, `prisma/seed.ts` | Prisma 6 PostgreSQL singleton, 14-model schema, and idempotent seed script |
+| **Database Client** | `src/server/db/prisma.ts`, `prisma/schema.prisma`, `prisma/seed.ts` | Prisma 6 PostgreSQL singleton, 16-model schema, and idempotent seed script |
 | **Auth, RBAC & Validation** | `src/server/auth/session.ts`, `src/server/auth/rbac.ts`, `src/server/validators/schemas.ts`, `src/server/http/response.ts` | Signed HTTP-only JWT sessions, 4-role RBAC + IDOR checks, Zod schemas, rate limiter, JSON envelopes |
 | **Pricing Engine** | `src/server/pricing/quote-engine.ts` | Pure BDT quote math (`FIXED`, `PER_GUEST`, `PER_DAY`, optional items, discounts, service charge, VAT, advance rounding) |
 | **PDF & CSV Generators** | `src/server/pdf/pdf-builder.ts`, `src/server/pdf/quotation-pdf.ts`, `src/server/guests/csv-parser.ts` | Pure TypeScript PDF 1.4 object/page builder, itemised BDT quotation renderer, and RFC-4180 guest CSV parser (2,000-row cap) |

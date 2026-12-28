@@ -161,10 +161,6 @@ export function SiteHeader() {
     };
   }, []);
 
-  if (pathname?.startsWith("/fitosauna")) {
-    return null;
-  }
-
   const effectiveTheme: "light" | "dark" = isHome ? theme : "dark";
   const borderColor =
     effectiveTheme === "light"

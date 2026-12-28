@@ -2,8 +2,8 @@
 
 > **Repository:** `https://github.com/zihadzafarzisan/ontor-event-management.git`  
 > **Active Branch:** `main`  
-> **Last Updated:** 2026-12-27  
-> **Current Status:** Ontor Editorial Homepage & Global Chrome Redesign Complete (`43/43` unit tests passing across 6 suites, `tsc --noEmit` & `next build` green, 1440x900 live visual QA passed)
+> **Last Updated:** 2026-12-29  
+> **Current Status:** 10-Step Security, Persistence, Test & Cleanup Audit Pass Complete (`50/50` unit tests passing across 7 suites, `tsc --noEmit` & `next build` green)
 
 ---
 
@@ -22,7 +22,8 @@
 | **Ontor Editorial Redesign (`/`)** | Applied Fitosauna architectural design language (`Archivo` / `Archivo Narrow`, `#FCF6EC` linen, `#27221A` espresso, `#F3EDE2` stone, `#D2942D` amber) across `layout.tsx`, `globals.css`, `SiteHeader`, `SiteFooter`, `FloatingUI`, `HomeClient` (Lenis + GSAP ScrollTrigger), `EventPlanner`, all 8 homepage sections, and 10 high-resolution Bangladeshi event photographs in `public/ontor-events/` + `src/data/gallery.ts` | **Done** | `5242186` | `tsc --noEmit`, `43/43` Vitest, `next build` (35/35 pages), 1440x900 live QA (`/` & `/fitosauna`) |
 | **Full Sub-Pages Editorial Redesign** | Unified `EnquiryModal`, My Events Portal (`/my`, `/my/reset-password`, auth gate, enquiries, quotations, bookings, online/offline payments, guest CSV/RSVP roster, coordinator messages), `/services`, `/services/[slug]`, `/faq`, `/vendors/apply`, `/rsvp/[token]`, `/pay/sandbox/[txId]`, all 4 Legal pages, and `/admin` Operations Console into the linen/espresso/stone/amber architectural design system | **Done** | `3c8ac87..441f4ca` | `tsc --noEmit`, `43/43` Vitest, `next build` (35/35 pages), 1440x900 live QA across `/my`, `/services`, `/faq`, `/vendors/apply`, `/admin` |
 | **Project Gallery Showcase (`/gallery`)** | Dedicated bilingual `/gallery` project showcase page with flagship spotlight, 10 Bangladeshi event case studies, category filters, keyword search, Grid/Index layout toggle, interactive case-study lightbox with multi-photo switcher, and pre-filled enquiry handoff | **Done** | `b21035f` | `tsc --noEmit`, `43/43` Vitest, `next build` (36/36 pages) |
-| **Dedicated Events & Planner Routes (`/events`, `/events/[id]`, `/planner`)** | Dedicated bilingual `/events` catalog, 18 statically generated `/events/[id]` occasion pages with tailored deliverables, venue suggestions, and related portfolio projects, plus standalone `/planner` page supporting `?occasion=` & `?area=` query pre-fill; fixed header & footer routing | **Done** | Pending commit | `tsc --noEmit`, `43/43` Vitest, `next build` (56/56 pages) |
+| **Dedicated Events & Planner Routes (`/events`, `/events/[id]`, `/planner`)** | Dedicated bilingual `/events` catalog, 18 statically generated `/events/[id]` occasion pages with tailored deliverables, venue suggestions, and related portfolio projects, plus standalone `/planner` page supporting `?occasion=` & `?area=` query pre-fill; fixed header & footer routing | **Done** | `2e75c68` | `tsc --noEmit`, `43/43` Vitest, `next build` (56/56 pages) |
+| **10-Step Security, Persistence, Test & Cleanup Audit** | Blocked production payment sandbox checkout and enforced production `AUTH_SECRET`/`PAYMENT_WEBHOOK_SECRET` guards, blocked deactivated accounts on login and live cookie lookup, enforced `SUPER_ADMIN` and self-role-change guards, gated demo credentials and production seed users, added SSLCommerz form IPN validation and offline payment state guard (HTTP 409), failed closed on configured Postgres errors with `P2002` retries and atomic quotation approval, persisted `PasswordResetToken` and `BookingMessage` in Prisma + trusted `getClientIp()`, added `tests/unit/security-routes.test.ts` (7 tests), preserved `/planner` and `/vendors/apply` on refresh, deduplicated `GallerySection` onto `SHOWCASE_PROJECTS`, removed dead flags/exports and the unused Fitosauna clone | **Done** | `87c9b0a..HEAD` | `prisma validate/generate`, `tsc --noEmit`, `50/50` Vitest (7 suites), `next build` |
 | **Phase 3 Scale & Launch** | Real licensed photography CDN migration, Playwright E2E (`TC-01`–`TC-35`), k6 load testing, WCAG 2.2 AA audit, Cloudflare DNS/TLS + Vercel `sin1` production cutover | **Pending** | - | Planned |
 
 ---
@@ -135,13 +136,14 @@
 - [x] `src/features/admin/CmsManagerTab.tsx`, `src/features/admin/GovernanceTab.tsx`, & `src/components/admin/AdminDashboard.tsx`: Bilingual CMS & Vendors tab and Governance & Audit tab (including Booking Messages Quick View)
 - [x] `src/features/feature-flags.ts` & `.env.example`: Added 6 Phase 2 feature toggles (`pdfQuotationExport`, `passwordReset`, `guestCsvAndRsvp`, `onlinePayments`, `bookingMessages`, `adminCmsAndAudit`) and Phase 2 payment/WhatsApp env vars
 
-### F. Automated Unit Tests (`43/43` Passing Across 6 Suites)
+### F. Automated Unit Tests (`50/50` Passing Across 7 Suites)
 - [x] `tests/unit/quote-engine.test.ts` (8 tests)
 - [x] `tests/unit/validators.test.ts` (13 tests)
 - [x] `tests/unit/rbac.test.ts` (6 tests)
 - [x] `tests/unit/pdf-generator.test.ts` (4 tests)
 - [x] `tests/unit/csv-parser.test.ts` (6 tests)
 - [x] `tests/unit/payments.test.ts` (6 tests)
+- [x] `tests/unit/security-routes.test.ts` (7 tests)
 
 ---
 

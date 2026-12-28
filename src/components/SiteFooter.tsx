@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { OCCASIONS, SERVICES, SITE_BRAND, UI_COPY } from "@/data/site";
 import { useLocale } from "@/components/LocaleContext";
@@ -22,17 +21,12 @@ function ArrowUpIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
 }
 
 export function SiteFooter() {
-  const pathname = usePathname();
   const { locale } = useLocale();
   const { openEnquiry } = useEnquiry();
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [subscribedMessage, setSubscribedMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  if (pathname?.startsWith("/fitosauna")) {
-    return null;
-  }
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();

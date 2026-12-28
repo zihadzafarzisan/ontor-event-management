@@ -1,11 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 import { useLocale } from "@/components/LocaleContext";
 
 export function FloatingUI() {
-  const pathname = usePathname();
   const { locale } = useLocale();
   const [showCookie, setShowCookie] = useState(false);
 
@@ -13,10 +11,6 @@ export function FloatingUI() {
     const choice = window.localStorage.getItem("ontor-cookie-choice");
     if (!choice) setShowCookie(true);
   }, []);
-
-  if (pathname?.startsWith("/fitosauna")) {
-    return null;
-  }
 
   const handleCookie = (val: string) => {
     window.localStorage.setItem("ontor-cookie-choice", val);

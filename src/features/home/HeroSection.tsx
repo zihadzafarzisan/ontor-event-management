@@ -297,7 +297,7 @@ export function HeroSection() {
               : "ঢাকা, কক্সবাজার ও সুন্দরবনে স্বচ্ছ বিডিটি বাজেটে ইভেন্ট আয়োজন।"}
           </h4>
 
-          {/* Fitosauna-style Showcase '26 Preview Card */}
+          {/* Editorial Showcase '26 Preview Card */}
           <button
             type="button"
             data-hero-fade
