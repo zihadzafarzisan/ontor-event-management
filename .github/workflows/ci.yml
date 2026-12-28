@@ -36,5 +36,6 @@ jobs:
       - name: Build production bundle
         env:
           AUTH_SECRET: ci-build-placeholder-secret-at-least-32-chars
+          PAYMENT_WEBHOOK_SECRET: ci-build-placeholder-webhook-secret
           NEXT_PUBLIC_SITE_URL: https://ontorevents.com
         run: npm run build

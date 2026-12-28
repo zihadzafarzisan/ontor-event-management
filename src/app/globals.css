@@ -25,6 +25,8 @@
 }
 
 :root {
+  --font-archivo: "Archivo";
+  --font-archivo-narrow: "Archivo Narrow";
   --ontor-linen: #FCF6EC;
   --ontor-espresso: #27221A;
   --ontor-stone: #F3EDE2;
