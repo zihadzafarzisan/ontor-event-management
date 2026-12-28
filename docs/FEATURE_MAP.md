@@ -35,7 +35,7 @@ All 9 homepage sections are composed in `src/components/HomeClient.tsx` and guar
 | **Enquiry Modal & Lead Capture** | Always on | `src/components/EnquiryContext.tsx`, `src/components/EnquiryModal.tsx`, `src/data/occasions.ts`, `src/data/areas.ts` | `POST /api/v1/enquiries` | `src/server/repositories/enquiries.repo.ts` |
 | **Sticky Left "Plan your event" Tab** | `FEATURES.stickyPlanTab` (disabled; uses header `PLAN` & mobile menu CTA) | Removed from `src/components/FloatingUI.tsx`; handled by `src/components/SiteHeader.tsx` | None (opens `EnquiryModal`) | None |
 | **Public Sub-Page Refresh Redirect (`/`)** | `FEATURES.refreshRedirectHome` | `src/components/PublicRefreshRedirect.tsx`, `src/components/Providers.tsx` | None (Navigation Timing API) | None |
-| **WhatsApp Floating Action Button** | `FEATURES.whatsAppFab` | `src/components/FloatingUI.tsx`, `src/data/brand.ts` | None | None |
+| **WhatsApp Floating Action Button** | `FEATURES.whatsAppFab` (disabled; uses header WhatsApp icon) | Removed from `src/components/FloatingUI.tsx`; handled by `src/components/SiteHeader.tsx` | None | None |
 | **Cookie Preference Toast** | `FEATURES.cookieToast` | `src/components/FloatingUI.tsx` | None (localStorage) | None |
 | **Footer Newsletter Subscription** | `FEATURES.newsletter` | `src/components/SiteFooter.tsx` | `POST /api/v1/newsletter/subscribe`, `GET /api/v1/newsletter/confirm` | `src/server/repositories/marketing-vendors.repo.ts` |
 | **Vendor Partner Application** | `FEATURES.vendorApplications` | `src/app/vendors/apply/page.tsx` | `POST /api/v1/vendors/apply`, `GET /api/v1/vendors/apply` | `src/server/repositories/marketing-vendors.repo.ts` |

@@ -8,13 +8,11 @@ import {
   CalendarClock,
   CheckCircle2,
   MapPin,
-  MessageCircle,
   Users,
 } from "lucide-react";
 import {
   OCCASIONS,
   SERVICES,
-  SITE_BRAND,
   UI_COPY,
   VENUES,
   type OccasionItem,
@@ -116,16 +114,6 @@ export function EventDetailPage({ occasion }: EventDetailPageProps) {
             >
               {UI_COPY.ctaGetFreeQuote[locale]}
             </button>
-
-            <a
-              href={SITE_BRAND.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-outline-light py-3 px-4"
-            >
-              <MessageCircle className="h-4 w-4" />
-              WHATSAPP
-            </a>
           </div>
         </div>
       </section>

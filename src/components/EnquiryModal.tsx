@@ -10,7 +10,6 @@ import {
   Copy,
   Loader2,
   MapPin,
-  MessageCircle,
   Phone,
   X,
 } from "lucide-react";
@@ -189,16 +188,6 @@ export function EnquiryModal() {
     }
   };
 
-  const whatsappNumber = (
-    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "8801700000000"
-  ).replace(/[^\d]/g, "");
-
-  const whatsappConfirmHref = submittedResult
-    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-        `Hello Ontor Event Management, I just submitted an enquiry (Ref: ${submittedResult.referenceCode}) for ${submittedResult.occasionLabel} (${submittedResult.expectedGuests} guests).`
-      )}`
-    : SITE_BRAND.whatsappHref;
-
   const hasPlannerContext =
     venueMode !== "RECOMMEND" ||
     Boolean(preferredArea) ||
@@ -311,23 +300,11 @@ export function EnquiryModal() {
                 </div>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2 pt-1">
-                <a
-                  href={whatsappConfirmHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ontor-rect-btn ontor-rect-btn--solid-dark w-full"
-                >
-                  <span className="inline-flex items-center gap-2">
-                    <MessageCircle className="h-4 w-4" />
-                    {isEn ? "WHATSAPP WITH REF" : "রেফারেন্সসহ হোয়াটসঅ্যাপ"}
-                  </span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </a>
+              <div className="pt-1">
                 <Link
                   href="/my"
                   onClick={closeEnquiry}
-                  className="ontor-rect-btn ontor-rect-btn--outline-dark w-full"
+                  className="ontor-rect-btn ontor-rect-btn--solid-dark w-full"
                 >
                   <span>{isEn ? "TRACK IN MY EVENTS" : "আমার ইভেন্টে দেখুন"}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -568,15 +545,6 @@ export function EnquiryModal() {
                 >
                   <Phone className="h-3.5 w-3.5" />
                   {SITE_BRAND.phone}
-                </a>
-                <a
-                  href={SITE_BRAND.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 ontor-h6 text-[#D2942D] hover:underline"
-                >
-                  <MessageCircle className="h-3.5 w-3.5" />
-                  WHATSAPP
                 </a>
               </div>
             </form>

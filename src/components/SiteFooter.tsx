@@ -217,16 +217,6 @@ export function SiteFooter() {
                   </button>
                 </li>
                 <li>
-                  <a
-                    href={SITE_BRAND.whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ontor-h6 text-[#27221A] hover:text-[#D2942D] transition-colors"
-                  >
-                    WHATSAPP
-                  </a>
-                </li>
-                <li>
                   <Link
                     href="/planner"
                     className="ontor-h6 text-[#27221A] hover:text-[#D2942D] transition-colors"

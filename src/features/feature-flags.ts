@@ -47,7 +47,7 @@ export const FEATURES: FeatureFlags = {
   finalCtaBand: true,
   stickyPlanTab: false,
   refreshRedirectHome: true,
-  whatsAppFab: true,
+  whatsAppFab: false,
   cookieToast: true,
   newsletter: true,
   vendorApplications: true,

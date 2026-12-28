@@ -8,9 +8,8 @@ import {
   ArrowRight,
   CheckCircle2,
   ChevronDown,
-  MessageCircle,
 } from "lucide-react";
-import { SERVICES, SITE_BRAND, UI_COPY } from "@/data/site";
+import { SERVICES, UI_COPY } from "@/data/site";
 import { useLocale } from "@/components/LocaleContext";
 import { useEnquiry } from "@/components/EnquiryContext";
 
@@ -89,15 +88,6 @@ export default function ServiceDetailPage({
                 <ArrowRight className="h-3.5 w-3.5" />
               </span>
             </button>
-            <a
-              href={SITE_BRAND.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-outline-light py-3 px-5"
-            >
-              <MessageCircle className="h-4 w-4" />
-              WHATSAPP
-            </a>
           </div>
 
           <p className="ontor-h6 text-[#FCF6EC]/65 pt-2">
