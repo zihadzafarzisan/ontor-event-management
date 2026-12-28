@@ -371,8 +371,24 @@ export function pad4(n: number): string {
   return String(n).padStart(4, "0");
 }
 
+export function isUniqueConstraintError(err: unknown): boolean {
+  return (err as { code?: string } | null)?.code === "P2002";
+}
+
+export function randomCodeSuffix(bytes = 2): string {
+  return crypto.randomBytes(bytes).toString("hex").toUpperCase();
+}
+
+export function isMemoryFallbackAllowed(): boolean {
+  return (
+    process.env.NODE_ENV !== "production" &&
+    process.env.ALLOW_DB_MEMORY_FALLBACK === "true"
+  );
+}
+
 export function canAttemptPrisma(): boolean {
   if (!isDatabaseConfigured()) return false;
+  if (!isMemoryFallbackAllowed()) return true;
   const mem = getMemory();
   return Date.now() >= mem.dbUnreachableUntil;
 }
@@ -386,12 +402,19 @@ export async function tryDb<T>(
   dbFn: () => Promise<T>,
   memFn: () => T | Promise<T>
 ): Promise<T> {
+  if (!isDatabaseConfigured()) {
+    return await memFn();
+  }
   if (!canAttemptPrisma()) {
     return await memFn();
   }
   try {
     return await dbFn();
   } catch (err) {
+    if (!isMemoryFallbackAllowed()) {
+      throw err;
+    }
+
     const code = (err as { code?: string; name?: string })?.code;
     const name = (err as { name?: string })?.name;
     // Re-throw deterministic domain/unique errors; fall back only on DB connectivity/schema issues
@@ -410,7 +433,6 @@ export async function tryDb<T>(
       markDbUnreachable();
       return await memFn();
     }
-    markDbUnreachable();
-    return await memFn();
+    throw err;
   }
 }

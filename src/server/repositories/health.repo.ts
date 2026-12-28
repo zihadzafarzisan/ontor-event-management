@@ -1,5 +1,5 @@
 import { isDatabaseConfigured, prisma } from "@/server/db/prisma";
-import { markDbUnreachable } from "./memory-state";
+import { isMemoryFallbackAllowed, markDbUnreachable } from "./memory-state";
 
 export async function getDatabaseHealth(): Promise<{
   mode: "postgresql" | "memory";
@@ -12,7 +12,10 @@ export async function getDatabaseHealth(): Promise<{
     await prisma.$queryRaw`SELECT 1`;
     return { mode: "postgresql", ok: true };
   } catch {
-    markDbUnreachable();
-    return { mode: "memory", ok: true };
+    if (isMemoryFallbackAllowed()) {
+      markDbUnreachable();
+      return { mode: "memory", ok: true };
+    }
+    return { mode: "postgresql", ok: false };
   }
 }

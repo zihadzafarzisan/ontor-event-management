@@ -13,7 +13,14 @@ import type {
   WebhookPaymentStatus,
   WebhookSettlementResult,
 } from "@/server/payments/types";
-import { getMemory, makeId, pad4, tryDb } from "./memory-state";
+import {
+  getMemory,
+  isUniqueConstraintError,
+  makeId,
+  pad4,
+  randomCodeSuffix,
+  tryDb,
+} from "./memory-state";
 import type { StoredBooking, StoredPayment } from "./types";
 
 export type OnlinePaymentErrorCode =
@@ -209,52 +216,56 @@ export async function createPendingOnlinePayment(input: {
 
       const year = new Date().getFullYear();
       const existingCount = await prisma.payment.count();
-      let seq = existingCount + 1;
-      let transactionRef = `ONP-${year}-${pad4(seq)}`;
 
-      while (
-        await prisma.payment.findUnique({
-          where: { gatewayTxnId: transactionRef },
-          select: { id: true },
-        })
-      ) {
-        seq += 1;
-        transactionRef = `ONP-${year}-${pad4(seq)}`;
+      for (let attempt = 0; attempt < 5; attempt += 1) {
+        const transactionRef =
+          attempt === 0
+            ? `ONP-${year}-${pad4(existingCount + 1)}`
+            : `ONP-${year}-${pad4(existingCount + 1 + attempt)}-${randomCodeSuffix(2)}`;
+
+        try {
+          const created = await prisma.payment.create({
+            data: {
+              bookingId: booking.id,
+              submittedById: input.userId || booking.userId,
+              amountBdt: roundedAmount,
+              paymentType: resolvePaymentType(booking, roundedAmount),
+              method: input.provider as PaymentMethod,
+              status: "INITIATED",
+              referenceNo: transactionRef,
+              gatewayTxnId: transactionRef,
+            },
+          });
+
+          const record: OnlinePaymentRecord = {
+            id: created.id,
+            bookingId: booking.id,
+            bookingCode: booking.bookingCode,
+            eventTitle: booking.eventTitle,
+            userId: input.userId || booking.userId,
+            provider: input.provider,
+            method: input.provider,
+            transactionRef,
+            amountBdt: created.amountBdt,
+            status: "PENDING_ONLINE",
+            referenceNote: transactionRef,
+            gatewayRef: null,
+            settledAt: null,
+            createdAt: created.createdAt.toISOString(),
+            updatedAt: created.updatedAt.toISOString(),
+          };
+
+          getOnlinePaymentsStore().set(transactionRef, record);
+          return { ok: true, value: { ...record } };
+        } catch (err) {
+          if (isUniqueConstraintError(err) && attempt < 4) {
+            continue;
+          }
+          throw err;
+        }
       }
 
-      const created = await prisma.payment.create({
-        data: {
-          bookingId: booking.id,
-          submittedById: input.userId || booking.userId,
-          amountBdt: roundedAmount,
-          paymentType: resolvePaymentType(booking, roundedAmount),
-          method: input.provider as PaymentMethod,
-          status: "INITIATED",
-          referenceNo: transactionRef,
-          gatewayTxnId: transactionRef,
-        },
-      });
-
-      const record: OnlinePaymentRecord = {
-        id: created.id,
-        bookingId: booking.id,
-        bookingCode: booking.bookingCode,
-        eventTitle: booking.eventTitle,
-        userId: input.userId || booking.userId,
-        provider: input.provider,
-        method: input.provider,
-        transactionRef,
-        amountBdt: created.amountBdt,
-        status: "PENDING_ONLINE",
-        referenceNote: transactionRef,
-        gatewayRef: null,
-        settledAt: null,
-        createdAt: created.createdAt.toISOString(),
-        updatedAt: created.updatedAt.toISOString(),
-      };
-
-      getOnlinePaymentsStore().set(transactionRef, record);
-      return { ok: true, value: { ...record } };
+      throw new Error("PAYMENT_REF_GENERATION_FAILED");
     },
     () => {
       const mem = getMemory();

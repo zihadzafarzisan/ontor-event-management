@@ -2,7 +2,14 @@ import type { EnquiryStatus, VenueMode } from "@prisma/client";
 import { CURATED_VENUES } from "@/data/venues-catalog";
 import { OCCASIONS } from "@/data/site";
 import { prisma } from "@/server/db/prisma";
-import { getMemory, makeId, pad4, tryDb } from "./memory-state";
+import {
+  getMemory,
+  isUniqueConstraintError,
+  makeId,
+  pad4,
+  randomCodeSuffix,
+  tryDb,
+} from "./memory-state";
 import type { CreateEnquiryInput, StoredEnquiry } from "./types";
 
 function mapEnquiryRow(
@@ -84,35 +91,51 @@ export async function createEnquiry(
 
   return tryDb(
     async () => {
-      const count = await prisma.enquiry.count();
-      const referenceCode = `OEM-${year}-${pad4(count + 1)}`;
+      const baseCount = await prisma.enquiry.count();
 
-      const created = await prisma.enquiry.create({
-        data: {
-          referenceCode,
-          userId: input.userId || null,
-          occasionSlug: input.occasionSlug || null,
-          eventType: resolvedEventType,
-          contactName: input.contactName.trim(),
-          contactPhone: input.contactPhone.trim(),
-          contactEmail: input.contactEmail?.trim().toLowerCase() || null,
-          eventDate: input.eventDate ? new Date(input.eventDate) : null,
-          expectedGuests: input.expectedGuests ?? 100,
-          budgetBdt: input.budgetBdt ?? null,
-          venueMode: (input.venueMode ?? "RECOMMEND") as VenueMode,
-          preferredArea: input.preferredArea?.trim() || venueMatch?.area || null,
-          preferredVenueId: venueMatch ? venueMatch.id : null,
-          preferredVenueName: resolvedVenueName,
-          customVenueNote: input.customVenueNote?.trim() || null,
-          needsTransport: Boolean(input.needsTransport),
-          needsAccommodation: Boolean(input.needsAccommodation),
-          message: input.message?.trim() || null,
-          locale: input.locale ?? "en",
-          status: "NEW",
-        },
-      });
+      for (let attempt = 0; attempt < 5; attempt += 1) {
+        const referenceCode =
+          attempt === 0
+            ? `OEM-${year}-${pad4(baseCount + 1)}`
+            : `OEM-${year}-${pad4(baseCount + 1 + attempt)}-${randomCodeSuffix(2)}`;
 
-      return mapEnquiryRow(created, resolvedEventType);
+        try {
+          const created = await prisma.enquiry.create({
+            data: {
+              referenceCode,
+              userId: input.userId || null,
+              occasionSlug: input.occasionSlug || null,
+              eventType: resolvedEventType,
+              contactName: input.contactName.trim(),
+              contactPhone: input.contactPhone.trim(),
+              contactEmail: input.contactEmail?.trim().toLowerCase() || null,
+              eventDate: input.eventDate ? new Date(input.eventDate) : null,
+              expectedGuests: input.expectedGuests ?? 100,
+              budgetBdt: input.budgetBdt ?? null,
+              venueMode: (input.venueMode ?? "RECOMMEND") as VenueMode,
+              preferredArea:
+                input.preferredArea?.trim() || venueMatch?.area || null,
+              preferredVenueId: venueMatch ? venueMatch.id : null,
+              preferredVenueName: resolvedVenueName,
+              customVenueNote: input.customVenueNote?.trim() || null,
+              needsTransport: Boolean(input.needsTransport),
+              needsAccommodation: Boolean(input.needsAccommodation),
+              message: input.message?.trim() || null,
+              locale: input.locale ?? "en",
+              status: "NEW",
+            },
+          });
+
+          return mapEnquiryRow(created, resolvedEventType);
+        } catch (err) {
+          if (isUniqueConstraintError(err) && attempt < 4) {
+            continue;
+          }
+          throw err;
+        }
+      }
+
+      throw new Error("ENQUIRY_CODE_GENERATION_FAILED");
     },
     () => {
       const mem = getMemory();
