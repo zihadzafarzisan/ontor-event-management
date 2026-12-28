@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { isDatabaseConfigured, prisma } from "@/server/db/prisma";
+import { prisma } from "@/server/db/prisma";
 import { getMemory, tryDb } from "./memory-state";
 import type { StoredUser } from "./types";
 import { findUserByEmail } from "./users.repo";
@@ -59,29 +59,54 @@ export async function createPasswordResetToken(
     return null;
   }
 
-  const store = getTokenStore();
-  pruneExpiredTokens(store);
-
-  // Invalidate any older pending reset tokens for this user
-  for (const [key, existing] of store.entries()) {
-    if (existing.userId === user.id || existing.email === user.email.toLowerCase()) {
-      store.delete(key);
-    }
-  }
-
   const rawToken = crypto.randomBytes(32).toString("hex");
   const tokenHash = hashToken(rawToken);
   const expiresAtMs = Date.now() + RESET_TOKEN_TTL_MS;
-  const expiresAt = new Date(expiresAtMs).toISOString();
+  const expiresAtDate = new Date(expiresAtMs);
+  const expiresAt = expiresAtDate.toISOString();
+  const userEmail = user.email.toLowerCase();
 
-  store.set(tokenHash, {
-    tokenHash,
-    userId: user.id,
-    email: user.email.toLowerCase(),
-    expiresAtMs,
-    used: false,
-    createdAt: new Date().toISOString(),
-  });
+  await tryDb(
+    async () => {
+      await prisma.$transaction(async (tx) => {
+        await tx.passwordResetToken.deleteMany({
+          where: {
+            userId: user.id,
+            usedAt: null,
+          },
+        });
+
+        await tx.passwordResetToken.create({
+          data: {
+            tokenHash,
+            userId: user.id,
+            email: userEmail,
+            expiresAt: expiresAtDate,
+          },
+        });
+      });
+    },
+    () => {
+      const store = getTokenStore();
+      pruneExpiredTokens(store);
+
+      // Invalidate any older pending reset tokens for this user
+      for (const [key, existing] of store.entries()) {
+        if (existing.userId === user.id || existing.email === userEmail) {
+          store.delete(key);
+        }
+      }
+
+      store.set(tokenHash, {
+        tokenHash,
+        userId: user.id,
+        email: userEmail,
+        expiresAtMs,
+        used: false,
+        createdAt: new Date().toISOString(),
+      });
+    }
+  );
 
   return {
     token: rawToken,
@@ -110,54 +135,89 @@ export async function consumePasswordResetToken(
     return { ok: false, reason: "INVALID_TOKEN" };
   }
 
-  const store = getTokenStore();
   const tokenHash = hashToken(trimmed);
-  const record = store.get(tokenHash);
 
-  if (!record) {
-    return { ok: false, reason: "INVALID_TOKEN" };
-  }
-
-  if (record.used) {
-    store.delete(tokenHash);
-    return { ok: false, reason: "TOKEN_ALREADY_USED" };
-  }
-
-  if (Date.now() > record.expiresAtMs) {
-    store.delete(tokenHash);
-    return { ok: false, reason: "TOKEN_EXPIRED" };
-  }
-
-  const updated = await tryDb(
+  return tryDb<ConsumePasswordResetResult>(
     async () => {
-      if (!isDatabaseConfigured()) {
-        throw new Error("DB_NOT_CONFIGURED");
-      }
-      await prisma.user.update({
-        where: { id: record.userId },
-        data: { passwordHash: newPasswordHash },
+      const record = await prisma.passwordResetToken.findUnique({
+        where: { tokenHash },
       });
-      return true;
+
+      if (!record) {
+        return { ok: false, reason: "INVALID_TOKEN" };
+      }
+
+      if (record.usedAt) {
+        return { ok: false, reason: "TOKEN_ALREADY_USED" };
+      }
+
+      const now = new Date();
+      if (record.expiresAt.getTime() < now.getTime()) {
+        await prisma.passwordResetToken.deleteMany({
+          where: { id: record.id },
+        });
+        return { ok: false, reason: "TOKEN_EXPIRED" };
+      }
+
+      return prisma.$transaction(async (tx) => {
+        const claimed = await tx.passwordResetToken.updateMany({
+          where: {
+            id: record.id,
+            usedAt: null,
+            expiresAt: { gte: now },
+          },
+          data: { usedAt: now },
+        });
+
+        if (claimed.count !== 1) {
+          return { ok: false, reason: "TOKEN_ALREADY_USED" } as const;
+        }
+
+        const updatedUsers = await tx.user.updateMany({
+          where: { id: record.userId },
+          data: { passwordHash: newPasswordHash },
+        });
+
+        if (updatedUsers.count === 0) {
+          return { ok: false, reason: "USER_NOT_FOUND" } as const;
+        }
+
+        return { ok: true, email: record.email } as const;
+      });
     },
     () => {
+      const store = getTokenStore();
+      const record = store.get(tokenHash);
+
+      if (!record) {
+        return { ok: false, reason: "INVALID_TOKEN" };
+      }
+
+      if (record.used) {
+        store.delete(tokenHash);
+        return { ok: false, reason: "TOKEN_ALREADY_USED" };
+      }
+
+      if (Date.now() > record.expiresAtMs) {
+        store.delete(tokenHash);
+        return { ok: false, reason: "TOKEN_EXPIRED" };
+      }
+
       const mem = getMemory();
       const user = mem.users.find(
         (u) =>
           u.id === record.userId ||
           u.email.toLowerCase() === record.email.toLowerCase()
       );
-      if (!user) return false;
+      if (!user) {
+        return { ok: false, reason: "USER_NOT_FOUND" };
+      }
+
       user.passwordHash = newPasswordHash;
-      return true;
+      record.used = true;
+      store.delete(tokenHash);
+
+      return { ok: true, email: record.email };
     }
   );
-
-  if (!updated) {
-    return { ok: false, reason: "USER_NOT_FOUND" };
-  }
-
-  record.used = true;
-  store.delete(tokenHash);
-
-  return { ok: true, email: record.email };
 }

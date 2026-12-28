@@ -1,4 +1,6 @@
-import { makeId } from "./memory-state";
+import type { Role } from "@prisma/client";
+import { prisma } from "@/server/db/prisma";
+import { makeId, tryDb } from "./memory-state";
 import type { UserRole } from "./types";
 
 export interface StoredBookingMessage {
@@ -69,36 +71,95 @@ function getMessageStore(): StoredBookingMessage[] {
   return globalForMessages.__ontorBookingMessages;
 }
 
+function mapMessageRow(row: {
+  id: string;
+  bookingId: string;
+  senderId: string;
+  senderName: string;
+  senderRole: Role;
+  body: string;
+  attachmentLabel: string | null;
+  attachmentUrl: string | null;
+  notifyWhatsApp: boolean;
+  createdAt: Date;
+}): StoredBookingMessage {
+  return {
+    id: row.id,
+    bookingId: row.bookingId,
+    senderId: row.senderId,
+    senderName: row.senderName,
+    senderRole: row.senderRole as UserRole,
+    body: row.body,
+    attachmentLabel: row.attachmentLabel,
+    attachmentUrl: row.attachmentUrl,
+    notifyWhatsApp: row.notifyWhatsApp,
+    createdAt: row.createdAt.toISOString(),
+  };
+}
+
 export async function listBookingMessages(
   bookingId: string
 ): Promise<StoredBookingMessage[]> {
-  const store = getMessageStore();
-  return store
-    .filter((msg) => msg.bookingId === bookingId)
-    .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
-    .map((msg) => ({ ...msg }));
+  return tryDb(
+    async () => {
+      const rows = await prisma.bookingMessage.findMany({
+        where: { bookingId },
+        orderBy: { createdAt: "asc" },
+      });
+      return rows.map(mapMessageRow);
+    },
+    () => {
+      const store = getMessageStore();
+      return store
+        .filter((msg) => msg.bookingId === bookingId)
+        .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+        .map((msg) => ({ ...msg }));
+    }
+  );
 }
 
 export async function createBookingMessage(
   input: CreateBookingMessageInput
 ): Promise<StoredBookingMessage> {
-  const store = getMessageStore();
+  const senderName = input.senderName.trim();
+  const body = input.body.trim();
   const attachmentLabel = input.attachmentLabel?.trim() || null;
   const attachmentUrl = input.attachmentUrl?.trim() || null;
+  const notifyWhatsApp = Boolean(input.notifyWhatsApp);
 
-  const message: StoredBookingMessage = {
-    id: makeId("msg"),
-    bookingId: input.bookingId,
-    senderId: input.senderId,
-    senderName: input.senderName.trim(),
-    senderRole: input.senderRole,
-    body: input.body.trim(),
-    attachmentLabel,
-    attachmentUrl,
-    notifyWhatsApp: Boolean(input.notifyWhatsApp),
-    createdAt: new Date().toISOString(),
-  };
+  return tryDb(
+    async () => {
+      const created = await prisma.bookingMessage.create({
+        data: {
+          bookingId: input.bookingId,
+          senderId: input.senderId,
+          senderName,
+          senderRole: input.senderRole as Role,
+          body,
+          attachmentLabel,
+          attachmentUrl,
+          notifyWhatsApp,
+        },
+      });
+      return mapMessageRow(created);
+    },
+    () => {
+      const store = getMessageStore();
+      const message: StoredBookingMessage = {
+        id: makeId("msg"),
+        bookingId: input.bookingId,
+        senderId: input.senderId,
+        senderName,
+        senderRole: input.senderRole,
+        body,
+        attachmentLabel,
+        attachmentUrl,
+        notifyWhatsApp,
+        createdAt: new Date().toISOString(),
+      };
 
-  store.push(message);
-  return { ...message };
+      store.push(message);
+      return { ...message };
+    }
+  );
 }

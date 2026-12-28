@@ -75,6 +75,7 @@ const globalForRateLimit = globalThis as unknown as {
   __ontorRateLimitStore?: Map<string, number[]>;
 };
 
+// shortcut: per-process in-memory rate-limit map; move to Upstash Redis or Vercel WAF before high-traffic multi-instance launch
 const rateLimitStore: Map<string, number[]> =
   globalForRateLimit.__ontorRateLimitStore ?? new Map<string, number[]>();
 
@@ -136,17 +137,31 @@ export function rateLimitFail(retryAfterSec: number): NextResponse {
 }
 
 export function getClientIp(req: Request): string {
-  const forwarded = req.headers.get("x-forwarded-for");
-  if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
-    if (first) return first;
-  }
-
   const cfIp = req.headers.get("cf-connecting-ip")?.trim();
   if (cfIp) return cfIp;
 
+  const vercelForwarded = req.headers.get("x-vercel-forwarded-for");
+  if (vercelForwarded) {
+    const parts = vercelForwarded
+      .split(",")
+      .map((part) => part.trim())
+      .filter(Boolean);
+    const rightmost = parts[parts.length - 1];
+    if (rightmost) return rightmost;
+  }
+
   const realIp = req.headers.get("x-real-ip")?.trim();
   if (realIp) return realIp;
+
+  const forwarded = req.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const parts = forwarded
+      .split(",")
+      .map((part) => part.trim())
+      .filter(Boolean);
+    const rightmost = parts[parts.length - 1];
+    if (rightmost) return rightmost;
+  }
 
   return "127.0.0.1";
 }

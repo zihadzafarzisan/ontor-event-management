@@ -129,8 +129,9 @@ model User {
   updatedAt       DateTime  @updatedAt
 
   // Auth.js relations
-  accounts Account[]
-  sessions Session[]
+  accounts            Account[]
+  sessions            Session[]
+  passwordResetTokens PasswordResetToken[]
 
   // Domain relations
   submittedEnquiries  Enquiry[]           @relation("ClientEnquiries")
@@ -185,6 +186,22 @@ model VerificationToken {
 
   @@unique([identifier, token])
   @@map("verification_tokens")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  email     String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("password_reset_tokens")
 }
 
 // =============================================================================
@@ -401,11 +418,12 @@ model Booking {
   createdAt          DateTime      @default(now())
   updatedAt          DateTime      @updatedAt
 
-  quotation Quotation? @relation(fields: [quotationId], references: [id], onDelete: Restrict)
-  user      User       @relation("ClientBookings", fields: [userId], references: [id], onDelete: Restrict)
-  venue     Venue?     @relation(fields: [venueId], references: [id], onDelete: SetNull)
+  quotation Quotation?       @relation(fields: [quotationId], references: [id], onDelete: Restrict)
+  user      User             @relation("ClientBookings", fields: [userId], references: [id], onDelete: Restrict)
+  venue     Venue?           @relation(fields: [venueId], references: [id], onDelete: SetNull)
   payments  Payment[]
   guests    Guest[]
+  messages  BookingMessage[]
 
   @@index([eventDate, status])
   @@index([userId, status])
@@ -462,6 +480,24 @@ model Guest {
   @@index([bookingId, rsvpStatus])
   @@index([bookingId, tableNumber])
   @@map("guests")
+}
+
+model BookingMessage {
+  id              String   @id @default(cuid())
+  bookingId       String
+  senderId        String
+  senderName      String
+  senderRole      Role
+  body            String   @db.Text
+  attachmentLabel String?
+  attachmentUrl   String?
+  notifyWhatsApp  Boolean  @default(false)
+  createdAt       DateTime @default(now())
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@index([bookingId, createdAt])
+  @@map("booking_messages")
 }
 
 model VendorApplication {
