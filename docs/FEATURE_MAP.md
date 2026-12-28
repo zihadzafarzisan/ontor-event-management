@@ -16,9 +16,9 @@ All 9 homepage sections are composed in `src/components/HomeClient.tsx` and guar
 | :--- | :--- | :--- | :--- | :--- |
 | **Hero Banner** | `FEATURES.heroSection` | `src/features/home/HeroSection.tsx`, `src/data/brand.ts` | None | None |
 | **Announcement / Notice Strip** | `FEATURES.noticeStrip` | `src/features/home/NoticeStrip.tsx`, `src/data/brand.ts` | None | None |
-| **Occasions Grid (18 Events)** | `FEATURES.occasionsGrid` | `src/features/home/OccasionsGrid.tsx`, `src/data/occasions.ts` | `GET /api/v1/catalog` | None (static catalog) |
+| **Occasions Grid & Event Pages (`/events`, `/events/[id]`)** | `FEATURES.occasionsGrid`, `FEATURES.eventsPages` | `src/features/home/OccasionsGrid.tsx`, `src/app/events/page.tsx`, `src/app/events/[id]/page.tsx`, `src/features/events/*`, `src/data/occasions.ts` | `GET /api/v1/catalog` | None (static catalog) |
 | **How It Works (3-Step Process)** | `FEATURES.howItWorksBand` | `src/features/home/HowItWorksBand.tsx`, `src/data/steps-benefits.ts` | None | None |
-| **Interactive Event Planner & Venue Finder** | `FEATURES.eventPlanner` | `src/components/EventPlanner.tsx`, `src/data/areas.ts`, `src/data/venues-catalog.ts` | `GET /api/v1/venues` | `src/server/repositories/venues.repo.ts` |
+| **Interactive Event Planner (`/planner` & Home)** | `FEATURES.eventPlanner` | `src/components/EventPlanner.tsx`, `src/app/planner/page.tsx`, `src/features/planner/PlannerPageShell.tsx`, `src/data/areas.ts`, `src/data/venues-catalog.ts` | `GET /api/v1/venues` | `src/server/repositories/venues.repo.ts` |
 | **Benefits & Value Pillars** | `FEATURES.benefitsSection` | `src/features/home/BenefitsSection.tsx`, `src/data/steps-benefits.ts` | None | None |
 | **Services Showcase & Detail Pages** | `FEATURES.servicesShowcase` | `src/features/home/ServicesShowcase.tsx`, `src/app/services/page.tsx`, `src/app/services/[slug]/page.tsx`, `src/data/services.ts` | `GET /api/v1/catalog` | None (static catalog) |
 | **Portfolio Gallery (Filterable)** | `FEATURES.gallerySection` | `src/features/home/GallerySection.tsx`, `src/data/gallery.ts` | `GET /api/v1/catalog` | None (static catalog) |

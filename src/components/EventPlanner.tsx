@@ -39,15 +39,31 @@ const VENUE_MODE_TABS: {
   { mode: "UNLISTED", label: { en: "Other Area", bn: "অন্য এলাকা" } },
 ];
 
-export function EventPlanner() {
+interface EventPlannerProps {
+  initialOccasionId?: string;
+  initialArea?: string;
+}
+
+export function EventPlanner({
+  initialOccasionId,
+  initialArea,
+}: EventPlannerProps = {}) {
   const { locale } = useLocale();
   const { openEnquiry } = useEnquiry();
 
-  const [occasionSlug, setOccasionSlug] = useState<string>(OCCASIONS[0].id);
+  const resolvedInitialOccasion =
+    initialOccasionId && OCCASIONS.some((o) => o.id === initialOccasionId)
+      ? initialOccasionId
+      : OCCASIONS[0].id;
+
+  const resolvedInitialArea =
+    initialArea && AREAS.includes(initialArea) ? initialArea : "All areas";
+
+  const [occasionSlug, setOccasionSlug] = useState<string>(resolvedInitialOccasion);
   const [guests, setGuests] = useState<number>(300);
   const [eventDate, setEventDate] = useState<string>("");
   const [venueAccordionOpen, setVenueAccordionOpen] = useState<boolean>(false);
-  const [selectedArea, setSelectedArea] = useState<string>("All areas");
+  const [selectedArea, setSelectedArea] = useState<string>(resolvedInitialArea);
   const [venueQuery, setVenueQuery] = useState<string>("");
 
   const [venueMode, setVenueMode] = useState<VenueMode>("RECOMMEND");
@@ -62,6 +78,18 @@ export function EventPlanner() {
   const [transport, setTransport] = useState<boolean>(false);
   const [accommodation, setAccommodation] = useState<boolean>(false);
   const [hasSubmittedOnce, setHasSubmittedOnce] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (initialOccasionId && OCCASIONS.some((o) => o.id === initialOccasionId)) {
+      setOccasionSlug(initialOccasionId);
+    }
+  }, [initialOccasionId]);
+
+  useEffect(() => {
+    if (initialArea && AREAS.includes(initialArea)) {
+      setSelectedArea(initialArea);
+    }
+  }, [initialArea]);
 
   const selectedOccasion = useMemo(
     () => OCCASIONS.find((o) => o.id === occasionSlug) ?? OCCASIONS[0],

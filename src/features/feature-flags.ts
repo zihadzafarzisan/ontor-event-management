@@ -2,6 +2,7 @@ export interface FeatureFlags {
   heroSection: boolean;
   noticeStrip: boolean;
   occasionsGrid: boolean;
+  eventsPages: boolean;
   howItWorksBand: boolean;
   eventPlanner: boolean;
   benefitsSection: boolean;
@@ -35,6 +36,7 @@ export const FEATURES: FeatureFlags = {
   heroSection: true,
   noticeStrip: true,
   occasionsGrid: true,
+  eventsPages: true,
   howItWorksBand: true,
   eventPlanner: true,
   benefitsSection: true,

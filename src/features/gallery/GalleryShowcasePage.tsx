@@ -657,10 +657,10 @@ export function GalleryShowcasePage() {
                 </span>
               </button>
               <Link
-                href="/#planner"
+                href="/planner"
                 className="btn-outline-light py-3 px-5"
               >
-                {isEn ? "EXPLORE VENUES" : "ভেন্যু দেখুন"}
+                {isEn ? "OPEN PLANNER" : "প্ল্যানার খুলুন"}
               </Link>
             </div>
           </div>

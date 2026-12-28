@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SERVICES } from "@/data/site";
+import { OCCASIONS, SERVICES } from "@/data/site";
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://ontorevents.com").replace(/\/$/, "");
 
@@ -12,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: number;
   }> = [
     { path: "", changeFrequency: "weekly", priority: 1.0 },
+    { path: "/events", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/planner", changeFrequency: "weekly", priority: 0.9 },
     { path: "/services", changeFrequency: "weekly", priority: 0.9 },
     { path: "/gallery", changeFrequency: "weekly", priority: 0.9 },
     { path: "/faq", changeFrequency: "monthly", priority: 0.8 },
@@ -54,5 +56,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  return [...staticEntries, ...serviceEntries];
+  const occasionEntries: MetadataRoute.Sitemap = OCCASIONS.map((occasion) => {
+    const url = `${SITE_URL}/events/${occasion.id}`;
+    return {
+      url,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: url,
+          bn: `${url}?lang=bn`,
+        },
+      },
+    };
+  });
+
+  return [...staticEntries, ...serviceEntries, ...occasionEntries];
 }

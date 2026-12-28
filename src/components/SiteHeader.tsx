@@ -299,23 +299,30 @@ export function SiteHeader() {
                   className="ontor-dropdown-enter absolute left-0 top-full mt-[1px] w-60 bg-[#FCF6EC] text-[#27221A] shadow-xl z-40 max-h-80 overflow-y-auto"
                   style={{ border: "1px solid rgba(39, 34, 26, 0.2)" }}
                 >
+                  <Link
+                    href="/events"
+                    onClick={closeMenus}
+                    className="ontor-h6 block w-full text-left px-3.5 py-2.5 border-b border-[#27221A]/15 text-[#B37D23] hover:bg-[#F3EDE2] transition-colors"
+                  >
+                    {locale === "en" ? "All 18 Events Overview" : "সকল ১৮টি ইভেন্ট"}
+                  </Link>
                   {OCCASIONS.slice(0, 10).map((item) => (
-                    <a
+                    <Link
                       key={item.id}
-                      href="/#planner"
+                      href={`/events/${item.id}`}
                       onClick={closeMenus}
                       className="ontor-h6 block w-full text-left px-3.5 py-2.5 border-b border-[#27221A]/10 hover:bg-[#F3EDE2] transition-colors"
                     >
                       {item.title[locale]}
-                    </a>
+                    </Link>
                   ))}
-                  <a
-                    href="/#events"
+                  <Link
+                    href="/events"
                     onClick={closeMenus}
                     className="ontor-h6 block w-full text-left px-3.5 py-3 text-[#B37D23] hover:bg-[#F3EDE2] transition-colors"
                   >
                     {locale === "en" ? "View all 18 occasions ->" : "সব ১৮টি ইভেন্ট দেখুন ->"}
-                  </a>
+                  </Link>
                 </div>
               )}
             </div>
@@ -325,13 +332,15 @@ export function SiteHeader() {
               className="relative flex items-stretch"
               style={{ borderLeft: `1px solid ${borderColor}` }}
             >
-              <a
-                href="/#planner"
+              <Link
+                href="/planner"
                 onClick={closeMenus}
-                className="ontor-curtain-cell ontor-h6 flex items-center px-2.5 h-full whitespace-nowrap"
+                className={`ontor-curtain-cell ontor-h6 flex items-center px-2.5 h-full whitespace-nowrap ${
+                  pathname === "/planner" ? "is-active" : ""
+                }`}
               >
                 {locale === "en" ? "PLANNER" : "প্ল্যানার"}
-              </a>
+              </Link>
             </div>
 
             {/* SERVICES (+) Dropdown */}
@@ -502,35 +511,35 @@ export function SiteHeader() {
             </div>
 
             <div className="py-4">
-              <a
-                href="/#events"
+              <Link
+                href="/events"
                 onClick={closeMenus}
                 className="ontor-h3 block w-full text-left hover:opacity-65 transition-opacity"
               >
                 {UI_COPY.nav.events[locale]}
-              </a>
+              </Link>
               <div className="mt-3 flex flex-wrap gap-2">
                 {OCCASIONS.slice(0, 6).map((item) => (
-                  <a
+                  <Link
                     key={item.id}
-                    href="/#planner"
+                    href={`/events/${item.id}`}
                     onClick={closeMenus}
                     className="ontor-h6 px-3 py-1.5 border border-[#27221A]/25 hover:bg-[#27221A] hover:text-[#FCF6EC] transition-colors"
                   >
                     {item.title[locale]}
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>
 
             <div className="py-4">
-              <a
-                href="/#planner"
+              <Link
+                href="/planner"
                 onClick={closeMenus}
                 className="ontor-h3 block w-full text-left hover:opacity-65 transition-opacity"
               >
                 {UI_COPY.nav.planner[locale]}
-              </a>
+              </Link>
             </div>
 
             <div className="py-4">

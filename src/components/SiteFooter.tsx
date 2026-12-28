@@ -233,12 +233,12 @@ export function SiteFooter() {
               <ul className="space-y-2.5">
                 {OCCASIONS.slice(0, 7).map((item) => (
                   <li key={item.id}>
-                    <a
-                      href="/#planner"
+                    <Link
+                      href={`/events/${item.id}`}
                       className="ontor-h6 text-[#27221A] hover:text-[#D2942D] transition-colors"
                     >
                       {item.title[locale]}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -287,6 +287,14 @@ export function SiteFooter() {
                   >
                     WHATSAPP
                   </a>
+                </li>
+                <li>
+                  <Link
+                    href="/planner"
+                    className="ontor-h6 text-[#27221A] hover:text-[#D2942D] transition-colors"
+                  >
+                    {locale === "en" ? "EVENT PLANNER" : "ইভেন্ট প্ল্যানার"}
+                  </Link>
                 </li>
                 <li>
                   <Link
