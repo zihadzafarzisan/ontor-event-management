@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useLocale } from "@/components/LocaleContext";
+import { SHOWCASE_PROJECTS, type ShowcaseProject } from "@/data/site";
 
 function ArrowRightIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
   return (
@@ -33,19 +34,6 @@ function CheckCircleIcon({ className = "h-3.5 w-3.5 shrink-0" }: { className?: s
 
 type FilterKey = "all" | "weddings" | "parties" | "corporate" | "destinations";
 
-interface ShowcaseStory {
-  id: string;
-  filter: Exclude<FilterKey, "all">;
-  image: string;
-  eventTitle: { en: string; bn: string };
-  eventTypeEn: string;
-  location: { en: string; bn: string };
-  guests: { en: string; bn: string };
-  quote: { en: string; bn: string };
-  client: { en: string; bn: string };
-  date: { en: string; bn: string };
-}
-
 const FILTER_TABS: { key: FilterKey; label: { en: string; bn: string } }[] = [
   { key: "all", label: { en: "All Events", bn: "সকল আয়োজন" } },
   { key: "weddings", label: { en: "Weddings & Holud", bn: "বিয়ে ও হলুদ" } },
@@ -57,152 +45,23 @@ const FILTER_TABS: { key: FilterKey; label: { en: string; bn: string } }[] = [
   { key: "destinations", label: { en: "Destinations", bn: "ডেস্টিনেশন" } },
 ];
 
-const SHOWCASE_STORIES: ShowcaseStory[] = [
-  {
-    id: "story-1",
-    filter: "weddings",
-    image: "/ontor-events/hero-dhaka-wedding.jpg",
-    eventTitle: {
-      en: "Grand Dhaka Wedding Reception",
-      bn: "ঢাকা গ্র্যান্ড বিয়ের রিসেপশন",
-    },
-    eventTypeEn: "Wedding Reception",
-    location: { en: "Banani, Dhaka", bn: "বনানী, ঢাকা" },
-    guests: { en: "700 guests", bn: "৭০০ অতিথি" },
-    quote: {
-      en: "Every marigold arch, chandelier cue, and dinner table ran right on schedule. Our families actually got to sit down and enjoy the reception instead of chasing vendors.",
-      bn: "স্টেজের প্রতিটি ফুল, ঝাড়বাতি ও ডিনার পরিবেশন ঠিক সময়মতো চলেছে। ভেন্ডরদের পেছনে না দৌড়ে আমাদের দুই পরিবার নিশ্চিন্তে পুরো অনুষ্ঠান উপভোগ করতে পেরেছে।",
-    },
-    client: { en: "FARZANA & RAFIQ RAHMAN", bn: "ফারজানা ও রফিক রহমান" },
-    date: { en: "JAN 2026", bn: "জানু ২০২৬" },
-  },
-  {
-    id: "story-2",
-    filter: "weddings",
-    image: "/ontor-events/holud-celebration.jpg",
-    eventTitle: {
-      en: "Marigold Courtyard Gaye Holud",
-      bn: "গাঁদা ফুলের গায়ে হলুদ ও মেহেদি",
-    },
-    eventTypeEn: "Gaye Holud & Mehendi",
-    location: { en: "Gulshan, Dhaka", bn: "গুলশান, ঢাকা" },
-    guests: { en: "350 guests", bn: "৩৫০ অতিথি" },
-    quote: {
-      en: "We wanted warm cane lanterns, fresh marigold garlands, and traditional brass trays without clutter. Ontor matched our mockup down to the fabric shade and stayed inside our BDT budget.",
-      bn: "আমরা চেয়েছিলাম বেতের লণ্ঠন, তাজা গাঁদা ফুল ও পিতলের ডালায় ছিমছাম হলুদ। অন্তর আমাদের মকআপের রঙের সাথে হুবহু মিলিয়ে বাজেটের মধ্যেই সব সাজিয়েছে।",
-    },
-    client: { en: "NUSRAT JAHAN & FAMILY", bn: "নুসরাত জাহান ও পরিবার" },
-    date: { en: "DEC 2025", bn: "ডিসে ২০২৫" },
-  },
-  {
-    id: "story-3",
-    filter: "parties",
-    image: "/ontor-events/birthday-party.jpg",
-    eventTitle: {
-      en: "Banani Milestone Birthday Dinner",
-      bn: "বনানী মাইলস্টোন জন্মদিনের আয়োজন",
-    },
-    eventTypeEn: "Birthday Party",
-    location: { en: "Banani, Dhaka", bn: "বনানী, ঢাকা" },
-    guests: { en: "110 guests", bn: "১১০ অতিথি" },
-    quote: {
-      en: "From the cream-and-amber balloon arch to the kids activity corner and candlelit dessert table, the team turned our hall into a warm family evening in four hours.",
-      bn: "বেলুন-ফ্লোরাল আর্চ থেকে শুরু করে বাচ্চাদের খেলার কর্নার ও কেক টেবিল, মাত্র চার ঘণ্টায় পুরো হলটিকে সুন্দর পারিবারিক আসরে রূপান্তর করে দিয়েছে।",
-    },
-    client: { en: "TANVIR & SADIA AHMED", bn: "তানভীর ও সাদিয়া আহমেদ" },
-    date: { en: "FEB 2026", bn: "ফেব্রু ২০২৬" },
-  },
-  {
-    id: "story-4",
-    filter: "parties",
-    image: "/ontor-events/house-party.jpg",
-    eventTitle: {
-      en: "Twilight Rooftop House Party",
-      bn: "গোধূলি রুফটপ হাউস পার্টি",
-    },
-    eventTypeEn: "House & Rooftop Party",
-    location: { en: "Baridhara, Dhaka", bn: "বারিধারা, ঢাকা" },
-    guests: { en: "85 guests", bn: "৮৫ অতিথি" },
-    quote: {
-      en: "They brought linen lounge seating, warm string lights, live kebab stations, and acoustic sound straight up to our 7th-floor rooftop and cleared everything spotless by midnight.",
-      bn: "আমাদের ৭ম তলার ছাদে লিনেন লাউঞ্জ, স্ট্রিং লাইট, লাইভ কাবাব স্টেশন ও সাউন্ড বসিয়ে রাত ১২টার আগেই সবকিছু পরিষ্কারভাবে গুছিয়ে দিয়েছে।",
-    },
-    client: { en: "MAHIR CHOWDHURY", bn: "মাহির চৌধুরী" },
-    date: { en: "NOV 2025", bn: "নভে ২০২৫" },
-  },
-  {
-    id: "story-5",
-    filter: "corporate",
-    image: "/ontor-events/corporate-summit.jpg",
-    eventTitle: {
-      en: "Executive Annual Summit & Gala",
-      bn: "বার্ষিক কর্পোরেট সামিট ও গালা",
-    },
-    eventTypeEn: "Corporate Summit & Awards",
-    location: { en: "ICCB, Dhaka", bn: "আইসিসিবি, ঢাকা" },
-    guests: { en: "1,200 attendees", bn: "১,২০০ অংশগ্রহণকারী" },
-    quote: {
-      en: "Procurement received a clean itemised BDT quotation in 18 hours. Badge check-in, dual LED walls, and executive dining ran without a single AV hiccup.",
-      bn: "১৮ ঘণ্টার মধ্যেই আমাদের প্রকিউরমেন্ট টিম বিস্তারিত BDT কোটেশন পেয়েছে। ব্যাজ চেক-ইন, এলইডি স্ক্রিন ও গালা ডিনারে কোনো ত্রুটি ছিল না।",
-    },
-    client: { en: "SABRINA KABIR · OPERATIONS LEAD", bn: "সাবরিনা কবির · অপারেশনস লিড" },
-    date: { en: "JAN 2026", bn: "জানু ২০২৬" },
-  },
-  {
-    id: "story-6",
-    filter: "destinations",
-    image: "/ontor-events/coxs-bazar-wedding.jpg",
-    eventTitle: {
-      en: "Inani Sunset Beachfront Wedding",
-      bn: "ইনানী সমুদ্রসৈকতে বিয়ের আয়োজন",
-    },
-    eventTypeEn: "Cox's Bazar Destination Wedding",
-    location: { en: "Inani, Cox's Bazar", bn: "ইনানী, কক্সবাজার" },
-    guests: { en: "260 guests", bn: "২৬০ অতিথি" },
-    quote: {
-      en: "Ontor handled resort room blocks, airport coaches from Dhaka, and a wind-braced linen pavilion right on the sand at sunset. Guests still talk about that evening.",
-      bn: "রিসোর্ট রুম বুকিং, এয়ারপোর্ট ট্রান্সফার এবং সমুদ্রের পাড়ে সূর্যাস্তের সময় লিনেন প্যাভিলিয়ন, সবকিছুই অন্তর দারুণভাবে সামলেছে।",
-    },
-    client: { en: "ZAYAN & MAISHA KARIM", bn: "জায়ান ও মাইশা করিম" },
-    date: { en: "FEB 2026", bn: "ফেব্রু ২০২৬" },
-  },
-  {
-    id: "story-7",
-    filter: "destinations",
-    image: "/ontor-events/sundarbans-retreat.jpg",
-    eventTitle: {
-      en: "Chartered Sundarbans River Retreat",
-      bn: "সুন্দরবন প্রাইভেট রিভার রিট্রিট",
-    },
-    eventTypeEn: "Sundarbans Group Retreat",
-    location: { en: "Khulna · Sundarbans", bn: "খুলনা · সুন্দরবন" },
-    guests: { en: "65 guests", bn: "৬৫ অতিথি" },
-    quote: {
-      en: "Our 3-day leadership offsite aboard a private teak river vessel had warm lantern dinners, crisp workshop AV, and zero logistical friction from Khulna pier back to Dhaka.",
-      bn: "প্রাইভেট ক্রুজ জাহাজে আমাদের তিন দিনের কর্পোরেট রিট্রিটে লণ্ঠন-আলোকিত ডিনার ও ওয়ার্কশপ আয়োজন ছিল অনবদ্য।",
-    },
-    client: { en: "ASHFAQUL ISLAM · MANAGING PARTNER", bn: "আশফাকুল ইসলাম · ম্যানেজিং পার্টনার" },
-    date: { en: "DEC 2025", bn: "ডিসে ২০২৫" },
-  },
-  {
-    id: "story-8",
-    filter: "weddings",
-    image: "/ontor-events/catering-feast.jpg",
-    eventTitle: {
-      en: "Royal Kacchi & Live Counters Walima",
-      bn: "ঐতিহ্যবাহী কাচ্চি ও লাইভ কাউন্টার ওয়ালিমা",
-    },
-    eventTypeEn: "Wedding Catering & Walima",
-    location: { en: "Bashundhara, Dhaka", bn: "বসুন্ধরা, ঢাকা" },
-    guests: { en: "600 guests", bn: "৬০০ অতিথি" },
-    quote: {
-      en: "The brass chafing display, fresh mutton kacchi, live borhani, and uniformed waitstaff kept every table served hot across three dinner seatings.",
-      bn: "পিতলের পাত্রে গরম কাচ্চি বিরিয়ানি, লাইভ বোরহানি ও দক্ষ পরিবেশন টিমের কারণে তিনটি শিফটেই প্রতিটি টেবিলে খাবার সময়মতো পৌঁছেছে।",
-    },
-    client: { en: "TARIQUL & NABILA HASAN", bn: "তারিকুল ও নাবিলা হাসান" },
-    date: { en: "MAR 2026", bn: "মার্চ ২০২৬" },
-  },
-];
+function mapProjectToFilter(
+  category: ShowcaseProject["category"]
+): Exclude<FilterKey, "all"> {
+  switch (category) {
+    case "weddings":
+    case "catering":
+      return "weddings";
+    case "birthdays":
+    case "house-parties":
+      return "parties";
+    case "corporate":
+    case "stage-av":
+      return "corporate";
+    case "destinations":
+      return "destinations";
+  }
+}
 
 export function GallerySection() {
   const { locale } = useLocale();
@@ -210,12 +69,14 @@ export function GallerySection() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const visibleStories = useMemo(() => {
-    if (activeFilter === "all") return SHOWCASE_STORIES;
-    return SHOWCASE_STORIES.filter((item) => item.filter === activeFilter);
+    if (activeFilter === "all") return SHOWCASE_PROJECTS;
+    return SHOWCASE_PROJECTS.filter(
+      (item) => mapProjectToFilter(item.category) === activeFilter
+    );
   }, [activeFilter]);
 
   const safeIndex = activeIndex < visibleStories.length ? activeIndex : 0;
-  const current = visibleStories[safeIndex] ?? SHOWCASE_STORIES[0];
+  const current = visibleStories[safeIndex] ?? SHOWCASE_PROJECTS[0];
 
   const handleFilterChange = (nextFilter: FilterKey) => {
     setActiveFilter(nextFilter);
@@ -289,7 +150,7 @@ export function GallerySection() {
                     key={item.id}
                     type="button"
                     onClick={() => setActiveIndex(idx)}
-                    aria-label={`${item.eventTitle[locale]} (${itemNum})`}
+                    aria-label={`${item.title[locale]} (${itemNum})`}
                     className="group flex flex-col items-start gap-1.5 shrink-0 cursor-pointer"
                   >
                     <div
@@ -301,7 +162,7 @@ export function GallerySection() {
                     >
                       <img
                         src={item.image}
-                        alt={item.eventTitle[locale]}
+                        alt={item.alt[locale]}
                         className="h-full w-full object-cover"
                       />
                     </div>
@@ -357,7 +218,7 @@ export function GallerySection() {
                 >
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span className="inline-block bg-[#27221A] text-[#FCF6EC] px-2 py-0.5 ontor-h6">
-                      {current.eventTitle[locale]}
+                      {current.title[locale]}
                     </span>
                     <span className="ontor-h6 text-[#27221A]/65">
                       {current.location[locale]} · {current.guests[locale]}
@@ -365,13 +226,13 @@ export function GallerySection() {
                   </div>
 
                   <blockquote className="ontor-h3 text-[#27221A] leading-[1.14] max-w-[700px]">
-                    &ldquo;{current.quote[locale]}&rdquo;
+                    &ldquo;{current.clientQuote.text[locale]}&rdquo;
                   </blockquote>
                 </div>
 
                 {/* Verified Client Bar */}
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-b border-[#27221A]/15 py-4 ontor-h6 text-[#27221A]">
-                  <span>{current.client[locale]}</span>
+                  <span>{current.clientQuote.author[locale]}</span>
                   <span className="h-4 w-[1px] bg-[#27221A]/20 hidden sm:inline-block" />
                   <span className="inline-flex items-center gap-1.5">
                     <CheckCircleIcon className="h-3.5 w-3.5 text-[#D2942D]" />
@@ -426,7 +287,7 @@ export function GallerySection() {
                     <img
                       key={item.id}
                       src={item.image}
-                      alt={item.eventTitle[locale]}
+                      alt={item.alt[locale]}
                       style={{
                         clipPath: isActive
                           ? "inset(0% 0% 0% 0%)"

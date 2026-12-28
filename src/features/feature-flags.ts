@@ -10,9 +10,7 @@ export interface FeatureFlags {
   gallerySection: boolean;
   galleryPage: boolean;
   finalCtaBand: boolean;
-  stickyPlanTab: boolean;
   refreshRedirectHome: boolean;
-  whatsAppFab: boolean;
   cookieToast: boolean;
   newsletter: boolean;
   vendorApplications: boolean;
@@ -45,9 +43,7 @@ export const FEATURES: FeatureFlags = {
   gallerySection: true,
   galleryPage: true,
   finalCtaBand: true,
-  stickyPlanTab: false,
   refreshRedirectHome: true,
-  whatsAppFab: false,
   cookieToast: true,
   newsletter: true,
   vendorApplications: true,

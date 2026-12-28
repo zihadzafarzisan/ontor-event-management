@@ -178,10 +178,6 @@ export const GALLERY_ITEMS: GalleryPhotoItem[] = [
   },
 ];
 
-export const GALLERY_IMAGES: Record<string, string> = Object.fromEntries(
-  GALLERY_ITEMS.map((item) => [item.id, item.image])
-);
-
 export type ShowcaseCategoryKey =
   | "all"
   | "weddings"
