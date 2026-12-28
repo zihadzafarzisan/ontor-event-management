@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { OCCASIONS, SERVICES, SITE_BRAND, UI_COPY } from "@/data/site";
+import { SERVICES, SITE_BRAND, UI_COPY } from "@/data/site";
 import { useLocale } from "@/components/LocaleContext";
 import { useEnquiry } from "@/components/EnquiryContext";
 
@@ -107,7 +107,7 @@ export function SiteHeader() {
   const [theme, setTheme] = useState<"light" | "dark">(isHome ? "light" : "dark");
   const [isSticky, setIsSticky] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<"events" | "services" | null>(null);
+  const [openDropdown, setOpenDropdown] = useState<"services" | null>(null);
   const headerRef = useRef<HTMLElement>(null);
 
   const probeContrast = useCallback(() => {
@@ -275,56 +275,20 @@ export function SiteHeader() {
               </Link>
             </div>
 
-            {/* EVENTS (+) Dropdown */}
+            {/* EVENTS (direct link to /events) */}
             <div
               className="relative flex items-stretch"
               style={{ borderLeft: `1px solid ${borderColor}` }}
             >
-              <button
-                type="button"
-                onClick={() =>
-                  setOpenDropdown((prev) => (prev === "events" ? null : "events"))
-                }
-                aria-expanded={openDropdown === "events"}
-                className={`ontor-curtain-cell ontor-h6 flex items-center gap-1 px-2.5 h-full cursor-pointer whitespace-nowrap ${
-                  openDropdown === "events" ? "is-active" : ""
+              <Link
+                href="/events"
+                onClick={closeMenus}
+                className={`ontor-curtain-cell ontor-h6 flex items-center px-2.5 h-full whitespace-nowrap ${
+                  pathname?.startsWith("/events") ? "is-active" : ""
                 }`}
               >
-                <span>{UI_COPY.nav.events[locale]}</span>
-                <PlusCircleIcon open={openDropdown === "events"} className="h-3 w-3" />
-              </button>
-
-              {openDropdown === "events" && (
-                <div
-                  className="ontor-dropdown-enter absolute left-0 top-full mt-[1px] w-60 bg-[#FCF6EC] text-[#27221A] shadow-xl z-40 max-h-80 overflow-y-auto"
-                  style={{ border: "1px solid rgba(39, 34, 26, 0.2)" }}
-                >
-                  <Link
-                    href="/events"
-                    onClick={closeMenus}
-                    className="ontor-h6 block w-full text-left px-3.5 py-2.5 border-b border-[#27221A]/15 text-[#B37D23] hover:bg-[#F3EDE2] transition-colors"
-                  >
-                    {locale === "en" ? "All 18 Events Overview" : "সকল ১৮টি ইভেন্ট"}
-                  </Link>
-                  {OCCASIONS.slice(0, 10).map((item) => (
-                    <Link
-                      key={item.id}
-                      href={`/events/${item.id}`}
-                      onClick={closeMenus}
-                      className="ontor-h6 block w-full text-left px-3.5 py-2.5 border-b border-[#27221A]/10 hover:bg-[#F3EDE2] transition-colors"
-                    >
-                      {item.title[locale]}
-                    </Link>
-                  ))}
-                  <Link
-                    href="/events"
-                    onClick={closeMenus}
-                    className="ontor-h6 block w-full text-left px-3.5 py-3 text-[#B37D23] hover:bg-[#F3EDE2] transition-colors"
-                  >
-                    {locale === "en" ? "View all 18 occasions ->" : "সব ১৮টি ইভেন্ট দেখুন ->"}
-                  </Link>
-                </div>
-              )}
+                {UI_COPY.nav.events[locale]}
+              </Link>
             </div>
 
             {/* PLANNER */}
@@ -518,18 +482,6 @@ export function SiteHeader() {
               >
                 {UI_COPY.nav.events[locale]}
               </Link>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {OCCASIONS.slice(0, 6).map((item) => (
-                  <Link
-                    key={item.id}
-                    href={`/events/${item.id}`}
-                    onClick={closeMenus}
-                    className="ontor-h6 px-3 py-1.5 border border-[#27221A]/25 hover:bg-[#27221A] hover:text-[#FCF6EC] transition-colors"
-                  >
-                    {item.title[locale]}
-                  </Link>
-                ))}
-              </div>
             </div>
 
             <div className="py-4">
