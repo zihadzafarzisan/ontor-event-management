@@ -22,6 +22,7 @@ All 9 homepage sections are composed in `src/components/HomeClient.tsx` and guar
 | **Benefits & Value Pillars** | `FEATURES.benefitsSection` | `src/features/home/BenefitsSection.tsx`, `src/data/steps-benefits.ts` | None | None |
 | **Services Showcase & Detail Pages** | `FEATURES.servicesShowcase` | `src/features/home/ServicesShowcase.tsx`, `src/app/services/page.tsx`, `src/app/services/[slug]/page.tsx`, `src/data/services.ts` | `GET /api/v1/catalog` | None (static catalog) |
 | **Portfolio Gallery (Filterable)** | `FEATURES.gallerySection` | `src/features/home/GallerySection.tsx`, `src/data/gallery.ts` | `GET /api/v1/catalog` | None (static catalog) |
+| **Project Gallery Page (`/gallery`)** | `FEATURES.galleryPage` | `src/app/gallery/page.tsx`, `src/features/gallery/GalleryShowcasePage.tsx`, `src/features/gallery/ProjectCaseStudyModal.tsx`, `src/data/gallery.ts` | None (static catalog) | None |
 | **Final Call-to-Action Band** | `FEATURES.finalCtaBand` | `src/features/home/FinalCtaBand.tsx`, `src/data/brand.ts` | None | None |
 
 ---

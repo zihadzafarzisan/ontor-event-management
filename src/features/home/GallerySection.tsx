@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import { useLocale } from "@/components/LocaleContext";
 import { useEnquiry } from "@/components/EnquiryContext";
 
@@ -394,27 +395,39 @@ export function GallerySection() {
                   <span className="text-[#27221A]/65">{current.date[locale]}</span>
                 </div>
 
-                {/* Action Row: CTA + Prev / Next Controls */}
+                {/* Action Row: CTA + Full Gallery Link + Prev / Next Controls */}
                 <div className="flex flex-wrap items-center justify-between gap-4">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openEnquiry({
-                        eventType: current.eventTypeEn,
-                        message: `Inspired by showcase: ${current.eventTitle.en} (${current.location.en})`,
-                      })
-                    }
-                    className="ontor-circle-btn ontor-circle-btn--dark"
-                  >
-                    <span className="ontor-circle-btn__box">
-                      {locale === "en"
-                        ? "PLAN A SIMILAR EVENT"
-                        : "অনুরূপ ইভেন্ট পরিকল্পনা করুন"}
-                    </span>
-                    <span className="ontor-circle-btn__circle">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openEnquiry({
+                          eventType: current.eventTypeEn,
+                          message: `Inspired by showcase: ${current.eventTitle.en} (${current.location.en})`,
+                        })
+                      }
+                      className="ontor-circle-btn ontor-circle-btn--dark"
+                    >
+                      <span className="ontor-circle-btn__box">
+                        {locale === "en"
+                          ? "PLAN A SIMILAR EVENT"
+                          : "অনুরূপ ইভেন্ট পরিকল্পনা করুন"}
+                      </span>
+                      <span className="ontor-circle-btn__circle">
+                        <ArrowRightIcon className="h-3.5 w-3.5" />
+                      </span>
+                    </button>
+
+                    <Link
+                      href="/gallery"
+                      className="ontor-rect-btn ontor-rect-btn--outline-dark px-4 py-2.5"
+                    >
+                      <span>
+                        {locale === "en" ? "FULL GALLERY" : "সম্পূর্ণ গ্যালারি"}
+                      </span>
                       <ArrowRightIcon className="h-3.5 w-3.5" />
-                    </span>
-                  </button>
+                    </Link>
+                  </div>
 
                   <div className="flex items-center gap-2">
                     <button

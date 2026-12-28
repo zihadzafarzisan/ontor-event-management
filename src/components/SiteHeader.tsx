@@ -391,13 +391,15 @@ export function SiteHeader() {
               className="relative flex items-stretch"
               style={{ borderLeft: `1px solid ${borderColor}` }}
             >
-              <a
-                href="/#gallery"
+              <Link
+                href="/gallery"
                 onClick={closeMenus}
-                className="ontor-curtain-cell ontor-h6 flex items-center px-2.5 h-full whitespace-nowrap"
+                className={`ontor-curtain-cell ontor-h6 flex items-center px-2.5 h-full whitespace-nowrap ${
+                  pathname === "/gallery" ? "is-active" : ""
+                }`}
               >
                 {UI_COPY.nav.gallery[locale]}
-              </a>
+              </Link>
             </div>
 
             {/* FAQ */}
@@ -561,13 +563,13 @@ export function SiteHeader() {
             </div>
 
             <div className="py-4">
-              <a
-                href="/#gallery"
+              <Link
+                href="/gallery"
                 onClick={closeMenus}
                 className="ontor-h3 block w-full text-left hover:opacity-65 transition-opacity"
               >
                 {UI_COPY.nav.gallery[locale]}
-              </a>
+              </Link>
             </div>
 
             <div className="py-4 flex items-center justify-between gap-4">

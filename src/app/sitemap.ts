@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }> = [
     { path: "", changeFrequency: "weekly", priority: 1.0 },
     { path: "/services", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/gallery", changeFrequency: "weekly", priority: 0.9 },
     { path: "/faq", changeFrequency: "monthly", priority: 0.8 },
     { path: "/vendors/apply", changeFrequency: "monthly", priority: 0.7 },
     { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.4 },

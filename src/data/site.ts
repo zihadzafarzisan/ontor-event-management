@@ -18,5 +18,13 @@ export { OCCASIONS } from "./occasions";
 export { SERVICES } from "./services";
 export { STEPS, BENEFITS } from "./steps-benefits";
 export { AREAS } from "./areas";
-export { GALLERY_CATEGORIES, GALLERY_ITEMS } from "./gallery";
+export {
+  GALLERY_CATEGORIES,
+  GALLERY_ITEMS,
+  ONTOR_EVENT_PHOTOS,
+  SHOWCASE_CATEGORIES,
+  SHOWCASE_PROJECTS,
+  type ShowcaseCategoryKey,
+  type ShowcaseProject,
+} from "./gallery";
 export { MAIN_FAQS } from "./faqs";

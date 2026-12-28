@@ -290,6 +290,14 @@ export function SiteFooter() {
                 </li>
                 <li>
                   <Link
+                    href="/gallery"
+                    className="ontor-h6 text-[#27221A] hover:text-[#D2942D] transition-colors"
+                  >
+                    {locale === "en" ? "PROJECT GALLERY" : "প্রজেক্ট গ্যালারি"}
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/my"
                     className="ontor-h6 text-[#27221A] hover:text-[#D2942D] transition-colors"
                   >

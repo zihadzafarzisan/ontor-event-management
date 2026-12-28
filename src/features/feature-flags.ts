@@ -7,6 +7,7 @@ export interface FeatureFlags {
   benefitsSection: boolean;
   servicesShowcase: boolean;
   gallerySection: boolean;
+  galleryPage: boolean;
   finalCtaBand: boolean;
   stickyPlanTab: boolean;
   whatsAppFab: boolean;
@@ -39,6 +40,7 @@ export const FEATURES: FeatureFlags = {
   benefitsSection: true,
   servicesShowcase: true,
   gallerySection: true,
+  galleryPage: true,
   finalCtaBand: true,
   stickyPlanTab: true,
   whatsAppFab: true,
