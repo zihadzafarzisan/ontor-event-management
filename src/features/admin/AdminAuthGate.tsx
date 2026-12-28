@@ -14,6 +14,10 @@ import {
 import type { ApiErrorPayload, StaffUser } from "./types";
 import { extractStaffUser, isStaffRole } from "./helpers";
 
+const showDemoCredentials =
+  process.env.NEXT_PUBLIC_DEMO_MODE === "true" ||
+  process.env.NODE_ENV !== "production";
+
 interface AdminAuthGateProps {
   checkingAuth?: boolean;
   user: StaffUser | null;
@@ -145,28 +149,30 @@ export function AdminAuthGate({
             )}
 
             {/* Demo Staff Credential Helper */}
-            <div className="border border-[#27221A]/20 bg-[#F3EDE2] p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="space-y-1 text-xs">
-                <p className="ontor-h6 text-[#D2942D] flex items-center gap-1.5">
-                  <KeyRound className="h-3.5 w-3.5" />
-                  {isEn ? "DEMO STAFF CREDENTIALS" : "ডেমো স্টাফ তথ্য"}
-                </p>
-                <p className="font-mono text-[#27221A]">
-                  admin@ontorevents.com / OntorAdmin123!
-                </p>
+            {showDemoCredentials && (
+              <div className="border border-[#27221A]/20 bg-[#F3EDE2] p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="space-y-1 text-xs">
+                  <p className="ontor-h6 text-[#D2942D] flex items-center gap-1.5">
+                    <KeyRound className="h-3.5 w-3.5" />
+                    {isEn ? "DEMO STAFF CREDENTIALS" : "ডেমো স্টাফ তথ্য"}
+                  </p>
+                  <p className="font-mono text-[#27221A]">
+                    admin@ontorevents.com / OntorAdmin123!
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEmail("admin@ontorevents.com");
+                    setPassword("OntorAdmin123!");
+                    setAuthError(null);
+                  }}
+                  className="btn-gold py-2 px-3.5 shrink-0"
+                >
+                  {isEn ? "FILL STAFF DEMO" : "স্টাফ ডেমো পূরণ করুন"}
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setEmail("admin@ontorevents.com");
-                  setPassword("OntorAdmin123!");
-                  setAuthError(null);
-                }}
-                className="btn-gold py-2 px-3.5 shrink-0"
-              >
-                {isEn ? "FILL STAFF DEMO" : "স্টাফ ডেমো পূরণ করুন"}
-              </button>
-            </div>
+            )}
 
             {authError && (
               <div className="border border-rose-700/40 bg-rose-50 p-3.5 text-xs text-rose-950 flex items-center gap-2">

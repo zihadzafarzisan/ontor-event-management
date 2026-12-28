@@ -16,6 +16,10 @@ import { SITE_BRAND } from "@/data/site";
 import { extractUser, portalFetchJson } from "./helpers";
 import type { AuthMode, PortalLocale, PortalUser } from "./types";
 
+const showDemoCredentials =
+  process.env.NEXT_PUBLIC_DEMO_MODE === "true" ||
+  process.env.NODE_ENV !== "production";
+
 interface PortalAuthGateProps {
   locale: PortalLocale;
   onAuthenticated: (user: PortalUser | null) => Promise<void>;
@@ -128,10 +132,24 @@ export function PortalAuthGate({
 
   return (
     <div className="bg-[#FCF6EC] text-[#27221A] py-12 md:py-20">
-      <div className="section-container max-w-6xl">
-        <div className="grid lg:grid-cols-12 border border-[#27221A]/20">
+      <div
+        className={`section-container ${
+          showDemoCredentials ? "max-w-6xl" : "max-w-xl"
+        }`}
+      >
+        <div
+          className={
+            showDemoCredentials
+              ? "grid lg:grid-cols-12 border border-[#27221A]/20"
+              : "border border-[#27221A]/20"
+          }
+        >
           {/* Left Auth Form Panel */}
-          <div className="lg:col-span-7 bg-[#FCF6EC] p-6 sm:p-10 space-y-7">
+          <div
+            className={`${
+              showDemoCredentials ? "lg:col-span-7 " : ""
+            }bg-[#FCF6EC] p-6 sm:p-10 space-y-7`}
+          >
             <div className="space-y-3">
               <div className="w-[180px] border-t border-[#27221A] pt-2">
                 <span className="ontor-eyebrow text-[#27221A]">
@@ -346,116 +364,118 @@ export function PortalAuthGate({
           </div>
 
           {/* Right Editorial Espresso & Demo Panel */}
-          <div className="lg:col-span-5 bg-[#27221A] text-[#FCF6EC] flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-[#27221A]/20">
-            <div className="relative h-44 w-full overflow-hidden">
-              <img
-                src="/ontor-events/hero-dhaka-wedding.jpg"
-                alt="Dhaka wedding reception arranged by Ontor Event Management"
-                className="h-full w-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#27221A] via-[#27221A]/35 to-transparent" />
-              <div className="absolute bottom-4 left-6 right-6 flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center border border-[#D2942D]/50 text-[#D2942D]">
-                  <KeyRound className="h-4 w-4" />
-                </span>
-                <div>
-                  <h2 className="ontor-h5 text-[#FCF6EC]">
-                    {isEn ? "INTERACTIVE DEMO ACCOUNTS" : "ডেমো অ্যাকাউন্ট প্রিভিউ"}
-                  </h2>
-                  <p className="text-[11px] text-[#FCF6EC]/70">
-                    {isEn
-                      ? "One-click fill to test the booking workflow"
-                      : "এক ক্লিকেই সম্পূর্ণ পোর্টাল যাচাই করুন"}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-6 sm:p-8 space-y-5 flex-1 flex flex-col justify-between">
-              <div className="space-y-4">
-                {/* Client Demo */}
-                <div className="border border-[#FCF6EC]/20 bg-[#FCF6EC]/[0.04] p-4 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="ontor-h6 text-[#D2942D]">
-                      {isEn ? "CLIENT DEMO" : "ক্লায়েন্ট ডেমো"}
-                    </span>
-                    <span className="border border-[#FCF6EC]/25 px-2 py-0.5 ontor-h6 text-[#FCF6EC]/85">
-                      CLIENT
-                    </span>
+          {showDemoCredentials && (
+            <div className="lg:col-span-5 bg-[#27221A] text-[#FCF6EC] flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-[#27221A]/20">
+              <div className="relative h-44 w-full overflow-hidden">
+                <img
+                  src="/ontor-events/hero-dhaka-wedding.jpg"
+                  alt="Dhaka wedding reception arranged by Ontor Event Management"
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#27221A] via-[#27221A]/35 to-transparent" />
+                <div className="absolute bottom-4 left-6 right-6 flex items-center gap-2.5">
+                  <span className="flex h-8 w-8 items-center justify-center border border-[#D2942D]/50 text-[#D2942D]">
+                    <KeyRound className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <h2 className="ontor-h5 text-[#FCF6EC]">
+                      {isEn ? "INTERACTIVE DEMO ACCOUNTS" : "ডেমো অ্যাকাউন্ট প্রিভিউ"}
+                    </h2>
+                    <p className="text-[11px] text-[#FCF6EC]/70">
+                      {isEn
+                        ? "One-click fill to test the booking workflow"
+                        : "এক ক্লিকেই সম্পূর্ণ পোর্টাল যাচাই করুন"}
+                    </p>
                   </div>
-                  <div className="text-xs font-mono text-[#FCF6EC]/85 space-y-0.5">
-                    <p>Email: client@ontorevents.com</p>
-                    <p>Pass: OntorClient123!</p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      fillDemo("client@ontorevents.com", "OntorClient123!")
-                    }
-                    className="w-full bg-[#D2942D] px-3 py-2.5 ontor-h6 text-[#27221A] hover:bg-[#FCF6EC] transition-colors cursor-pointer"
-                  >
-                    {isEn
-                      ? "FILL CLIENT DEMO CREDENTIALS"
-                      : "ক্লায়েন্ট ডেমো তথ্য পূরণ করুন"}
-                  </button>
-                </div>
-
-                {/* Admin Demo */}
-                <div className="border border-[#FCF6EC]/20 bg-[#FCF6EC]/[0.04] p-4 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="ontor-h6 text-[#D2942D]">
-                      {isEn ? "OPERATIONS ADMIN DEMO" : "অ্যাডমিন ডেমো"}
-                    </span>
-                    <span className="border border-[#D2942D]/50 px-2 py-0.5 ontor-h6 text-[#D2942D]">
-                      ADMIN
-                    </span>
-                  </div>
-                  <div className="text-xs font-mono text-[#FCF6EC]/85 space-y-0.5">
-                    <p>Email: admin@ontorevents.com</p>
-                    <p>Pass: OntorAdmin123!</p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      fillDemo("admin@ontorevents.com", "OntorAdmin123!")
-                    }
-                    className="w-full border border-[#FCF6EC]/35 px-3 py-2.5 ontor-h6 text-[#FCF6EC] hover:bg-[#FCF6EC] hover:text-[#27221A] transition-colors cursor-pointer"
-                  >
-                    {isEn
-                      ? "FILL ADMIN DEMO CREDENTIALS"
-                      : "অ্যাডমিন ডেমো তথ্য পূরণ করুন"}
-                  </button>
                 </div>
               </div>
 
-              <ul className="space-y-2.5 text-xs text-[#FCF6EC]/75 border-t border-[#FCF6EC]/15 pt-5">
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#D2942D] mt-0.5" />
-                  <span>
-                    {isEn
-                      ? "Review itemised BDT quotations and approve to generate a booking code."
-                      : "বিস্তারিত বিডিটি কোটেশন দেখুন ও অনুমোদন করে বুকিং তৈরি করুন।"}
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#D2942D] mt-0.5" />
-                  <span>
-                    {isEn
-                      ? "Pay via bKash/Nagad/SSLCommerz or submit Banani office receipt proof."
-                      : "বিকাশ/নগদ/এসএসএলকমার্জ অথবা বনানী অফিসের রসিদের তথ্য জমা দিন।"}
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#D2942D] mt-0.5" />
-                  <span>
-                    {isEn
-                      ? "Track guest RSVPs, CSV imports, table assignments, and coordinator messages."
-                      : "অতিথিদের আরএসভিপি, সিএসভি ইমপোর্ট, টেবিল নম্বর ও বার্তা পরিচালনা করুন।"}
-                  </span>
-                </li>
-              </ul>
+              <div className="p-6 sm:p-8 space-y-5 flex-1 flex flex-col justify-between">
+                <div className="space-y-4">
+                  {/* Client Demo */}
+                  <div className="border border-[#FCF6EC]/20 bg-[#FCF6EC]/[0.04] p-4 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="ontor-h6 text-[#D2942D]">
+                        {isEn ? "CLIENT DEMO" : "ক্লায়েন্ট ডেমো"}
+                      </span>
+                      <span className="border border-[#FCF6EC]/25 px-2 py-0.5 ontor-h6 text-[#FCF6EC]/85">
+                        CLIENT
+                      </span>
+                    </div>
+                    <div className="text-xs font-mono text-[#FCF6EC]/85 space-y-0.5">
+                      <p>Email: client@ontorevents.com</p>
+                      <p>Pass: OntorClient123!</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        fillDemo("client@ontorevents.com", "OntorClient123!")
+                      }
+                      className="w-full bg-[#D2942D] px-3 py-2.5 ontor-h6 text-[#27221A] hover:bg-[#FCF6EC] transition-colors cursor-pointer"
+                    >
+                      {isEn
+                        ? "FILL CLIENT DEMO CREDENTIALS"
+                        : "ক্লায়েন্ট ডেমো তথ্য পূরণ করুন"}
+                    </button>
+                  </div>
+
+                  {/* Admin Demo */}
+                  <div className="border border-[#FCF6EC]/20 bg-[#FCF6EC]/[0.04] p-4 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="ontor-h6 text-[#D2942D]">
+                        {isEn ? "OPERATIONS ADMIN DEMO" : "অ্যাডমিন ডেমো"}
+                      </span>
+                      <span className="border border-[#D2942D]/50 px-2 py-0.5 ontor-h6 text-[#D2942D]">
+                        ADMIN
+                      </span>
+                    </div>
+                    <div className="text-xs font-mono text-[#FCF6EC]/85 space-y-0.5">
+                      <p>Email: admin@ontorevents.com</p>
+                      <p>Pass: OntorAdmin123!</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        fillDemo("admin@ontorevents.com", "OntorAdmin123!")
+                      }
+                      className="w-full border border-[#FCF6EC]/35 px-3 py-2.5 ontor-h6 text-[#FCF6EC] hover:bg-[#FCF6EC] hover:text-[#27221A] transition-colors cursor-pointer"
+                    >
+                      {isEn
+                        ? "FILL ADMIN DEMO CREDENTIALS"
+                        : "অ্যাডমিন ডেমো তথ্য পূরণ করুন"}
+                    </button>
+                  </div>
+                </div>
+
+                <ul className="space-y-2.5 text-xs text-[#FCF6EC]/75 border-t border-[#FCF6EC]/15 pt-5">
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#D2942D] mt-0.5" />
+                    <span>
+                      {isEn
+                        ? "Review itemised BDT quotations and approve to generate a booking code."
+                        : "বিস্তারিত বিডিটি কোটেশন দেখুন ও অনুমোদন করে বুকিং তৈরি করুন।"}
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#D2942D] mt-0.5" />
+                    <span>
+                      {isEn
+                        ? "Pay via bKash/Nagad/SSLCommerz or submit Banani office receipt proof."
+                        : "বিকাশ/নগদ/এসএসএলকমার্জ অথবা বনানী অফিসের রসিদের তথ্য জমা দিন।"}
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#D2942D] mt-0.5" />
+                    <span>
+                      {isEn
+                        ? "Track guest RSVPs, CSV imports, table assignments, and coordinator messages."
+                        : "অতিথিদের আরএসভিপি, সিএসভি ইমপোর্ট, টেবিল নম্বর ও বার্তা পরিচালনা করুন।"}
+                    </span>
+                  </li>
+                </ul>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </div>
