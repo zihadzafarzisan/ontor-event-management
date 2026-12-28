@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { SERVICES, SITE_BRAND, UI_COPY } from "@/data/site";
+import { SITE_BRAND, UI_COPY } from "@/data/site";
 import { useLocale } from "@/components/LocaleContext";
 import { useEnquiry } from "@/components/EnquiryContext";
 
@@ -52,22 +52,6 @@ function OntorWordmark({ className = "h-[20px] w-auto" }: { className?: string }
   );
 }
 
-function PlusCircleIcon({
-  open = false,
-  className = "h-3 w-3",
-}: {
-  open?: boolean;
-  className?: string;
-}) {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">
-      <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1" />
-      <path d="M5 8H11" stroke="currentColor" strokeWidth="1" />
-      {!open && <path d="M8 5V11" stroke="currentColor" strokeWidth="1" />}
-    </svg>
-  );
-}
-
 function WhatsAppOutlineIcon({ className = "h-[18px] w-[18px]" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
@@ -107,8 +91,6 @@ export function SiteHeader() {
   const [theme, setTheme] = useState<"light" | "dark">(isHome ? "light" : "dark");
   const [isSticky, setIsSticky] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<"services" | null>(null);
-  const headerRef = useRef<HTMLElement>(null);
 
   const probeContrast = useCallback(() => {
     const scrollY = window.scrollY;
@@ -143,7 +125,6 @@ export function SiteHeader() {
   useEffect(() => {
     setTheme(isHome ? "light" : "dark");
     setMenuOpen(false);
-    setOpenDropdown(null);
 
     let rafId = 0;
     const scheduleProbe = () => {
@@ -169,21 +150,13 @@ export function SiteHeader() {
   }, [isHome, pathname, probeContrast]);
 
   useEffect(() => {
-    const handleOutside = (e: MouseEvent) => {
-      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
-        setOpenDropdown(null);
-      }
-    };
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setOpenDropdown(null);
         setMenuOpen(false);
       }
     };
-    document.addEventListener("mousedown", handleOutside);
     document.addEventListener("keydown", handleEsc);
     return () => {
-      document.removeEventListener("mousedown", handleOutside);
       document.removeEventListener("keydown", handleEsc);
     };
   }, []);
@@ -199,18 +172,15 @@ export function SiteHeader() {
       : "rgba(39, 34, 26, 0.32)";
 
   const closeMenus = () => {
-    setOpenDropdown(null);
     setMenuOpen(false);
   };
 
-  const vendorLabel = locale === "en" ? "Become a Vendor" : "ভেন্ডর হন";
   const menuLabel = locale === "en" ? "MENU" : "মেনু";
   const closeLabel = locale === "en" ? "CLOSE" : "বন্ধ";
   const planLabel = locale === "en" ? "PLAN" : "প্ল্যান";
 
   return (
     <header
-      ref={headerRef}
       className={`ontor-header ${isHome ? "fixed top-0 inset-x-0" : "sticky top-0"} ${
         effectiveTheme === "light" ? "is-light" : "is-dark"
       } ${isSticky || !isHome ? "is-sticky" : ""}`}
@@ -224,10 +194,7 @@ export function SiteHeader() {
           {/* MENU / CLOSE Toggle */}
           <button
             type="button"
-            onClick={() => {
-              setMenuOpen((prev) => !prev);
-              setOpenDropdown(null);
-            }}
+            onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             className={`ontor-curtain-cell ontor-h5 flex items-center gap-2 px-3.5 h-full cursor-pointer whitespace-nowrap ${
@@ -307,56 +274,20 @@ export function SiteHeader() {
               </Link>
             </div>
 
-            {/* SERVICES (+) Dropdown */}
+            {/* SERVICES (direct link to /services) */}
             <div
               className="relative flex items-stretch"
               style={{ borderLeft: `1px solid ${borderColor}` }}
             >
-              <button
-                type="button"
-                onClick={() =>
-                  setOpenDropdown((prev) => (prev === "services" ? null : "services"))
-                }
-                aria-expanded={openDropdown === "services"}
-                className={`ontor-curtain-cell ontor-h6 flex items-center gap-1 px-2.5 h-full cursor-pointer whitespace-nowrap ${
-                  openDropdown === "services" ? "is-active" : ""
+              <Link
+                href="/services"
+                onClick={closeMenus}
+                className={`ontor-curtain-cell ontor-h6 flex items-center px-2.5 h-full whitespace-nowrap ${
+                  pathname?.startsWith("/services") ? "is-active" : ""
                 }`}
               >
-                <span>{locale === "en" ? "SERVICES" : UI_COPY.nav.services.bn}</span>
-                <PlusCircleIcon open={openDropdown === "services"} className="h-3 w-3" />
-              </button>
-
-              {openDropdown === "services" && (
-                <div
-                  className="ontor-dropdown-enter absolute left-0 top-full mt-[1px] w-60 bg-[#FCF6EC] text-[#27221A] shadow-xl z-40"
-                  style={{ border: "1px solid rgba(39, 34, 26, 0.2)" }}
-                >
-                  <Link
-                    href="/services"
-                    onClick={closeMenus}
-                    className="ontor-h6 block w-full text-left px-3.5 py-2.5 border-b border-[#27221A]/15 text-[#B37D23] hover:bg-[#F3EDE2] transition-colors"
-                  >
-                    {locale === "en" ? "All Services Overview" : "সকল সেবার তালিকা"}
-                  </Link>
-                  {SERVICES.map((service) => (
-                    <Link
-                      key={service.slug}
-                      href={`/services/${service.slug}`}
-                      onClick={closeMenus}
-                      className="ontor-h6 block w-full text-left px-3.5 py-2.5 border-b border-[#27221A]/10 hover:bg-[#F3EDE2] transition-colors"
-                    >
-                      {service.shortTitle[locale]}
-                    </Link>
-                  ))}
-                  <Link
-                    href="/vendors/apply"
-                    onClick={closeMenus}
-                    className="ontor-h6 block w-full text-left px-3.5 py-3 bg-[#F3EDE2]/60 text-[#27221A] hover:bg-[#27221A] hover:text-[#FCF6EC] transition-colors"
-                  >
-                    {vendorLabel}
-                  </Link>
-                </div>
-              )}
+                {locale === "en" ? "SERVICES" : UI_COPY.nav.services.bn}
+              </Link>
             </div>
 
             {/* GALLERY */}
@@ -502,25 +433,6 @@ export function SiteHeader() {
               >
                 {UI_COPY.nav.services[locale]}
               </Link>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {SERVICES.slice(0, 5).map((service) => (
-                  <Link
-                    key={service.slug}
-                    href={`/services/${service.slug}`}
-                    onClick={closeMenus}
-                    className="ontor-h6 px-3 py-1.5 border border-[#27221A]/25 hover:bg-[#27221A] hover:text-[#FCF6EC] transition-colors"
-                  >
-                    {service.shortTitle[locale]}
-                  </Link>
-                ))}
-                <Link
-                  href="/vendors/apply"
-                  onClick={closeMenus}
-                  className="ontor-h6 px-3 py-1.5 border border-[#D2942D] text-[#B37D23] hover:bg-[#27221A] hover:text-[#FCF6EC] hover:border-[#27221A] transition-colors"
-                >
-                  {vendorLabel}
-                </Link>
-              </div>
             </div>
 
             <div className="py-4">

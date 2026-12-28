@@ -130,18 +130,23 @@ export default function ServicesPage() {
                   : "ডেকোরেশন, ক্যাটারিং, এভি, পরিবহন ও আবাসন, সব একসাথে একটি বিডিটি কোটেশনে নিন।"}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => openEnquiry()}
-              className="ontor-circle-btn ontor-circle-btn--light shrink-0"
-            >
-              <span className="ontor-circle-btn__box">
-                {UI_COPY.ctaGetFreeQuote[locale]}
-              </span>
-              <span className="ontor-circle-btn__circle">
-                <ArrowRight className="h-3.5 w-3.5" />
-              </span>
-            </button>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => openEnquiry()}
+                className="ontor-circle-btn ontor-circle-btn--light"
+              >
+                <span className="ontor-circle-btn__box">
+                  {UI_COPY.ctaGetFreeQuote[locale]}
+                </span>
+                <span className="ontor-circle-btn__circle">
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </button>
+              <Link href="/vendors/apply" className="btn-outline-light py-3 px-5">
+                {isEn ? "BECOME A VENDOR" : "ভেন্ডর হন"}
+              </Link>
+            </div>
           </div>
         </div>
       </div>
