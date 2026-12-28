@@ -226,32 +226,50 @@ export async function submitOfflinePayment(input: {
   );
 }
 
+export type VerifyOfflinePaymentResult =
+  | { payment: StoredPayment; booking: StoredBooking }
+  | { error: "INVALID_PAYMENT_STATE"; currentStatus: string }
+  | null;
+
 export async function verifyOfflinePayment(
   paymentId: string,
   adminId: string,
   approve: boolean,
   note?: string
-): Promise<{ payment: StoredPayment; booking: StoredBooking } | null> {
-  return tryDb(
+): Promise<VerifyOfflinePaymentResult> {
+  return tryDb<VerifyOfflinePaymentResult>(
     async () => {
       const existing = await prisma.payment.findUnique({
         where: { id: paymentId },
         include: { booking: { include: { payments: true } } },
       });
       if (!existing) return null;
+      if (existing.status !== "PENDING_VERIFICATION") {
+        return {
+          error: "INVALID_PAYMENT_STATE",
+          currentStatus: existing.status,
+        };
+      }
 
       const now = new Date();
       const newStatus: PaymentStatus = approve ? "VERIFIED_OFFLINE" : "REJECTED";
 
       const result = await prisma.$transaction(async (tx) => {
-        const updatedPayment = await tx.payment.update({
-          where: { id: paymentId },
+        const claimed = await tx.payment.updateMany({
+          where: { id: paymentId, status: "PENDING_VERIFICATION" },
           data: {
             status: newStatus,
             verifiedById: adminId,
             verifiedAt: now,
             adminNote: note?.trim() || null,
           },
+        });
+        if (claimed.count === 0) {
+          return null;
+        }
+
+        const updatedPayment = await tx.payment.findUniqueOrThrow({
+          where: { id: paymentId },
         });
 
         const allPayments = await tx.payment.findMany({
@@ -289,6 +307,13 @@ export async function verifyOfflinePayment(
         return { updatedPayment, updatedBooking };
       });
 
+      if (!result) {
+        return {
+          error: "INVALID_PAYMENT_STATE",
+          currentStatus: existing.status,
+        };
+      }
+
       return {
         payment: mapPaymentRow(result.updatedPayment),
         booking: mapBookingRow(result.updatedBooking),
@@ -298,6 +323,12 @@ export async function verifyOfflinePayment(
       const mem = getMemory();
       const payment = mem.payments.find((p) => p.id === paymentId);
       if (!payment) return null;
+      if (payment.status !== "PENDING_VERIFICATION") {
+        return {
+          error: "INVALID_PAYMENT_STATE",
+          currentStatus: payment.status,
+        };
+      }
       const booking = mem.bookings.find((b) => b.id === payment.bookingId);
       if (!booking) return null;
 

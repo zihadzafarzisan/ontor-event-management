@@ -390,3 +390,103 @@ export async function initiateGatewayCheckout(
   const gateway = getPaymentGateway(input.provider);
   return gateway.initiateCheckout(input);
 }
+
+export interface SslCommerzIpnValidationResult {
+  valid: boolean;
+  gatewayRef: string | null;
+  reason?: string;
+}
+
+export async function verifySslCommerzIpn(input: {
+  tranId: string;
+  valId: string;
+  amountBdt: number;
+}): Promise<SslCommerzIpnValidationResult> {
+  const storeId = process.env.SSLCOMMERZ_STORE_ID?.trim();
+  const storePasswd = process.env.SSLCOMMERZ_STORE_PASSWD?.trim();
+  if (!storeId || !storePasswd) {
+    return {
+      valid: false,
+      gatewayRef: null,
+      reason: "SSLCOMMERZ_NOT_CONFIGURED",
+    };
+  }
+
+  const valId = input.valId.trim();
+  if (!valId) {
+    return { valid: false, gatewayRef: null, reason: "MISSING_VAL_ID" };
+  }
+
+  const useGatewaySandbox = process.env.SSLCOMMERZ_SANDBOX === "true";
+  const endpoint = useGatewaySandbox
+    ? "https://sandbox.sslcommerz.com/validator/api/validationserverAPI.php"
+    : "https://securepay.sslcommerz.com/validator/api/validationserverAPI.php";
+
+  const params = new URLSearchParams({
+    val_id: valId,
+    store_id: storeId,
+    store_passwd: storePasswd,
+    format: "json",
+  });
+
+  let response: Response;
+  try {
+    response = await fetch(`${endpoint}?${params.toString()}`, {
+      method: "GET",
+      headers: { Accept: "application/json" },
+    });
+  } catch {
+    return {
+      valid: false,
+      gatewayRef: null,
+      reason: "VALIDATION_REQUEST_FAILED",
+    };
+  }
+
+  if (!response.ok) {
+    return {
+      valid: false,
+      gatewayRef: null,
+      reason: `HTTP_${response.status}`,
+    };
+  }
+
+  const data = (await response.json().catch(() => null)) as {
+    status?: string;
+    tran_id?: string;
+    amount?: string | number;
+    bank_tran_id?: string;
+    val_id?: string;
+  } | null;
+
+  if (!data) {
+    return {
+      valid: false,
+      gatewayRef: null,
+      reason: "INVALID_VALIDATION_JSON",
+    };
+  }
+
+  const status = (data.status ?? "").trim().toUpperCase();
+  const validatedTranId = (data.tran_id ?? "").trim();
+  const validatedAmount = Number(data.amount);
+
+  const statusOk = status === "VALID" || status === "VALIDATED";
+  const tranOk = validatedTranId === input.tranId.trim();
+  const amountOk =
+    Number.isFinite(validatedAmount) &&
+    Math.round(validatedAmount) === Math.round(input.amountBdt);
+
+  if (!statusOk || !tranOk || !amountOk) {
+    return {
+      valid: false,
+      gatewayRef: null,
+      reason: "VALIDATION_MISMATCH",
+    };
+  }
+
+  return {
+    valid: true,
+    gatewayRef: (data.bank_tran_id ?? data.val_id ?? valId).trim() || null,
+  };
+}

@@ -46,5 +46,13 @@ export async function PATCH(
     return fail("NOT_FOUND", "Payment record not found.", 404);
   }
 
+  if ("error" in result) {
+    return fail(
+      "INVALID_STATE_TRANSITION",
+      "Only pending offline payments can be verified or rejected.",
+      409
+    );
+  }
+
   return ok(result);
 }
