@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { AlertCircle, ArrowLeft } from "lucide-react";
 import { computeWebhookSignature } from "@/server/payments/gateways";
 import { getSandboxPaymentByRef } from "@/server/repositories/online-payments.repo";
@@ -20,6 +21,13 @@ export const metadata: Metadata = {
 export default async function SandboxCheckoutPage(props: {
   params: Promise<{ txId: string }>;
 }) {
+  if (
+    process.env.NODE_ENV === "production" &&
+    process.env.ALLOW_PAYMENT_SANDBOX !== "true"
+  ) {
+    notFound();
+  }
+
   const { txId } = await props.params;
   const decodedTxId = decodeURIComponent(txId);
   const summary = await getSandboxPaymentByRef(decodedTxId);

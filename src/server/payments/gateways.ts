@@ -18,7 +18,16 @@ export interface PaymentGateway {
 }
 
 function getWebhookSecret(): string {
-  return process.env.PAYMENT_WEBHOOK_SECRET || DEFAULT_SANDBOX_WEBHOOK_SECRET;
+  const secret = process.env.PAYMENT_WEBHOOK_SECRET?.trim();
+  if (process.env.NODE_ENV === "production") {
+    if (!secret || secret.length < 16) {
+      throw new Error(
+        "PAYMENT_WEBHOOK_SECRET must be configured with at least 16 characters in production."
+      );
+    }
+    return secret;
+  }
+  return secret || DEFAULT_SANDBOX_WEBHOOK_SECRET;
 }
 
 function getSiteOrigin(): string {
@@ -85,6 +94,15 @@ export function verifyWebhookSignature(
 function buildSandboxSession(
   input: InitiateOnlinePaymentInput
 ): CheckoutSessionResult {
+  if (
+    process.env.NODE_ENV === "production" &&
+    process.env.ALLOW_PAYMENT_SANDBOX !== "true"
+  ) {
+    throw new Error(
+      `SANDBOX_DISABLED: ${input.provider} live credentials are not configured and sandbox checkout is disabled in production.`
+    );
+  }
+
   const amountBdt = Math.round(input.amountBdt);
   const sig = computeWebhookSignature(
     input.provider,

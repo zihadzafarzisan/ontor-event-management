@@ -13,10 +13,19 @@ export interface SessionPayload {
   role: UserRole;
 }
 
+const DEV_FALLBACK_AUTH_SECRET = "ontor-dev-secret-change-in-production-32chars";
+
 function getSecretKey(): Uint8Array {
-  const secret =
-    process.env.AUTH_SECRET || "ontor-dev-secret-change-in-production-32chars";
-  return new TextEncoder().encode(secret);
+  const secret = process.env.AUTH_SECRET?.trim();
+  if (process.env.NODE_ENV === "production") {
+    if (!secret || secret.length < 32) {
+      throw new Error(
+        "AUTH_SECRET must be configured with at least 32 characters in production."
+      );
+    }
+    return new TextEncoder().encode(secret);
+  }
+  return new TextEncoder().encode(secret || DEV_FALLBACK_AUTH_SECRET);
 }
 
 export function getSessionCookieOptions(maxAge = SESSION_MAX_AGE_SECONDS) {
@@ -56,8 +65,9 @@ export async function signSessionToken(payload: SessionPayload): Promise<string>
 export async function verifySessionToken(
   token: string
 ): Promise<SessionPayload | null> {
+  const secretKey = getSecretKey();
   try {
-    const { payload } = await jwtVerify(token, getSecretKey(), {
+    const { payload } = await jwtVerify(token, secretKey, {
       algorithms: ["HS256"],
     });
     const id = typeof payload.sub === "string" ? payload.sub : "";
