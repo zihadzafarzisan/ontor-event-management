@@ -110,9 +110,7 @@ export function AdminAuthGate({
                 {isEn ? "RESTRICTED STAFF ACCESS" : "সংরক্ষিত স্টাফ প্রবেশাধিকার"}
               </span>
               <h1 className="ontor-h3 text-[#FCF6EC]">
-                {isEn
-                  ? "Operations Admin Console"
-                  : "অপারেশনস অ্যাডমিন কনসোল"}
+                {isEn ? "Admin Console" : "অ্যাডমিন কনসোল"}
               </h1>
               <p className="text-xs text-[#FCF6EC]/70">
                 {isEn

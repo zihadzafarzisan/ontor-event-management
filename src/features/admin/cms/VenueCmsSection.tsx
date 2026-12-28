@@ -210,7 +210,7 @@ export function VenueCmsSection({
           <div>
             <h2 className="text-base font-bold text-navy flex items-center gap-2">
               <PlusCircle className="h-5 w-5 text-teal" />
-              {isEn ? "Add New Venue to Catalog" : "নতুন ভেন্যু যুক্ত করুন"}
+              {isEn ? "Add Venue" : "নতুন ভেন্যু"}
             </h2>
             <p className="text-xs text-navy/65">
               {isEn
@@ -357,8 +357,8 @@ export function VenueCmsSection({
             <h2 className="text-base font-bold text-navy flex items-center gap-2">
               <Building2 className="h-5 w-5 text-teal" />
               {isEn
-                ? `Managed Venue Catalog (${activeCount} active / ${venues.length} total)`
-                : `ভেন্যু ক্যাটালগ (${activeCount} সক্রিয় / মোট ${venues.length})`}
+                ? `Venues (${activeCount}/${venues.length})`
+                : `ভেন্যু (${activeCount}/${venues.length})`}
             </h2>
             <p className="text-xs text-navy/65">
               {isEn

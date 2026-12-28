@@ -190,9 +190,7 @@ export function FinalCtaBand() {
         </span>
 
         <h3 className="ontor-h3 text-[#27221A] mb-5">
-          {locale === "en"
-            ? "Start planning risk-free today"
-            : "ঝুঁকিমুক্ত পরিকল্পনা শুরু করুন"}
+          {locale === "en" ? "Plan risk-free today" : "আজই শুরু করুন"}
         </h3>
 
         <div className="flex items-center justify-center py-5">

@@ -79,7 +79,7 @@ export function QuotationsTab({
           {isEn ? "TRANSPARENT BDT BREAKDOWN" : "স্বচ্ছ বিডিটি হিসাব"}
         </span>
         <h2 className="ontor-h3 text-[#27221A]">
-          {isEn ? "Itemised BDT Quotations" : "বিস্তারিত বিডিটি কোটেশন"}
+          {isEn ? "Quotations" : "কোটেশনসমূহ"}
         </h2>
         <p className="ontor-p-sm text-[#27221A]/70 mt-1">
           {isEn

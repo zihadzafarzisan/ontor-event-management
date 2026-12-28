@@ -84,7 +84,7 @@ export default function TermsPage() {
             {isEn ? "GOVERNING LAW: BANGLADESH · UPDATED DECEMBER 2026" : "প্রযোজ্য আইন: বাংলাদেশ · সর্বশেষ হালনাগাদ ডিসেম্বর ২০২৬"}
           </span>
           <h1 className="ontor-h1 text-[#FCF6EC]">
-            {isEn ? "Terms and Conditions" : "শর্তাবলি (Terms & Conditions)"}
+            {isEn ? "Terms of Use" : "শর্তাবলি"}
           </h1>
           <p className="ontor-p text-[#FCF6EC]/80 max-w-2xl">
             {isEn

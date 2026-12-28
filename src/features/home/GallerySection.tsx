@@ -252,9 +252,7 @@ export function GallerySection() {
               </span>
             </div>
             <h2 className="ontor-h2 text-[#27221A]">
-              {locale === "en"
-                ? "Real celebrations across Bangladesh"
-                : "বাংলাদেশজুড়ে বাস্তব উদযাপন"}
+              {locale === "en" ? "Recent events" : "সাম্প্রতিক আয়োজন"}
             </h2>
           </div>
 

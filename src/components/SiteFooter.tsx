@@ -162,8 +162,8 @@ export function SiteFooter() {
               </p>
               <h3 className="ontor-h3 text-[#27221A] max-w-[320px]">
                 {locale === "en"
-                  ? "Design unforgettable events across Bangladesh"
-                  : "বাংলাদেশ জুড়ে স্মরণীয় ইভেন্টের পরিকল্পনা করুন"}
+                  ? "Events across Bangladesh"
+                  : "সারা দেশে আয়োজন"}
               </h3>
             </div>
 

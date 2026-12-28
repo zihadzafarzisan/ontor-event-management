@@ -227,7 +227,7 @@ export function EnquiryModal() {
               {isEn ? "FREE BDT QUOTATION" : "বিনামূল্যে বিডিটি কোটেশন"}
             </span>
             <h2 id="enquiry-modal-title" className="ontor-h4 text-[#27221A]">
-              {isEn ? "Plan your event with us" : "আমাদের সাথে ইভেন্ট পরিকল্পনা করুন"}
+              {isEn ? "Plan your event" : "ইভেন্ট পরিকল্পনা"}
             </h2>
           </div>
           <button

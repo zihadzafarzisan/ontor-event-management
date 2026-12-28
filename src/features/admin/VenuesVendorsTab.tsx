@@ -50,8 +50,8 @@ export function VenuesVendorsTab({
             <h2 className="text-lg font-bold text-navy flex items-center gap-2">
               <Building2 className="h-5 w-5 text-teal" />
               {isEn
-                ? `Listed Venue Directory (${filteredVenues.length} / ${venues.length})`
-                : `তালিকাভুক্ত ভেন্যু তালিকা (${filteredVenues.length} / ${venues.length})`}
+                ? `Venues (${filteredVenues.length}/${venues.length})`
+                : `ভেন্যু (${filteredVenues.length}/${venues.length})`}
             </h2>
             <p className="text-xs text-navy/65">
               {isEn
@@ -135,9 +135,7 @@ export function VenuesVendorsTab({
           <div>
             <h2 className="text-base font-bold text-navy flex items-center gap-2">
               <Handshake className="h-5 w-5 text-teal" />
-              {isEn
-                ? "Incoming Vendor Partnership Applications"
-                : "ভেন্ডর পার্টনারশিপ আবেদনসমূহ"}
+              {isEn ? "Vendor Applications" : "ভেন্ডর আবেদন"}
             </h2>
             <p className="text-xs text-navy/65">
               {isEn

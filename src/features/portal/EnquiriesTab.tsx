@@ -32,7 +32,7 @@ export function EnquiriesTab({
             {isEn ? "ENQUIRY LEDGER" : "অনুসন্ধান তালিকা"}
           </span>
           <h2 className="ontor-h3 text-[#27221A]">
-            {isEn ? "Submitted Event Plans" : "জমা দেওয়া ইভেন্ট পরিকল্পনা"}
+            {isEn ? "My Enquiries" : "আমার এনকোয়ারি"}
           </h2>
           <p className="ontor-p-sm text-[#27221A]/70 mt-1">
             {isEn

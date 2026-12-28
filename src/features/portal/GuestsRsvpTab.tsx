@@ -68,7 +68,7 @@ export function GuestsRsvpTab({
             {isEn ? "ATTENDANCE & CHECK-IN" : "অতিথি ও আরএসভিপি"}
           </span>
           <h2 className="ontor-h3 text-[#27221A]">
-            {isEn ? "Guest & RSVP Manager" : "অতিথি ও আরএসভিপি ব্যবস্থাপনা"}
+            {isEn ? "Guests & RSVP" : "অতিথি ও আরএসভিপি"}
           </h2>
           <p className="ontor-p-sm text-[#27221A]/70 mt-1">
             {isEn

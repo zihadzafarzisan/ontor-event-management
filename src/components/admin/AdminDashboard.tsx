@@ -256,7 +256,7 @@ export function AdminDashboard() {
               <div>
                 <div className="flex flex-wrap items-center gap-2.5">
                   <h1 className="ontor-h3 text-[#FCF6EC]">
-                    {isEn ? "Ontor Operations Command" : "অন্তর অপারেশনস কমান্ড"}
+                    {isEn ? "Operations" : "অপারেশনস"}
                   </h1>
                   <span className="border border-[#D2942D]/50 bg-[#D2942D]/15 px-2.5 py-0.5 ontor-h6 text-[#D2942D]">
                     {user.role}

@@ -48,9 +48,7 @@ export default function CancellationPolicyPage() {
             {isEn ? "30-DAY STANDARD NOTICE POLICY · UPDATED DECEMBER 2026" : "৩০ দিনের নোটিশ নীতি · সর্বশেষ হালনাগাদ ডিসেম্বর ২০২৬"}
           </span>
           <h1 className="ontor-h1 text-[#FCF6EC]">
-            {isEn
-              ? "Cancellation, Rescheduling & Refund Policy"
-              : "বাতিল, তারিখ পরিবর্তন ও রিফান্ড নীতি"}
+            {isEn ? "Cancellation Policy" : "বাতিল ও রিফান্ড নীতি"}
           </h1>
           <p className="ontor-p text-[#FCF6EC]/80 max-w-2xl">
             {isEn
@@ -64,7 +62,7 @@ export default function CancellationPolicyPage() {
         {/* Standard Tiers Table */}
         <section className="space-y-4">
           <h2 className="ontor-h3 text-[#27221A]">
-            {isEn ? "1. Client-Initiated Cancellation Tiers" : "১. ক্লায়েন্ট কর্তৃক বুকিং বাতিলের স্তরসমূহ"}
+            {isEn ? "1. Cancellation Tiers" : "১. বাতিলের স্তর"}
           </h2>
           <p className="text-sm text-[#27221A]/75 leading-relaxed">
             {isEn
@@ -100,7 +98,7 @@ export default function CancellationPolicyPage() {
           <section className="border-r border-b border-[#27221A]/20 bg-[#FCF6EC] p-6 md:p-8 space-y-3">
             <h2 className="ontor-h4 text-[#27221A] flex items-center gap-2">
               <RefreshCw className="h-4 w-4 text-[#D2942D] shrink-0" />
-              {isEn ? "2. Rescheduling & Date Changes" : "২. তারিখ পরিবর্তন (Rescheduling)"}
+              {isEn ? "2. Rescheduling" : "২. তারিখ পরিবর্তন"}
             </h2>
             <ul className="space-y-2 text-sm text-[#27221A]/80 list-disc pl-5">
               <li>
@@ -124,7 +122,7 @@ export default function CancellationPolicyPage() {
           <section className="border-r border-b border-[#27221A]/20 bg-[#F3EDE2] p-6 md:p-8 space-y-3">
             <h2 className="ontor-h4 text-[#27221A] flex items-center gap-2">
               <ShieldAlert className="h-4 w-4 text-[#D2942D] shrink-0" />
-              {isEn ? "3. Third-Party Venue Deposits" : "৩. তৃতীয় পক্ষের ভেন্যু ডিপোজিট"}
+              {isEn ? "3. Venue Deposits" : "৩. ভেন্যু ডিপোজিট"}
             </h2>
             <p className="text-sm text-[#27221A]/80 leading-relaxed">
               {isEn
@@ -138,7 +136,7 @@ export default function CancellationPolicyPage() {
         <section className="border border-[#27221A]/20 bg-[#FCF6EC] p-6 md:p-8 space-y-3">
           <h2 className="ontor-h4 text-[#27221A] flex items-center gap-2">
             <CloudLightning className="h-4 w-4 text-[#D2942D] shrink-0" />
-            {isEn ? "4. Force Majeure & Refund Processing" : "৪. প্রাকৃতিক দুর্যোগ (Force Majeure) ও রিফান্ড সময়কাল"}
+            {isEn ? "4. Force Majeure & Refunds" : "৪. প্রাকৃতিক দুর্যোগ ও রিফান্ড"}
           </h2>
           <p className="text-sm text-[#27221A]/80 leading-relaxed">
             {isEn

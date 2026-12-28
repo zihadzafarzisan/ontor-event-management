@@ -52,9 +52,7 @@ export default function ServicesPage() {
             </span>
           </div>
           <h1 className="ontor-h1 text-[#FCF6EC] max-w-3xl">
-            {isEn
-              ? "Full-Service Event Capabilities"
-              : "আমাদের সম্পূর্ণ ইভেন্ট সেবাসমূহ"}
+            {isEn ? "Our Services" : "আমাদের সেবা"}
           </h1>
           <p className="ontor-p text-[#FCF6EC]/80 max-w-2xl">
             {isEn
@@ -93,7 +91,7 @@ export default function ServicesPage() {
                 <div className="flex flex-1 flex-col justify-between p-6 space-y-5">
                   <div className="space-y-2.5">
                     <h2 className="ontor-h4 text-[#27221A] group-hover:text-[#B37D23] transition-colors">
-                      {service.title[locale]}
+                      {service.shortTitle[locale]}
                     </h2>
                     <p className="ontor-p-sm text-[#27221A]/75">
                       {service.tagline[locale]}
@@ -124,7 +122,7 @@ export default function ServicesPage() {
                 {isEn ? "CUSTOM PRODUCTION" : "কাস্টম প্যাকেজ"}
               </span>
               <h2 className="ontor-h2 text-[#FCF6EC]">
-                {isEn ? "Need a custom combination?" : "কাস্টম প্যাকেজ প্রয়োজন?"}
+                {isEn ? "Custom packages" : "কাস্টম প্যাকেজ"}
               </h2>
               <p className="ontor-p-sm text-[#FCF6EC]/80">
                 {isEn

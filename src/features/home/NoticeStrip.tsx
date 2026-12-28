@@ -137,16 +137,14 @@ export function NoticeStrip() {
             <h2 className="ontor-h2 text-[#FCF6EC]">
               <span className="ontor-split-line">
                 <span className="ontor-xfade-line inline-block">
-                  {isEn
-                    ? "Planning a grand event in Dhaka"
-                    : "ঢাকায় বড় কোনো আয়োজনের পরিকল্পনা"}
+                  {isEn ? "Big events shouldn't" : "বড় আয়োজন যেন"}
                 </span>
               </span>
               <span className="ontor-split-line">
                 <span className="ontor-xfade-line inline-flex flex-wrap items-center justify-center gap-3">
-                  <span>{isEn ? "shouldn't feel" : "কখনোই যেন"}</span>
+                  <span>{isEn ? "feel" : "দুশ্চিন্তার"}</span>
                   <MarigoldPetalIcon variant="two" />
-                  <span>{isEn ? "overwhelming" : "দুশ্চিন্তার না হয়"}</span>
+                  <span>{isEn ? "stressful" : "না হয়"}</span>
                 </span>
               </span>
             </h2>
@@ -160,16 +158,14 @@ export function NoticeStrip() {
             <h2 className="ontor-h2 text-[#FCF6EC]">
               <span className="ontor-split-line">
                 <span className="ontor-xfade-line inline-block opacity-0">
-                  {isEn
-                    ? "Ontor brings every detail together"
-                    : "অন্তর প্রতিটি আয়োজন একসাথে গুছিয়ে দেয়"}
+                  {isEn ? "One team, clear" : "একটি টিম, স্বচ্ছ"}
                 </span>
               </span>
               <span className="ontor-split-line">
                 <span className="ontor-xfade-line inline-flex flex-wrap items-center justify-center gap-3 opacity-0">
-                  <span>{isEn ? "with clear" : "স্বচ্ছ ও নির্দিষ্ট"}</span>
+                  <span>{isEn ? "BDT" : "বিডিটি"}</span>
                   <MarigoldPetalIcon variant="four" />
-                  <span>{isEn ? "BDT pricing" : "BDT বাজেটে"}</span>
+                  <span>{isEn ? "pricing" : "বাজেট"}</span>
                 </span>
               </span>
             </h2>

@@ -242,9 +242,7 @@ export function HowItWorksBand() {
           </span>
         </div>
         <h2 className="ontor-h2 text-[#27221A] max-w-[700px]">
-          {isEn
-            ? "Three clear steps from idea to celebration"
-            : "ভাবনা থেকে উদযাপন, তিনটি স্পষ্ট ধাপ"}
+          {isEn ? "Three simple steps" : "তিনটি সহজ ধাপ"}
         </h2>
       </div>
 

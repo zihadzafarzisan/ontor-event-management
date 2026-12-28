@@ -250,9 +250,7 @@ export function BenefitsSection() {
               </span>
             </div>
             <h2 className="ontor-h2 text-[#27221A] max-w-[640px]">
-              {locale === "en"
-                ? "Why families & teams choose Ontor"
-                : "পরিবার ও প্রতিষ্ঠান কেন অন্তর বেছে নেয়"}
+              {locale === "en" ? "Why Ontor" : "কেন অন্তর"}
             </h2>
           </div>
 
@@ -300,9 +298,7 @@ export function BenefitsSection() {
             >
               <div>
                 <h3 className="ontor-h3 text-[#27221A] mb-3">
-                  {locale === "en"
-                    ? "Ontor Event Management"
-                    : "অন্তর ইভেন্ট ম্যানেজমেন্ট"}
+                  {locale === "en" ? "Ontor" : "অন্তর"}
                 </h3>
                 <p className="ontor-p-sm text-[#27221A]/65 max-w-[260px]">
                   {locale === "en"
@@ -328,7 +324,7 @@ export function BenefitsSection() {
             <div data-compare-col className="flex flex-col justify-between py-6">
               <div>
                 <h3 className="ontor-h3 text-[#27221A] mb-3">
-                  {locale === "en" ? "DIY Planning" : "নিজস্ব পরিকল্পনা"}
+                  {locale === "en" ? "DIY" : "নিজে করা"}
                 </h3>
                 <p className="ontor-p-sm text-[#27221A]/65 max-w-[260px]">
                   {locale === "en"
@@ -354,7 +350,7 @@ export function BenefitsSection() {
             <div data-compare-col className="flex flex-col justify-between py-6">
               <div>
                 <h3 className="ontor-h3 text-[#27221A] mb-3">
-                  {locale === "en" ? "Single-Vendor Booking" : "একক ভেন্ডর বুকিং"}
+                  {locale === "en" ? "Single Vendor" : "একক ভেন্ডর"}
                 </h3>
                 <p className="ontor-p-sm text-[#27221A]/65 max-w-[260px]">
                   {locale === "en"
@@ -384,9 +380,7 @@ export function BenefitsSection() {
         <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <h2 className="ontor-h2 text-[#27221A] mb-4">
-              {locale === "en"
-                ? "Built for dependable delivery"
-                : "নির্ভরযোগ্য আয়োজনের মানদণ্ড"}
+              {locale === "en" ? "Built to deliver" : "নির্ভরযোগ্য আয়োজন"}
             </h2>
             <p className="ontor-p-sm text-[#27221A]/80 max-w-[380px] leading-[1.45]">
               {locale === "en"

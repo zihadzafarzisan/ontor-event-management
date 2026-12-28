@@ -78,7 +78,7 @@ export default function CookiePolicyPage() {
             {isEn ? "BROWSER STORAGE TRANSPARENCY · UPDATED DECEMBER 2026" : "ব্রাউজার স্টোরেজ নীতি · সর্বশেষ হালনাগাদ ডিসেম্বর ২০২৬"}
           </span>
           <h1 className="ontor-h1 text-[#FCF6EC]">
-            {isEn ? "Cookie & Browser Storage Policy" : "কুকি ও ব্রাউজার স্টোরেজ নীতি"}
+            {isEn ? "Cookie Policy" : "কুকি নীতি"}
           </h1>
           <p className="ontor-p text-[#FCF6EC]/80 max-w-2xl">
             {isEn
@@ -94,7 +94,7 @@ export default function CookiePolicyPage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="ontor-h4 text-[#27221A] flex items-center gap-2">
               <SlidersHorizontal className="h-4 w-4 text-[#D2942D]" />
-              {isEn ? "Manage Your Cookie Preference" : "আপনার কুকি পছন্দ পরিবর্তন করুন"}
+              {isEn ? "Cookie Preferences" : "কুকি পছন্দ"}
             </h2>
             <span className="bg-[#27221A] text-[#FCF6EC] px-3 py-1 ontor-h6">
               {isEn ? "STATUS: " : "অবস্থা: "}
@@ -143,7 +143,7 @@ export default function CookiePolicyPage() {
         {/* Storage Inventory Table */}
         <section className="space-y-4">
           <h2 className="ontor-h3 text-[#27221A]">
-            {isEn ? "Storage & Cookie Inventory" : "ব্যবহৃত কুকি ও স্টোরেজের তালিকা"}
+            {isEn ? "Storage Inventory" : "স্টোরেজ তালিকা"}
           </h2>
           <div className="overflow-x-auto border border-[#27221A]/20">
             <table className="w-full text-left text-xs sm:text-sm border-collapse">

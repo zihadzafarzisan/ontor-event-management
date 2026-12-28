@@ -205,7 +205,7 @@ export function SandboxCheckoutView({
                 </span>
               </div>
               <h1 className="ontor-h3 text-[#FCF6EC]">
-                {isEn ? "Online Advance Checkout" : "অনলাইন অগ্রিম পেমেন্ট চেকআউট"}
+                {isEn ? "Payment Checkout" : "পেমেন্ট চেকআউট"}
               </h1>
               <p className="text-xs text-[#FCF6EC]/70">
                 {isEn ? providerInfo.subtitleEn : providerInfo.subtitleBn}

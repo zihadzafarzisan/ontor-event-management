@@ -189,7 +189,7 @@ export function ServicesShowcase() {
             key={`title-${activeIndex}`}
             className="ontor-h3 text-[#27221A] max-w-[540px] ontor-dropdown-enter"
           >
-            {activeService.title[locale]}
+            {activeService.shortTitle[locale]}
           </h2>
 
           <p

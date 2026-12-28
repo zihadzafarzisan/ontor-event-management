@@ -253,7 +253,7 @@ export function HeroSection() {
                   if (el) headlineLinesRef.current[0] = el;
                 }}
               >
-                {isEn ? "Your Event." : "আপনার ইভেন্ট,"}
+                {isEn ? "Your Event," : "আপনার ইভেন্ট,"}
               </span>
             </span>
             <span className="ontor-split-line">
@@ -262,7 +262,7 @@ export function HeroSection() {
                   if (el) headlineLinesRef.current[1] = el;
                 }}
               >
-                {isEn ? "We Do It Your Way." : "আপনার মনের মতো।"}
+                {isEn ? "Done Right." : "নিখুঁত আয়োজনে।"}
               </span>
             </span>
           </h1>
@@ -304,8 +304,8 @@ export function HeroSection() {
             className="ontor-h4 text-[#FCF6EC] max-w-[365px] font-medium"
           >
             {isEn
-              ? "Event planning across Dhaka, Cox's Bazar, and the Sundarbans, backed by clear itemised BDT quotes."
-              : "ঢাকা, কক্সবাজার ও সুন্দরবন জুড়ে সম্পূর্ণ ইভেন্ট পরিকল্পনা, স্বচ্ছ ও বিস্তারিত BDT কোটেশনসহ।"}
+              ? "Dhaka, Cox's Bazar & Sundarbans events with clear BDT quotes."
+              : "ঢাকা, কক্সবাজার ও সুন্দরবনে স্বচ্ছ বিডিটি বাজেটে ইভেন্ট আয়োজন।"}
           </h4>
 
           {/* Fitosauna-style Showcase '26 Preview Card */}

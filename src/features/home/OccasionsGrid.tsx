@@ -23,7 +23,7 @@ const SHOWCASE_CARDS: ShowcaseOccasionCard[] = [
     occasionId: "weddings",
     image: "/ontor-events/hero-dhaka-wedding.jpg",
     region: { en: "DHAKA HALLS & GARDENS", bn: "ঢাকার হল ও গার্ডেন" },
-    title: { en: "Grand Weddings & Nikkah", bn: "বিয়ে, আকদ ও ওয়ালিমা" },
+    title: { en: "Weddings & Nikkah", bn: "বিয়ে ও আকদ" },
     description: {
       en: "Floral mandaps, warm brass lighting, royal kacchi catering, and full family hospitality from Akd to Walima.",
       bn: "আকদ থেকে ওয়ালিমা পর্যন্ত ফ্লোরাল স্টেজ, উষ্ণ লাইটিং, ঐতিহ্যবাহী কাচ্চি ক্যাটারিং ও পারিবারিক আপ্যায়ন।",
@@ -34,7 +34,7 @@ const SHOWCASE_CARDS: ShowcaseOccasionCard[] = [
     occasionId: "weddings",
     image: "/ontor-events/holud-celebration.jpg",
     region: { en: "COURTYARDS & ROOFTOPS", bn: "কোর্টইয়ার্ড ও রুফটপ" },
-    title: { en: "Gaye Holud & Mehendi", bn: "গায়ে হলুদ ও মেহেদি" },
+    title: { en: "Gaye Holud", bn: "গায়ে হলুদ" },
     description: {
       en: "Fresh marigold arches, cane lanterns, dhol and folk performances, and vibrant seating styled for both families.",
       bn: "গাঁদা ফুলের তোরণ, বেতের লণ্ঠন, ঢোল ও লোকগানের আয়োজন এবং দুই পরিবারের জন্য রঙিন বসার ব্যবস্থা।",
@@ -56,7 +56,7 @@ const SHOWCASE_CARDS: ShowcaseOccasionCard[] = [
     occasionId: "custom",
     image: "/ontor-events/house-party.jpg",
     region: { en: "PRIVATE HOMES & TERRACES", bn: "বাসা ও প্রাইভেট টেরেস" },
-    title: { en: "House & Rooftop Parties", bn: "হাউস ও রুফটপ পার্টি" },
+    title: { en: "House Parties", bn: "হাউস পার্টি" },
     description: {
       en: "Twilight string lights, lounge seating, live kebab and grazing stations, and clean morning-after teardown.",
       bn: "সন্ধ্যার স্ট্রিং লাইট, লাউঞ্জ সিটিং, লাইভ কাবাব ও স্ন্যাকস কাউন্টারসহ ঝামেলামুক্ত আয়োজন।",
@@ -67,7 +67,7 @@ const SHOWCASE_CARDS: ShowcaseOccasionCard[] = [
     occasionId: "corporate",
     image: "/ontor-events/corporate-summit.jpg",
     region: { en: "DHAKA CONVENTION VENUES", bn: "ঢাকার কনভেনশন ভেন্যু" },
-    title: { en: "Corporate Summits & Galas", bn: "কর্পোরেট সামিট ও গালা" },
+    title: { en: "Corporate Galas", bn: "কর্পোরেট গালা" },
     description: {
       en: "Conference LED walls, crisp stage audio, registration desks, and executive banquets run strictly to schedule.",
       bn: "এলইডি ওয়াল, প্রফেশনাল সাউন্ড, রেজিস্ট্রেশন ডেস্ক ও সময়নিষ্ঠ কর্পোরেট ডিনার ব্যবস্থাপনা।",
@@ -79,7 +79,7 @@ const SHOWCASE_CARDS: ShowcaseOccasionCard[] = [
     preferredArea: "Cox's Bazar",
     image: "/ontor-events/coxs-bazar-wedding.jpg",
     region: { en: "COX'S BAZAR SEAFRONT", bn: "কক্সবাজার সমুদ্রসৈকত" },
-    title: { en: "Cox's Bazar Beach Weddings", bn: "কক্সবাজার বিচ ওয়েডিং" },
+    title: { en: "Cox's Bazar", bn: "কক্সবাজার" },
     description: {
       en: "Sunset linen pavilions on golden sand, hotel room blocks, airport transfers, and coastal backup plans.",
       bn: "সমুদ্রতীরে সূর্যাস্তের লিনেন মঞ্চ, হোটেল বুকিং, এয়ারপোর্ট ট্রান্সফার ও আবহাওয়ার ব্যাকআপ পরিকল্পনা।",
@@ -91,7 +91,7 @@ const SHOWCASE_CARDS: ShowcaseOccasionCard[] = [
     preferredArea: "Sundarbans",
     image: "/ontor-events/sundarbans-retreat.jpg",
     region: { en: "SUNDARBANS MANGROVES", bn: "সুন্দরবন নৌ-ভ্রমণ" },
-    title: { en: "Sundarbans Group Retreats", bn: "সুন্দরবন গ্রুপ রিট্রিট" },
+    title: { en: "Sundarbans", bn: "সুন্দরবন" },
     description: {
       en: "Private teak river cruises for corporate offsites and family reunions with lantern-lit deck dining and guides.",
       bn: "কর্পোরেট অফসাইট ও পারিবারিক মিলনমেলার জন্য প্রাইভেট রিভার ক্রুজ, ডেক ডিনার ও গাইড সেবা।",
@@ -194,9 +194,7 @@ export function OccasionsGrid() {
           </div>
 
           <h2 className="ontor-h2 text-[#27221A] max-w-[540px]">
-            {isEn
-              ? "From Gaye Holud to corporate summits, built around your crowd"
-              : "গায়ে হলুদ থেকে কর্পোরেট সামিট, প্রতিটি আয়োজন আপনার মতো করে"}
+            {isEn ? "Every occasion, your way" : "প্রতিটি আয়োজন, আপনার মতো"}
           </h2>
 
           <div className="mt-9">

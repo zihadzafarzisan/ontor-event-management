@@ -84,7 +84,7 @@ export default function PrivacyPolicyPage() {
             {isEn ? "LEGAL & COMPLIANCE · UPDATED DECEMBER 2026" : "আইন ও নীতিমালা · সর্বশেষ হালনাগাদ ডিসেম্বর ২০২৬"}
           </span>
           <h1 className="ontor-h1 text-[#FCF6EC]">
-            {isEn ? "Privacy Policy" : "গোপনীয়তা নীতি (Privacy Policy)"}
+            {isEn ? "Privacy Policy" : "গোপনীয়তা নীতি"}
           </h1>
           <p className="ontor-p text-[#FCF6EC]/80 max-w-2xl">
             {isEn

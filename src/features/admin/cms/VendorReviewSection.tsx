@@ -107,8 +107,8 @@ export function VendorReviewSection({
           <h2 className="text-base font-bold text-navy flex items-center gap-2">
             <Handshake className="h-5 w-5 text-teal" />
             {isEn
-              ? `Vendor Applications Review Queue (${pendingVendorCount} pending)`
-              : `ভেন্ডর আবেদন রিভিউ কিউ (${pendingVendorCount} অপেক্ষমাণ)`}
+              ? `Vendor Queue (${pendingVendorCount} pending)`
+              : `ভেন্ডর কিউ (${pendingVendorCount} অপেক্ষমাণ)`}
           </h2>
           <p className="text-xs text-navy/65">
             {isEn

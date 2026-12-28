@@ -70,7 +70,7 @@ export default function ServiceDetailPage({
               {String(serviceIndex + 1).padStart(2, "0")} /{" "}
               {String(SERVICES.length).padStart(2, "0")}
             </span>
-            <h1 className="ontor-h1 text-[#FCF6EC]">{service.title[locale]}</h1>
+            <h1 className="ontor-h1 text-[#FCF6EC]">{service.shortTitle[locale]}</h1>
             <p className="ontor-p text-[#FCF6EC]/85 max-w-2xl">
               {service.tagline[locale]}
             </p>
@@ -173,7 +173,7 @@ export default function ServiceDetailPage({
         {/* Related Services */}
         <div className="space-y-6">
           <h2 className="ontor-h3 text-[#27221A]">
-            {isEn ? "More ways to celebrate" : "অন্যান্য সেবাসমূহ"}
+            {isEn ? "More services" : "অন্যান্য সেবা"}
           </h2>
           <div className="grid sm:grid-cols-3 border-t border-l border-[#27221A]/20">
             {related.map((item) => (

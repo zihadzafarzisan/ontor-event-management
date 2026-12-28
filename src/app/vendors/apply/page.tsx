@@ -184,9 +184,7 @@ export default function VendorApplyPage() {
             <div className="p-6 sm:p-8 space-y-6 flex-1 flex flex-col justify-between">
               <div className="space-y-4">
                 <h1 className="ontor-h2 text-[#FCF6EC]">
-                  {isEn
-                    ? "Partner with Ontor Event Management"
-                    : "অন্তর ইভেন্ট ম্যানেজমেন্টের ভেন্ডর পার্টনার হন"}
+                  {isEn ? "Partner with Ontor" : "পার্টনার হোন"}
                 </h1>
                 <p className="ontor-p-sm text-[#FCF6EC]/75 leading-relaxed">
                   {isEn
@@ -275,7 +273,7 @@ export default function VendorApplyPage() {
                     {isEn ? "PARTNERSHIP APPLICATION" : "ভেন্ডর আবেদন"}
                   </span>
                   <h2 className="ontor-h3 text-[#27221A]">
-                    {isEn ? "Vendor Partnership Form" : "ভেন্ডর পার্টনারশিপ আবেদন ফর্ম"}
+                    {isEn ? "Vendor Application" : "ভেন্ডর আবেদন"}
                   </h2>
                   <p className="ontor-p-sm text-[#27221A]/70 mt-1">
                     {isEn

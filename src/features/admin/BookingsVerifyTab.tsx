@@ -101,9 +101,7 @@ export function BookingsVerifyTab({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-bold text-navy">
-              {isEn
-                ? "Pending Offline Payment Verification Queue"
-                : "যাচাইয়ের অপেক্ষায় থাকা অফলাইন পেমেন্ট"}
+              {isEn ? "Pending Payments" : "অপেক্ষমাণ পেমেন্ট"}
             </h2>
             <p className="text-xs text-notice-text">
               {isEn

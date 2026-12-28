@@ -139,7 +139,7 @@ export function PortalAuthGate({
                 </span>
               </div>
               <h1 className="ontor-h2 text-[#27221A]">
-                {isEn ? "My Events Portal" : "আমার ইভেন্ট পোর্টাল"}
+                {isEn ? "My Events" : "আমার ইভেন্ট"}
               </h1>
               <p className="ontor-p-sm text-[#27221A]/70 max-w-lg">
                 {isEn

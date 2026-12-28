@@ -29,7 +29,7 @@ export default function FaqPage() {
             </span>
           </div>
           <h1 className="ontor-h1 text-[#FCF6EC]">
-            {isEn ? "Frequently Asked Questions" : "সচরাচর জিজ্ঞাসিত প্রশ্ন"}
+            {isEn ? "Common Questions" : "সাধারণ প্রশ্ন"}
           </h1>
           <p className="ontor-p text-[#FCF6EC]/80 max-w-xl">
             {isEn
@@ -71,7 +71,7 @@ export default function FaqPage() {
               {isEn ? "BANANI PLANNING DESK" : "বনানী প্ল্যানিং ডেস্ক"}
             </span>
             <h2 className="ontor-h3 text-[#FCF6EC]">
-              {isEn ? "Still have questions?" : "আরও কোনো প্রশ্ন আছে?"}
+              {isEn ? "Ask our team" : "আমাদের জিজ্ঞাসা করুন"}
             </h2>
             <p className="ontor-p-sm text-[#FCF6EC]/75">
               {isEn

@@ -225,9 +225,7 @@ export function EventPlanner() {
             </div>
 
             <h2 className="ontor-h2 text-[#27221A]">
-              {locale === "en"
-                ? "Configure your event plan"
-                : "আপনার ইভেন্ট পরিকল্পনা সাজান"}
+              {locale === "en" ? "Plan your event" : "ইভেন্ট পরিকল্পনা"}
             </h2>
 
             <p className="ontor-p-sm text-[#27221A]/75 max-w-[440px] leading-[1.5]">
@@ -251,9 +249,7 @@ export function EventPlanner() {
             </div>
 
             <h3 className="ontor-h4 text-[#27221A]">
-              {locale === "en"
-                ? "Pick a listed venue or bring your own space"
-                : "তালিকাভুক্ত ভেন্যু বেছে নিন বা নিজস্ব ভেন্যু ব্যবহার করুন"}
+              {locale === "en" ? "Choose your venue" : "ভেন্যু বেছে নিন"}
             </h3>
 
             <p className="ontor-p-sm text-[#27221A]/70 leading-[1.45]">
@@ -319,7 +315,7 @@ export function EventPlanner() {
                   {locale === "en" ? "STEP 01 / 02" : "ধাপ ০১ / ০২"}
                 </span>
                 <h3 className="ontor-h3 text-[#27221A]">
-                  {locale === "en" ? "Design your event" : "আপনার ইভেন্ট সাজান"}
+                  {locale === "en" ? "Event brief" : "ইভেন্ট বিবরণ"}
                 </h3>
               </div>
               <span className="ontor-h6 text-[#27221A]/55 pt-1">

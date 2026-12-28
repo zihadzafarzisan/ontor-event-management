@@ -228,9 +228,7 @@ export function QuoteBuilderTab({
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-card-border pb-4">
             <div>
               <h2 className="text-lg font-bold text-navy">
-                {isEn
-                  ? "Interactive BDT Quotation Builder"
-                  : "ইন্টারেক্টিভ বিডিটি কোটেশন বিল্ডার"}
+                {isEn ? "Quote Builder" : "কোটেশন বিল্ডার"}
               </h2>
               <p className="text-xs text-navy/65">
                 {isEn

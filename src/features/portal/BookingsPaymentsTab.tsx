@@ -68,7 +68,7 @@ export function BookingsPaymentsTab({
           {isEn ? "SETTLEMENT & RESERVATIONS" : "বুকিং ও পেমেন্ট"}
         </span>
         <h2 className="ontor-h3 text-[#27221A]">
-          {isEn ? "Bookings & Advance Payments" : "বুকিং ও অগ্রিম পেমেন্ট"}
+          {isEn ? "Bookings & Payments" : "বুকিং ও পেমেন্ট"}
         </h2>
         <p className="ontor-p-sm text-[#27221A]/70 mt-1">
           {isEn
