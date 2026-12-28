@@ -4,20 +4,6 @@ import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLocale } from "@/components/LocaleContext";
-import { useEnquiry } from "@/components/EnquiryContext";
-
-function ArrowRightIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">
-      <path
-        d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5"
-        stroke="currentColor"
-        strokeWidth="1.25"
-        strokeLinecap="square"
-      />
-    </svg>
-  );
-}
 
 function CheckCircleIcon({ className = "h-4 w-4 shrink-0" }: { className?: string }) {
   return (
@@ -191,7 +177,6 @@ const STANDARDS: {
 
 export function BenefitsSection() {
   const { locale } = useLocale();
-  const { openEnquiry } = useEnquiry();
   const compareRef = useRef<HTMLDivElement>(null);
   const [openStandardIndex, setOpenStandardIndex] = useState<number | null>(null);
 
@@ -253,19 +238,6 @@ export function BenefitsSection() {
               {locale === "en" ? "Why Ontor" : "কেন অন্তর"}
             </h2>
           </div>
-
-          <button
-            type="button"
-            onClick={() => openEnquiry()}
-            className="ontor-circle-btn ontor-circle-btn--dark self-start md:self-auto"
-          >
-            <span className="ontor-circle-btn__box">
-              {locale === "en" ? "GET A FREE BDT QUOTE" : "ফ্রি BDT কোটেশন নিন"}
-            </span>
-            <span className="ontor-circle-btn__circle">
-              <ArrowRightIcon className="h-3.5 w-3.5" />
-            </span>
-          </button>
         </div>
 
         {/* 4-Column Grid */}

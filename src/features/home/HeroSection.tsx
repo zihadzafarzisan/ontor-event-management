@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLocale } from "@/components/LocaleContext";
@@ -284,13 +283,6 @@ export function HeroSection() {
                 <ArrowRightSvg className="h-3.5 w-3.5" />
               </span>
             </button>
-
-            <Link
-              href="/planner"
-              className="ontor-h5 text-[#FCF6EC]/90 border-b border-[#FCF6EC]/45 pb-1 hover:text-[#D2942D] hover:border-[#D2942D] transition-colors"
-            >
-              {isEn ? "DESIGN ONLINE" : "অনলাইনে ডিজাইন করুন"}
-            </Link>
           </div>
         </div>
 

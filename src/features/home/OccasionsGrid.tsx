@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { OCCASIONS } from "@/data/occasions";
 import { useLocale } from "@/components/LocaleContext";
-import { useEnquiry } from "@/components/EnquiryContext";
 
 interface ShowcaseOccasionCard {
   number: string;
@@ -114,7 +114,6 @@ function ArrowRightSvg({ className = "h-3.5 w-3.5" }: { className?: string }) {
 
 export function OccasionsGrid() {
   const { locale } = useLocale();
-  const { openEnquiry } = useEnquiry();
   const isEn = locale === "en";
 
   const sectionRef = useRef<HTMLElement>(null);
@@ -197,21 +196,6 @@ export function OccasionsGrid() {
             {isEn ? "Every occasion, your way" : "প্রতিটি আয়োজন, আপনার মতো"}
           </h2>
 
-          <div className="mt-9">
-            <button
-              type="button"
-              onClick={() => openEnquiry()}
-              className="ontor-circle-btn ontor-circle-btn--dark"
-            >
-              <span className="ontor-circle-btn__box">
-                {isEn ? "GET A FREE BDT QUOTE" : "বিনামূল্যে BDT কোটেশন নিন"}
-              </span>
-              <span className="ontor-circle-btn__circle">
-                <ArrowRightSvg className="h-3.5 w-3.5" />
-              </span>
-            </button>
-          </div>
-
           {/* Expandable Pill Index of All 18 Occasions */}
           <div className="mt-10 pt-5 border-t border-[#27221A]/20 max-w-[540px]">
             <div className="flex items-center justify-between gap-3 mb-3.5">
@@ -238,19 +222,13 @@ export function OccasionsGrid() {
 
             <div className="flex flex-wrap gap-2">
               {visibleOccasions.map((item) => (
-                <button
+                <Link
                   key={item.id}
-                  type="button"
-                  onClick={() =>
-                    openEnquiry({
-                      occasionSlug: item.id,
-                      eventType: item.title[locale],
-                    })
-                  }
-                  className="border border-[#27221A]/25 bg-[#F3EDE2]/70 px-3 py-1.5 text-xs font-medium text-[#27221A] hover:border-[#27221A] hover:bg-[#27221A] hover:text-[#FCF6EC] transition-colors cursor-pointer"
+                  href={`/events/${item.id}`}
+                  className="border border-[#27221A]/25 bg-[#F3EDE2]/70 px-3 py-1.5 text-xs font-medium text-[#27221A] hover:border-[#27221A] hover:bg-[#27221A] hover:text-[#FCF6EC] transition-colors"
                 >
                   {item.title[locale]}
-                </button>
+                </Link>
               ))}
             </div>
           </div>
@@ -298,22 +276,15 @@ export function OccasionsGrid() {
                       {card.description[locale]}
                     </p>
                     <div>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          openEnquiry({
-                            occasionSlug: card.occasionId,
-                            eventType: card.title[locale],
-                            preferredArea: card.preferredArea,
-                          })
-                        }
-                        className="group inline-flex items-center gap-2 ontor-h5 text-[#27221A] hover:text-[#D2942D] transition-colors cursor-pointer"
+                      <Link
+                        href={`/events/${card.occasionId}`}
+                        className="group inline-flex items-center gap-2 ontor-h5 text-[#27221A] hover:text-[#D2942D] transition-colors"
                       >
                         <span>
-                          {isEn ? "PLAN THIS EVENT" : "এই ইভেন্ট পরিকল্পনা করুন"}
+                          {isEn ? "VIEW EVENT" : "ইভেন্ট দেখুন"}
                         </span>
                         <ArrowRightSvg className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                      </button>
+                      </Link>
                     </div>
                   </div>
                 </div>

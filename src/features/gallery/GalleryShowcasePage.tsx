@@ -180,7 +180,7 @@ export function GalleryShowcasePage() {
                 </p>
               </div>
               <div>
-                <p className="ontor-h3 text-[#D2942D]">4.9★</p>
+                <p className="ontor-h3 text-[#D2942D]">4.9 / 5</p>
                 <p className="ontor-h6 text-[#FCF6EC]/60 mt-1">
                   {isEn ? "CLIENT RATING" : "গ্রাহক রেটিং"}
                 </p>

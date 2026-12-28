@@ -3,7 +3,6 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useLocale } from "@/components/LocaleContext";
-import { useEnquiry } from "@/components/EnquiryContext";
 
 function ArrowRightIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
   return (
@@ -207,7 +206,6 @@ const SHOWCASE_STORIES: ShowcaseStory[] = [
 
 export function GallerySection() {
   const { locale } = useLocale();
-  const { openEnquiry } = useEnquiry();
   const [activeFilter, setActiveFilter] = useState<FilterKey>("all");
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -340,13 +338,7 @@ export function GallerySection() {
               </div>
 
               <div className="inline-flex flex-wrap items-center gap-2.5 ontor-h6 text-[#27221A]">
-                <span>4.9</span>
-                <span
-                  aria-label="4.9 out of 5 stars"
-                  className="tracking-widest text-[11px] text-[#D2942D]"
-                >
-                  ★★★★★
-                </span>
+                <span className="text-[#D2942D]">4.9 / 5</span>
                 <span className="opacity-30">·</span>
                 <span>
                   {locale === "en"
@@ -388,46 +380,22 @@ export function GallerySection() {
                     </span>
                   </span>
                   <span className="h-4 w-[1px] bg-[#27221A]/20 hidden sm:inline-block" />
-                  <span className="tracking-widest text-[11px] text-[#D2942D]">
-                    ★★★★★
-                  </span>
+                  <span className="text-[#D2942D]">5.0 / 5</span>
                   <span className="h-4 w-[1px] bg-[#27221A]/20 hidden sm:inline-block" />
                   <span className="text-[#27221A]/65">{current.date[locale]}</span>
                 </div>
 
-                {/* Action Row: CTA + Full Gallery Link + Prev / Next Controls */}
+                {/* Action Row: Full Gallery Link + Prev / Next Controls */}
                 <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        openEnquiry({
-                          eventType: current.eventTypeEn,
-                          message: `Inspired by showcase: ${current.eventTitle.en} (${current.location.en})`,
-                        })
-                      }
-                      className="ontor-circle-btn ontor-circle-btn--dark"
-                    >
-                      <span className="ontor-circle-btn__box">
-                        {locale === "en"
-                          ? "PLAN A SIMILAR EVENT"
-                          : "অনুরূপ ইভেন্ট পরিকল্পনা করুন"}
-                      </span>
-                      <span className="ontor-circle-btn__circle">
-                        <ArrowRightIcon className="h-3.5 w-3.5" />
-                      </span>
-                    </button>
-
-                    <Link
-                      href="/gallery"
-                      className="ontor-rect-btn ontor-rect-btn--outline-dark px-4 py-2.5"
-                    >
-                      <span>
-                        {locale === "en" ? "FULL GALLERY" : "সম্পূর্ণ গ্যালারি"}
-                      </span>
-                      <ArrowRightIcon className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
+                  <Link
+                    href="/gallery"
+                    className="ontor-rect-btn ontor-rect-btn--outline-dark px-4 py-2.5"
+                  >
+                    <span>
+                      {locale === "en" ? "FULL GALLERY" : "সম্পূর্ণ গ্যালারি"}
+                    </span>
+                    <ArrowRightIcon className="h-3.5 w-3.5" />
+                  </Link>
 
                   <div className="flex items-center gap-2">
                     <button

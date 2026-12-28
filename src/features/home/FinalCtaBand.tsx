@@ -4,20 +4,6 @@ import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLocale } from "@/components/LocaleContext";
-import { useEnquiry } from "@/components/EnquiryContext";
-
-function ArrowRightIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">
-      <path
-        d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5"
-        stroke="currentColor"
-        strokeWidth="1.25"
-        strokeLinecap="square"
-      />
-    </svg>
-  );
-}
 
 function CheckCircleIcon({ className = "h-4 w-4 shrink-0" }: { className?: string }) {
   return (
@@ -73,7 +59,6 @@ const GUARANTEE_POINTS = [
 
 export function FinalCtaBand() {
   const { locale } = useLocale();
-  const { openEnquiry } = useEnquiry();
 
   const sectionRef = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLImageElement>(null);
@@ -197,7 +182,7 @@ export function FinalCtaBand() {
           <OntorGeometricEmblem className="h-[124px] w-[124px]" />
         </div>
 
-        <div className="mt-3 mb-5">
+        <div className="mt-3">
           {GUARANTEE_POINTS.map((point) => (
             <div
               key={point.en}
@@ -208,17 +193,6 @@ export function FinalCtaBand() {
             </div>
           ))}
         </div>
-
-        <button
-          type="button"
-          onClick={() => openEnquiry()}
-          className="ontor-rect-btn ontor-rect-btn--solid-dark w-full"
-        >
-          <span>
-            {locale === "en" ? "GET YOUR FREE QUOTE" : "আপনার ফ্রি কোটেশন নিন"}
-          </span>
-          <ArrowRightIcon className="h-3.5 w-3.5" />
-        </button>
       </div>
     </section>
   );

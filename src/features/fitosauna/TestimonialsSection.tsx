@@ -89,10 +89,7 @@ export function TestimonialsSection() {
               className="inline-flex items-center gap-2.5 fito-h6 text-[#27221A] hover:opacity-70 transition-opacity"
             >
               <GoogleBadgeIcon className="h-3.5 w-3.5" />
-              <span>5.0</span>
-              <span aria-label="5 out of 5 stars" className="tracking-widest text-[11px]">
-                ★★★★★
-              </span>
+              <span>5.0 / 5</span>
               <span className="opacity-25">|</span>
               <span>READ REVIEWS ON GOOGLE</span>
               <ArrowUpRightIcon className="h-3 w-3" />
@@ -119,7 +116,7 @@ export function TestimonialsSection() {
                     <span>VERIFIED CUSTOMER</span>
                   </span>
                   <span className="h-4 w-[1px] bg-[#27221A]/20 hidden sm:inline-block" />
-                  <span className="tracking-widest text-[11px]">★★★★★</span>
+                  <span>5.0 / 5</span>
                   <span className="h-4 w-[1px] bg-[#27221A]/20 hidden sm:inline-block" />
                   <span>{current.date}</span>
                 </div>

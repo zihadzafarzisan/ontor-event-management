@@ -91,15 +91,15 @@ export function FitosaunaFooter({ onScrollTo }: FitosaunaFooterProps) {
             <div>
               <div className="bg-[#191F2E] text-[#FCF6EC] p-4 min-h-[78px] flex flex-col justify-between">
                 <div className="flex items-center gap-1.5 text-xs font-semibold">
-                  <span className="text-[#00B67A]">★</span>
+                  <span className="h-2 w-2 bg-[#00B67A] inline-block" />
                   <span>Trustpilot</span>
                 </div>
                 <div className="mt-2 flex items-center gap-1 text-[11px]">
-                  <span className="px-1 bg-[#00B67A] text-white">★</span>
-                  <span className="px-1 bg-[#00B67A] text-white">★</span>
-                  <span className="px-1 bg-[#00B67A] text-white">★</span>
-                  <span className="px-1 bg-[#00B67A] text-white">★</span>
-                  <span className="px-1 bg-[#00B67A] text-white">★</span>
+                  <span className="h-3.5 w-3.5 bg-[#00B67A] inline-block" />
+                  <span className="h-3.5 w-3.5 bg-[#00B67A] inline-block" />
+                  <span className="h-3.5 w-3.5 bg-[#00B67A] inline-block" />
+                  <span className="h-3.5 w-3.5 bg-[#00B67A] inline-block" />
+                  <span className="h-3.5 w-3.5 bg-[#00B67A] inline-block" />
                   <span className="ml-1.5 opacity-80">5.0 / 5</span>
                 </div>
               </div>
